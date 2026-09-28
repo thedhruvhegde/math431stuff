@@ -1,0 +1,85 @@
+\RequirePackage{fix-cm}
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\microtypesetup{protrusion=false,expansion=false}
+\DisableLigatures{encoding=*,family=*}
+
+\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
+\usepackage[document]{ragged2e}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\setlength{\RaggedRightParindent}{0pt}
+\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
+\hyphenpenalty=10000
+\exhyphenpenalty=0
+\frenchspacing
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\topskip}{11bp}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9bp}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=-,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+
+\RenewDocumentCommand{\section}{s m}{\par #2\par}
+\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+
+\pagestyle{empty}
+
+\AtBeginDocument{\catcode`\'=\active}
+{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+
+\begin{document}
+
+\section*{Section 3. Directed Segments and Cut Ratios}
+
+\subsection*{Important Concepts}
+
+\begin{itemize}
+  \item An oriented line is a line where I picked one direction to be positive.
+  \item The directed length AB is the distance from A to B, with a plus sign if going from A to B follows the positive direction and a minus sign if it goes against it, so AB = -BA and AA = 0.
+  \item What I found simplifying is Chasles' relation, stating that AB + BC = AC for any three points on the line, in any order.
+  \item The cut ratio of P on line AB is k = AP / PB, which can be read as how far from A to P over how far from P to B, where positive means P is between them and negative means outside.
+  \item The section formula says that if AP : PB = lambda : mu, then P = (mu * A + lambda * B) / (lambda + mu), meaning the weights are crossed over so A gets mu.
+  \item For collinear points, the closed chain rule says AB + BC + CA = 0, because if you walk around you end where you began.
+  \item The signed area ABC is the area with a plus sign if A, B, C go counterclockwise and a minus sign if they go clockwise, and it equals 0 exactly when the points are collinear.
+  \item Finally, for areas along a line, if D is on line BC, then ABD / ADC = BD / DC because they share the same height and compare like bases.
+\end{itemize}
+
+\subsection*{3.1 Orienting a Line}
+
+I want one additional rule that works no matter what order the points are in, and coordinates make it obvious because AB is just b - a. If you pick a positive direction on line l, then AB is the distance from A to B if that direction agrees with the choice, and minus the distance if not. This gives AB = -BA and AB + BC = AC. The second rule is the whole point because it is true whether or not B is between A and C, whereas with plain lengths you would need cases. Putting coordinates a, b, c on the line shows that AB + BC = (b - a) + (c - b) = c - a = AC. If I flip the positive direction, every directed length changes sign, but a ratio of two directed lengths on the same line does not change because top and bottom both flip.
+
+\subsection*{3.2 Cut Ratios}
+
+One real number should tell me exactly where P is on line AB, and the sign tells me whether it is inside or outside. For A not equal to B and P on line AB, the cut ratio is k = AP / PB, and we also say P divides AB in the ratio AP : PB. For a midpoint, AP = PB, so k = 1. If P is past B, the two pieces point opposite ways, so k < 0, and if P is behind A, k < 0 again. A negative cut ratio is not a mistake, because it is the right way to describe a point outside the segment.
+
+To get the section formula, turn the ratio into a vector equation and solve for P by clearing the fraction and collecting terms. If AP : PB = lambda : mu, then from any origin P = (mu * A + lambda * B) / (lambda + mu), as long as lambda + mu is not 0. The proof starts with the ratio saying mu * (P - A) = lambda * (B - P). Collecting the P terms gives (lambda + mu) * P = mu * A + lambda * B, and then you divide. There are two edge cases: if lambda + mu = 0, then AP = -PB, so AB = 0 by Chasles, which cannot happen for A not equal to B; and if mu = 0, the formula gives P = B, which is right.
+
+\subsection*{3.3 Three Points on a Line}
+
+If I walk from A to B to C and back to A, my total signed trip is zero. Lemma 3.5, the closed chain, says that if A, B, C are collinear, then AB + BC + CA = 0. The proof is that Chasles gives AB + BC = AC = -CA. This is the one-line version of Menelaus, where the same "go around and it closes up" idea is moved off a single line and onto the three side lines of a triangle.
+
+\subsection*{3.4 Signed Areas}
+
+Lengths got a sign from a direction, and areas get a sign from a turning direction. Definition 3.6 defines signed area ABC as the normal area if A to B to C goes counterclockwise, and minus the area if it goes clockwise. Cycling the letters changes nothing and swapping two letters flips the sign, so ABC = BCA = CAB = -ACB = -BAC = -CBA, and ABC = 0 exactly when the three points are collinear.
+
+Lemma 3.7, areas along a line, looks at two triangles with the same height where the height cancels and only the bases are left. If D is on line BC, then ABD / ADC = BD / DC. In the proof, triangles ABD and ADC have the same height h from A to line BC and signed bases BD and DC, so the ratio is ((1/2) * h * BD) / ((1/2) * h * DC) = BD / DC.
+
+For areas as masses (barycentric coordinates), the area across from a vertex tells how strongly P is pulled toward that vertex, so if P is close to A, triangle PBC is big. For a point P off the side lines, let a = PBC, b = PCA, and c = PAB. If you put weights a, b, c at A, B, C, then P is the balance point P = (a * A + b * B + c * C) / (a + b + c), which is what makes the proof of Ceva short. As a sanity check, if P = G, the three areas are equal, so the weights are equal and P = (A + B + C) / 3, which matches Section 1.
+
+\subsection*{3.5 Why the Signs Are Worth It}
+
+Comparing the two worlds shows why signs help: without signs I would need a side condition in every converse, while with signs the number itself carries it. Without signs, Ceva and Menelaus break into inside and outside cases, and the converses need extra conditions like saying all three feet are inside or exactly two are outside. With signs, one equation covers everything, the product is +1 or -1, and the converse is clean. The convention from here on is that BD / DC in a Ceva or Menelaus product always means the directed ratio on line BC, and I do not have to say which way the line points because the ratio is the same either way.
+
+\end{document}
