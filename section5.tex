@@ -2,7 +2,26 @@
 
 \subsection{The configuration}
 
-A transversal is a line that cuts the three side lines $BC$, $CA$, and $AB$ at $D$, $E$, and $F$ while missing the vertices. Usually the line cuts two sides inside and the third outside, and signs handle that automatically.
+A transversal of triangle $ABC$ is a line $\ell$ that meets the side-lines $BC$, $CA$, and $AB$ at $D$, $E$, and $F$ respectively. In the generic statement the transversal does not pass through a vertex.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \clip (-0.7,-0.8) rectangle (6.5,4.1);
+  \coordinate (A) at (1.8,3.2);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5.4,0);
+  \coordinate (D) at (3.4,0);
+  \coordinate (F) at (0.72,1.28);
+  \coordinate (E) at (intersection of F--D and A--C);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[very thick] ($(F)!-0.55!(D)$)--($(D)!-0.55!(F)$);
+  \foreach \Q/\lab/\pos in {A/A/above,B/B/below left,C/C/below right,D/D/below,E/E/right,F/F/left} {
+    \node[pt,label=\pos:$\lab$] at (\Q) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+In the usual school picture, the transversal cuts two sides internally and the third side-line externally. Signed ratios absorb that case distinction.
 
 \begin{theorem}[Menelaus, directed form]
 The points $D$ on line $BC$, $E$ on line $CA$, and $F$ on line $AB$ are collinear if and only if
@@ -12,23 +31,35 @@ The points $D$ on line $BC$, $E$ on line $CA$, and $F$ on line $AB$ are collinea
 \end{equation}
 \end{theorem}
 
-Menelaus of Alexandria, around 100~CE, proved a version on the sphere, while the flat signed version sits alongside Ceva's theorem.
+Menelaus of Alexandria, around 100~CE, proved a spherical version. The planar signed form is the one that sits next to Ceva.
+
+The left-hand side is the same product as in Ceva. Concurrent cevians give $+1$. A collinear triple of feet gives $-1$. That is the theory the overture was looking for, at least for triangle side-lines.
 
 \subsection{Proof by barycentric coordinates}
 
-Each foot has one zero weight, so the determinant has three zeros and only two terms remain. Write
+Write barycentric coordinates with respect to $ABC$:
 \[
 D=(0:d_B:d_C),\qquad
 E=(e_A:0:e_C),\qquad
 F=(f_A:f_B:0).
 \]
-By the section formula,
+From the section formula as used in the Ceva proof,
 \[
 \frac{\overline{BD}}{\overline{DC}}=\frac{d_C}{d_B},\qquad
 \frac{\overline{CE}}{\overline{EA}}=\frac{e_A}{e_C},\qquad
 \frac{\overline{AF}}{\overline{FB}}=\frac{f_B}{f_A}.
 \]
-Three points lie on one line if and only if the determinant of their barycentric coordinates equals $0$. Here that determinant is
+Three points with barycentrics $X$, $Y$, $Z$ are collinear if and only if
+\[
+\det
+\begin{pmatrix}
+x_A & x_B & x_C \\
+y_A & y_B & y_C \\
+z_A & z_B & z_C
+\end{pmatrix}
+=0.
+\]
+Substituting $D$, $E$, $F$ gives
 \[
 \det
 \begin{pmatrix}
@@ -39,41 +70,45 @@ f_A & f_B & 0
 =
 d_B e_C f_A + d_C e_A f_B.
 \]
-Since no foot is a vertex, none of the denominators are zero, so setting this equal to $0$ is equivalent to
+The determinant vanishes if and only if $d_B e_C f_A + d_C e_A f_B=0$, which rearranges to
 \[
-\frac{d_C}{d_B}\cdot\frac{e_A}{e_C}\cdot\frac{f_B}{f_A}=-1.
+\frac{d_C}{d_B}\cdot\frac{e_A}{e_C}\cdot\frac{f_B}{f_A}=-1,
 \]
-Because the left side is the Menelaus product and every step is reversible, both directions are proved at once.
+provided no denominator vanishes, that is, provided no foot is a vertex. The left-hand side is exactly the Menelaus product. This proves both directions at once.
 
 \subsection{A synthetic sketch with a parallel}
 
-Suppose $D$, $E$, and $F$ are collinear, draw the line through $B$ parallel to $DEF$, and let it meet line $AC$ at $K$. By the intercept theorem,
+Assume $D$, $E$, and $F$ are collinear. Through $B$ draw the line parallel to the transversal $DEF$, and let it meet line $AC$ at $K$. Thales' intercept theorem on the two parallels produces
 \[
-\frac{\overline{AF}}{\overline{FB}}=\frac{\overline{AE}}{\overline{EK}},\qquad
-\frac{\overline{BD}}{\overline{DC}}=\frac{\overline{KE}}{\overline{EC}}.
+\frac{\overline{AF}}{\overline{FB}}=\frac{\overline{AE}}{\overline{EK}}
 \]
-Multiplying all three ratios, each top segment appears reversed on the bottom, giving $(-1)(-1)(-1)=-1$. The barycentric proof remains the main one because it also gives the converse.
+and relates $\overline{BD}/\overline{DC}$ to a ratio along $AC$ involving $K$ and $E$. Chasing the three intercepts produces $-1$, because the parallel forces one directed ratio to reverse relative to the boundary orientation of the triangle. The barycentric argument above is the same chase without drawing the extra parallel, and it is the proof this journal relies on.
 
 \subsection{Menelaus versus Ceva}
 
-Both theorems take one point on each side line and compute
+Both theorems talk about three points, one on each side-line of $ABC$, and both compute
 \[
 \Pi=\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}.
 \]
 \begin{itemize}[leftmargin=1.3em]
-  \item $\Pi=+1$ if and only if $AD$, $BE$, and $CF$ are concurrent (Ceva).
-  \item $\Pi=-1$ if and only if $D$, $E$, and $F$ are collinear (Menelaus).
+  \item $\Pi=+1$ if and only if $AD$, $BE$, and $CF$ are concurrent. That is Ceva.
+  \item $\Pi=-1$ if and only if $D$, $E$, and $F$ are collinear. That is Menelaus.
 \end{itemize}
-Both cannot hold at once in a real triangle since $1$ is not equal to $-1$, matching the geometry that an interior point gives three interior feet while a line can only cross two sides on the inside.
+One cannot have both at once in a nondegenerate triangle. A point $P$ in the interior gives three internal feet and $\Pi=+1$, while a transversal cannot cut all three side interiors, because a line meets a triangle in at most two side interiors. The signed language makes that incompatibility algebraic rather than pictorial.
 
 \subsection{A worked example}
 
 \begin{example}
-A line $\ell$ meets $AB$ at its midpoint $F$ and meets line $BC$ at $D$ with $\overline{BD}=2\,\overline{DC}$. Where does it meet line $CA$?
+Let $ABC$ be a triangle, and let a line $\ell$ meet $AB$ at its midpoint $F$ and meet line $BC$ at the point $D$ with $\overline{BD}=2\,\overline{DC}$. Where does $\ell$ meet line $CA$?
 \end{example}
 
 Menelaus gives
 \[
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}=-1.
+\]
+Here $\overline{BD}/\overline{DC}=2$ and $\overline{AF}/\overline{FB}=1$, so
+\[
 2\cdot\frac{\overline{CE}}{\overline{EA}}\cdot 1=-1,
 \]
-so $\overline{CE}/\overline{EA}=-1/2$. Because it is negative, $E$ lies outside $CA$, and we have $\overline{EA}=-2\,\overline{CE}$. Using Chasles' relation $\overline{CE}+\overline{EA}=\overline{CA}$ gives $\overline{CE}=-\overline{CA}$, meaning $C$ lies between $E$ and $A$ with $EC=CA$.
+hence $\overline{CE}/\overline{EA}=-1/2$. Thus $E$ divides $CA$ externally. Chasles gives $\overline{CE}+\overline{EA}=\overline{CA}$. Substituting $\overline{EA}=-2\,\overline{CE}$ yields $-\overline{CE}=\overline{CA}$, so $\overline{CE}=-\overline{CA}$. Therefore $C$ lies between $E$ and $A$, and $EC=CA$.
+
