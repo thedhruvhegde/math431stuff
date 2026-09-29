@@ -1,144 +1,61 @@
-\RequirePackage{fix-cm}
-\documentclass[letterpaper,11pt]{article}
+\section{Overture: five theorems in search of a theory}
 
-\usepackage[letterpaper,margin=0.9in,nohead,nofoot]{geometry}
+When three or more lines all go through one single point, they are concurrent. When three or more points all sit on one single line, they are collinear. A cevian is a line from a vertex of a triangle to a point on the opposite side line. Medians, altitudes, and angle bisectors are all cevians. A perpendicular bisector is not one, since it is the set of every point that is the same distance from two vertices.
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{textcomp}
-\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{microtype}
-\microtypesetup{protrusion=false,expansion=false}
-\DisableLigatures{encoding=*,family=*}
+This section puts five results about concurrent lines and collinear points on the table.
 
-\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
-\usepackage[document]{ragged2e}
-\setlength{\RaggedRightRightskip}{0pt plus 1fil}
-\setlength{\RaggedRightParindent}{0pt}
-\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
-\hyphenpenalty=10000
-\exhyphenpenalty=0
-\frenchspacing
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\setlength{\topskip}{11bp}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
+\subsection{Medians}
 
-\usepackage{enumitem}
-\setlist[itemize]{label=-,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+\begin{theorem}[Concurrency of medians]
+In a triangle $ABC$, the three medians are concurrent at the centroid $G$. If $D$ is the midpoint of $BC$, then $\overline{AG}=2\,\overline{GD}$.
+\end{theorem}
 
-\RenewDocumentCommand{\section}{s m}{\par #2\par}
-\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+You can prove this with similar triangles, vectors, or coordinates, though vectors are the quickest. Since $D=(B+C)/2$, going $2/3$ of the way from $A$ to $D$ gives $(A+B+C)/3$. Because this formula treats $A$, $B$, and $C$ symmetrically, the other two medians pass through the same point. Still, this does not explain why three lines from vertices to opposite sides keep meeting for completely different choices of where those lines land on the opposite sides.
 
-\pagestyle{empty}
+\subsection{Altitudes}
 
-\AtBeginDocument{\catcode`\'=\active}
-{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+\begin{theorem}[Concurrency of altitudes]
+In a triangle $ABC$, the three altitudes are concurrent. The common point is the orthocenter $H$.
+\end{theorem}
 
-\begin{document}
+Because right angles are built right into altitudes, this theorem looks like it genuinely needs the Euclidean metric. For an acute triangle, the diagram stays neat and $H$ sits inside, while for an obtuse triangle, $H$ lands outside. That shows that ``the foot on the opposite side'' has to be allowed anywhere along the line through that side, not just on the segment itself.
 
-\section*{Section 1. Overture: Theorems in Search of a Theory}
+\subsection{Angle bisectors}
 
-\vspace{14.55bp}
+\begin{theorem}[Concurrency of internal angle bisectors]
+In a triangle $ABC$, the three internal angle bisectors are concurrent. The common point is the incenter $I$, which is the center of the unique incircle.
+\end{theorem}
 
-\subsection*{Important Concepts}
+The standard proof uses the angle bisector theorem, meaning the bisector from $A$ divides $BC$ in the ratio $AB:AC$, and then tracks ratios. So even an angle theorem is really about how a line from a vertex intersects the opposite side line.
 
-\begin{itemize}
-  \item When three or more lines all go through one single point, they are concurrent.
-  \item When three or more points all sit on one single line, they are collinear.
-  \item A cevian is a line segment or line from a vertex of a triangle to a point on the opposite side line.
-  \item A median is the specific cevian that goes from a vertex to the midpoint of the opposite side.
-  \item An altitude is the line through a vertex that meets the opposite side line at a right angle.
-  \item An angle bisector is the cevian that splits the angle at a vertex into two equal halves.
-  \item Finally, a perpendicular bisector is the line through the midpoint of a side at a right angle to that side, which also means it is the set of every point that is the same distance from the two endpoints.
-\end{itemize}
+\subsection{Perpendicular bisectors}
 
-\vspace{12.65bp}
+\begin{theorem}[Concurrency of perpendicular bisectors]
+The perpendicular bisectors of the three sides of a triangle are concurrent. The common point is the circumcenter $O$, the center of the unique circumcircle.
+\end{theorem}
 
-\subsection*{The Five Theorems}
+This is not a cevian theorem because the lines do not start at $A$, $B$, or $C$; each perpendicular bisector is the set of points equidistant from two vertices. I include it here because it completes the four classical triangle centers and because $O$, $G$, and $H$ end up connected.
 
-\begin{itemize}
-  \item For medians (1.1), the three medians of a triangle meet at one point G, called the centroid. This point splits each median in a 2 to 1 ratio with the longer piece next to the vertex, so AG = 2 * GD.
-  \item For altitudes (1.2), the three altitudes meet at one point H, called the orthocenter.
-  \item For angle bisectors (1.3), the three internal angle bisectors meet at one point I, called the incenter. Point I is the center of the one circle that touches all three sides of the triangle.
-  \item For perpendicular bisectors (1.4), the three perpendicular bisectors meet at one point O, called the circumcenter. Point O is the center of the one circle that passes through all three vertices.
-  \item Extra: For the Euler line (1.5), as long as the triangle is not equilateral, H, G, and O all lie on one straight line, with G sitting between H and O and HG = 2 * GO.
-\end{itemize}
+\subsection{The Euler line}
 
-\vspace{12.65bp}
+\begin{theorem}[Euler line]
+In a triangle that is not equilateral, the orthocenter $H$, the centroid $G$, and the circumcenter $O$ are collinear, and $\overline{HG}=2\,\overline{GO}$.
+\end{theorem}
 
-\subsection*{1.1 Medians}
+To prove it, put the circumcenter at the origin so $O=0$ and $|A|=|B|=|C|=R$, while the centroid is $G=(A+B+C)/3$. Setting $H=A+B+C$ gives the orthocenter because
+\[
+(H-A)\cdot(B-C)=(B+C)\cdot(B-C)=|B|^2-|C|^2=R^2-R^2=0,
+\]
+meaning $H$ lies on the altitude from $A$, and the exact same check works for $B$ and $C$. Since $H=3G$, point $G$ lies on line $HO$ with $H-G=2(G-O)$, giving the $2:1$ ratio.
 
-\vspace{19.43bp}
+At this point, the first four theorems stop looking like four separate coincidences.
 
-My thinking on medians comes from a balance idea. If each vertex pulls equally, the balance point should be the ordinary average of the three vertices, and if that average lies on one median, symmetry means it lies on all three.
+\subsection{What the five theorems are searching for}
 
-\vspace{12.65bp}
+There are two senses of having ``a theory'' here.
 
-Theorem 1.1 states that in triangle ABC, the three medians are concurrent at the centroid G, and if D is the midpoint of BC, then AG = 2 * GD. You can prove this with similar triangles, vectors, or coordinates, though vectors are the quickest. Since D = (B + C) / 2, going 2/3 of the way from A to D gives A + (2/3) * (D - A) = (1/3) * A + (2/3) * ((B + C) / 2) = (A + B + C) / 3. Because this formula treats A, B, and C symmetrically, the other two medians pass through the same point. Still, this does not explain why three lines from vertices to opposite sides keep meeting for completely different choices of where those lines land on the opposite sides.
+First, it is a theory of incidence because the main conclusions are usually that three lines meet or three points lie on a line, even when lengths and angles help set up the picture.
 
-\vspace{12.65bp}
+Second, it is one main calculation. When lines go from vertices to opposite sides, meeting is tested by a product of three ratios (Ceva's theorem), and when a line cuts the three side lines, collinearity is tested by a similar ratio product with the opposite sign (Menelaus's theorem).
 
-\subsection*{1.2 Altitudes}
-
-\vspace{19.43bp}
-
-Because right angles are built right into altitudes, this theorem looks like it genuinely needs the Euclidean metric. Something important to watch out for is an obtuse triangle, where the feet of the altitudes and H move outside the triangle.
-
-\vspace{12.65bp}
-
-Theorem 1.2 says that in triangle ABC, the three altitudes meet at a single point called the orthocenter H. For an acute triangle, the diagram stays neat and H sits inside, while for an obtuse triangle, H lands outside. That shows that "the foot on the opposite side" has to be allowed anywhere along the line through that side, not just on the segment itself, which is what signed lengths will fix in Section 3. I will cover the proof later using a larger triangle in Section 6 and Ceva's theorem in Sections 4 and 7.
-
-\vspace{12.65bp}
-
-\subsection*{1.3 Angle Bisectors}
-
-\vspace{19.43bp}
-
-Any point on an angle bisector is equally far from both sides of that angle. If two angle bisectors meet, that point has the same distance to all three sides, which forces the third bisector through it too. Another way to look at a bisector is that it really tells you how the line cuts the opposite side.
-
-\vspace{12.65bp}
-
-Theorem 1.3 states that the three internal angle bisectors of triangle ABC are concurrent at the incenter I, which is the center of the unique incircle. The standard proof uses the angle bisector theorem, meaning the bisector from A divides BC in the ratio AB : AC, and then tracks ratios. So even an angle theorem is really about how a line from a vertex intersects the opposite side line.
-
-\vspace{12.65bp}
-
-\subsection*{1.4 Perpendicular Bisectors}
-
-\vspace{19.43bp}
-
-This works similarly to angle bisectors, except it uses vertices instead of sides. Being equally far from A and B, and also equally far from B and C, makes the distances to all three vertices equal.
-
-\vspace{12.65bp}
-
-Theorem 1.4 states that the perpendicular bisectors of the three sides are concurrent at the circumcenter O, which is the center of the unique circumcircle. This is not a cevian theorem because the lines do not start at A, B, or C; each perpendicular bisector is the set of points equidistant from two vertices. I include it here because it completes the four classical triangle centers and because O, G, and H end up connected.
-
-\vspace{12.65bp}
-
-\subsection*{1.5 The Euler Line}
-
-\vspace{19.43bp}
-
-If you place the origin at O, all three vertices have the same length R, which helps dot products cancel out. You can guess H = A + B + C and verify that it satisfies the right perpendicularity conditions.
-
-\vspace{12.65bp}
-
-Theorem 1.5 states that if a triangle is not equilateral, then H, G, and O are collinear and HG = 2 * GO. To prove it, put the circumcenter at the origin so O = 0 and |A| = |B| = |C| = R, while the centroid is G = (A + B + C) / 3. Setting H = A + B + C gives the orthocenter because (H - A) . (B - C) = (B + C) . (B - C) = |B|\textasciicircum{}2 - |C|\textasciicircum{}2 = R\textasciicircum{}2 - R\textasciicircum{}2 = 0, meaning H lies on the altitude from A, and the exact same check works for B and C. Since H = 3 * G, point G lies on line HO with H - G = 2 * G = 2 * (G - O), giving the 2 : 1 ratio. At this point, the first four theorems stop looking like four separate coincidences.
-
-\vspace{12.65bp}
-
-\subsection*{1.6 What the Five Theorems Are Searching For}
-
-\vspace{14.55bp}
-
-Looking at each theorem in one short line shows whether side ratios or distances do the main work. Medians point toward three side ratios multiplying to 1 (specifically 1 * 1 * 1 = 1). Altitudes point toward needing signs because feet can land outside the sides. Angle bisectors point toward converting angles into side ratios. Perpendicular bisectors point toward circles and equal distances, which goes beyond Ceva's theorem. Finally, the Euler line points toward the connection among the centers, which relies on the full Euclidean metric.
-
-\vspace{12.65bp}
-
-There are also two senses of having "a theory" here. First, it is a theory of incidence because the main conclusions are usually that three lines meet or three points lie on a line, even when lengths and angles help set up the picture. Second, it is one main calculation: when lines go from vertices to opposite sides, meeting is tested by a product of three ratios (Ceva's theorem), and when a line cuts the three side lines, collinearity is tested by a similar ratio product with the opposite sign (Menelaus's theorem). Overall, this overture suggests that beneath the diagrams, much of Euclidean geometry runs on signed ratios along lines plus a few basic facts about points and lines.
-
-\end{document}
+Overall, this overture suggests that beneath the diagrams, much of Euclidean geometry runs on signed ratios along lines plus a few basic facts about points and lines.
