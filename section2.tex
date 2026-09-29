@@ -1,78 +1,46 @@
-\RequirePackage{fix-cm}
-\documentclass[letterpaper,11pt]{article}
+\section{History and meta-theory: what is Euclidean about Euclidean geometry?}
 
-\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
+\subsection{Euclid and the parallel postulate}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{textcomp}
-\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{microtype}
-\microtypesetup{protrusion=false,expansion=false}
-\DisableLigatures{encoding=*,family=*}
+Euclid's \emph{Elements}, from around 300~BCE, builds plane geometry as a chain of propositions starting from definitions, common notions, and five postulates. The first four are modest and local because you can carry them out on a finite piece of paper: there is one line through two points, a segment can be extended as far as you like, there is a circle with any center and radius, and all right angles are equal. The fifth is the parallel postulate. It says that if a line crosses two others and the inside angles on one side add to less than two right angles, the two lines meet on that side.
 
-\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
-\usepackage[document]{ragged2e}
-\setlength{\RaggedRightRightskip}{0pt plus 1fil}
-\setlength{\RaggedRightParindent}{0pt}
-\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
-\hyphenpenalty=10000
-\exhyphenpenalty=0
-\frenchspacing
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\setlength{\topskip}{11bp}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{9bp}
+Almost everything that feels ordinary relies on this fifth postulate, including the fact that the angles of a triangle add to $180^\circ$, similar triangles, the Pythagorean theorem, and ratio facts about parallel lines. The cleanest restatement is Playfair's version, which says that through a point not on a given line there is at most one parallel to that line.
 
-\usepackage{enumitem}
-\setlist[itemize]{label=-,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+To prove that a rule cannot be derived from the others, you have to build a world where the other rules work and that one fails. In the 1800s, mathematicians discovered consistent geometries where the parallel postulate breaks. Hyperbolic geometry has infinitely many parallels through the point. Spherical geometry has zero parallels because great circles always meet.
 
-\RenewDocumentCommand{\section}{s m}{\par #2\par}
-\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+So one exact meaning of Euclidean geometry is the geometry of the plane where the parallel postulate holds, along with modern axioms for incidence, order, congruence, and continuity.
 
-\pagestyle{empty}
+\subsection{Hilbert and the decision to stop pretending Euclid was complete}
 
-\AtBeginDocument{\catcode`\'=\active}
-{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+Euclid sometimes reads facts directly off the diagram without stating a rule for them. The famous case is his very first construction, where two circles are drawn and obviously cross, even though no postulate guarantees they intersect. Hilbert rebuilt the subject by writing down every axiom explicitly so nothing is assumed from the picture. For these notes, the main idea matters more than memorizing every rule.
 
-\begin{document}
-
-\section*{Section 2. History and Meta-theory: What Is Euclidean About Euclidean Geometry?}
-
-\subsection*{Important Concepts}
-
-\begin{itemize}
-  \item A postulate or axiom is a rule we agree on at the start and do not prove.
-  \item Euclid's first four postulates say that there is one line through two points, a segment can be extended forever, a circle exists for any center and radius, and all right angles are equal.
-  \item Euclid's fifth postulate, the parallel postulate, says that if a line crosses two others and the inside angles on one side add to less than 180 degrees, the two lines meet on that side.
-  \item Playfair's version states that through a point not on a line, there is at most one parallel to that line. A rule is independent if it cannot be proved from the others, and the fifth postulate is independent of the rest.
-  \item In hyperbolic geometry, there are infinitely many parallels through a point off a line. In spherical geometry, lines are great circles and always meet, so there are no parallels.
-  \item Absolute geometry is everything you can prove without using any parallel rule, which makes it true in both Euclidean and hyperbolic geometry.
-  \item Under Klein's view, a geometry is a space plus a group of allowed moves, and a theorem of that geometry is a statement that survives every allowed move.
-  \item The four layers are projective, affine, similarity, and rigid Euclidean, where each layer allows fewer moves than the one before and therefore keeps more facts.
-  \item Finally, an invariant is something that does not change under the allowed moves.
+\begin{itemize}[leftmargin=1.3em]
+  \item Incidence tells you which points are on which lines.
+  \item Order tells you which point is between two others.
+  \item Congruence tells you when segments or angles can be laid on top of each other.
+  \item Parallelism provides the Euclidean fork in the road.
+  \item Continuity ensures the line has no holes.
 \end{itemize}
 
-\subsection*{2.1 Euclid and the Parallel Postulate}
+If a proof uses only incidence and order, it does not use the Euclidean metric at all, even if it is drawn on normal paper. If it uses congruence without saying there is only one parallel, it may already be true in absolute geometry, which is the shared part of Euclidean and hyperbolic geometry. If it uses $\angle BAC+\angle ABC+\angle ACB=180^\circ$, the Pythagorean theorem, or similar triangles from parallel lines, it is truly Euclidean because each of those requires the parallel postulate.
 
-The first four postulates are things you could check with a ruler and compass on a page, while the fifth talks about where two lines meet, possibly very far away. That difference is why people noticed it from the start. I’m learning that euclid's elements, from like 300 BCE, build plane geometry as a chain of propositions starting from definitions, common notions, and five postulates. The first four are modest and local because you can carry them out on a finite piece of paper: there is one line through two points, a segment can be extended as far as you like, there is a circle with any center and radius, and all right angles are equal. The fifth postulate makes a promise about something that could happen a mile off the page, since if the interior angles on one side of a transversal add up to 179.9 degrees, you would never see the lines meet on paper, yet the rule guarantees they do. Almost everything that feels ordinary relies on this fifth postulate, including the fact that the angles of a triangle add to 180 degrees, similar triangles, the Pythagorean theorem, and ratio facts about parallel lines. If you take away the fifth postulate, all of those disappear too. In what I have seen, the cleanest restatement is Playfair's version, which says that through a point not on a given line there is at most one parallel to that line. To prove that a rule cannot be derived from the others, you have to build a world where rules 1 through 4 work and rule 5 fails. Then in 1800s, mathematicians discovered consistent geometries where the parallel postulate breaks: hyperbolic geometry has infinitely many parallels through the point, spherical geometry has zero parallels because great circles always meet, and Euclidean geometry has exactly one. The sphere is a slightly different kind of example than the hyperbolic plane because it also breaks other assumptions, like lines going on forever, whereas the hyperbolic plane truly proves independence because only the parallel rule changes. So one exact meaning of Euclidean geometry is the geometry of the plane where the parallel postulate holds, along with modern axioms for incidence, order, congruence, and continuity.
+\subsection{Klein and the classification by transformations}
 
-\subsection*{2.2 Hilbert: Stop Pretending Euclid Was Complete}
+The second exact meaning of Euclidean geometry comes from Klein's Erlangen program, where a geometry is a space together with a group of allowed transformations, and its theorems are the statements that do not change under that group. The more ways you are allowed to stretch the picture, the fewer facts survive, so a theorem that survives a lot of stretching is actually using very little.
 
-Euclid sometimes reads facts directly off the diagram without stating a rule for them and one of those famous cases is his very first construction example, where two circles are drawn and obviously cross, even though no postulate guarantees they intersect. I see that there was a version that rebuilt the subject by writing down every axiom explicitly so nothing is assumed from the picture. For these notes, the main idea matters more than memorizing every rule. The axioms come in five groups: incidence tells you which points are on which lines, order tells you which point is between two others, congruence tells you when segments or angles can be laid on top of each other, parallelism provides the Euclidean fork in the road, and continuity ensures the line has no holes. By circling the facts used in each proof, the strongest fact you use tells you which geometry the theorem really belongs to. If a proof uses only incidence and order, it does not use the Euclidean metric at all, even if it is drawn on normal paper. If it uses congruence without saying there is only one parallel, it may already be true in absolute geometry, which is the shared part of Euclidean and hyperbolic geometry. If it uses angle A + angle B + angle C = 180 degrees, the Pythagorean theorem, or similar triangles from parallel lines, it is truly Euclidean because each of those requires the parallel postulate. For instance, saying the base angles of an isosceles triangle are equal only needs congruence (flipping the triangle over), so it is absolute, while saying the angles add to 180 degrees needs a parallel line through the top vertex, so it is Euclidean.
+Four layers matter here.
 
-\subsection*{2.3 Klein: Sort Geometries by Their Moves}
+\begin{itemize}[leftmargin=1.3em]
+  \item Projective geometry keeps incidence, cross ratios, and straight lines staying straight, while distances and angles are gone. Pappus and Desargues live here.
+  \item Affine geometry also keeps parallel lines and ratios of lengths along the same or parallel lines. Cut ratios are affine invariants, so Ceva and Menelaus are really affine theorems that happen to be taught in a Euclidean class.
+  \item Similarity geometry also keeps angles and all length ratios, though not actual size.
+  \item Rigid Euclidean geometry keeps distances and angles, and its allowed moves are translations, rotations, reflections, and glide reflections.
+\end{itemize}
 
-For this one, the second exact meaning of Euclidean geometry comes from Klein's Erlangen program, where a geometry is a space together with a group of allowed transformations, and its theorems are the statements that do not change under that group. I imagine it more like a game in that the more ways you are allowed to stretch the picture, the fewer facts survive, so a theorem that survives a lot of stretching is actually using very little. Four layers matter here. Projective geometry keeps incidence, cross ratios, and straight lines staying straight, while distances and angles are gone; Pappus and Desargues live here. Affine geometry also keeps parallel lines and ratios of lengths along the same or parallel lines, which means cut ratios are affine invariants, so Ceva and Menelaus are really affine theorems that happen to be taught in a Euclidean class. Similarity geometry also keeps angles and all length ratios, though not actual size. Rigid Euclidean geometry keeps distances and angles, and its allowed moves are translations, rotations, reflections, and glide reflections.
+Applying an affine map to each picture in the overture shows which theorem breaks. Medians are affine because midpoints stay midpoints under a linear map, even one that ruins circles and right angles. Angle bisectors fall in between because bisecting an angle requires angles, making it a similarity idea. Altitudes, the circumcenter, and the Euler line use perpendicular lines and equal distances, so the orthocenter and circumcenter are metric constructions.
 
-Applying an affine map to each picture in Section 1 shows which theorem breaks and turns the overture into something more organized than a pile of tricks. Medians are affine because midpoints stay midpoints under a linear map, even one that ruins circles and right angles. Angle bisectors fall in between because bisecting an angle requires angles, making it a similarity idea. Altitudes, the circumcenter, and the Euler line use perpendicular lines and equal distances, so the orthocenter and circumcenter are metric constructions. A quick mental test is to shear the picture sideways: the medians still work, but the altitudes stop being altitudes because the right angles are gone.
+\subsection{What this module treats as Euclidean}
 
-\subsection*{2.4 What This Module Treats as Euclidean}
+In this module, Euclidean geometry means the plane equipped with the usual incidence and betweenness of points and lines, directed distances along a line, signed areas of triangles, the parallel postulate used freely through similar triangles and intercept theorems, and the usual sine and cosine of Euclidean angles for trigonometric Ceva.
 
-In this module, Euclidean geometry means the plane equipped with the usual incidence and betweenness of points and lines, directed distances along a line, signed areas of triangles, the parallel postulate used freely through similar triangles and intercept theorems, and the usual sine and cosine of Euclidean angles for trigonometric Ceva. Coordinates are allowed as a check, although the main proofs do not need them, and hyperbolic geometry is not developed here. The main historical point to keep in mind is that if a proof never uses anything that fails in affine geometry, then the theorem is more general than Euclidean geometry, which is a good thing. Ceva and Menelaus are the best examples: they are usually presented as Euclidean triangle theorems, but their real home is signed ratios on the side lines of a triangle, which is purely affine data.
-
-\end{document}
+Coordinates are allowed as a check, although the main proofs do not need them, and hyperbolic geometry is not developed here. The main historical point to keep in mind is that if a proof never uses anything that fails in affine geometry, then the theorem is more general than Euclidean geometry, which is a good thing. Ceva and Menelaus are the best examples: they are usually presented as Euclidean triangle theorems, but their real home is signed ratios on the side lines of a triangle, which is purely affine data.
