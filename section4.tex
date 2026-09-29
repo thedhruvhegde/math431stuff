@@ -2,7 +2,24 @@
 
 \subsection{The configuration}
 
-A cevian from $A$ is a line through $A$ that hits line $BC$ at a point $D$ that is not $B$ or $C$, with $E$ on $CA$ and $F$ on $AB$ defined the same way. Start at $B$ and walk around the triangle so each ratio is the first piece over the second piece along the walk.
+Let $ABC$ be a triangle, meaning three noncollinear points. A cevian from $A$ is a line through $A$ that meets the line $BC$ at a point $D$ distinct from $B$ and $C$. Likewise, cevians from $B$ and $C$ meet the lines $CA$ and $AB$ at $E$ and $F$ respectively.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+  \coordinate (A) at (0.2,3.4);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5.4,0);
+  \coordinate (D) at (3.2,0);
+  \coordinate (E) at ($(C)!0.45!(A)$);
+  \coordinate (F) at ($(A)!0.4!(B)$);
+  \coordinate (P) at (intersection of A--D and B--E);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (A)--(D) (B)--(E) (C)--(F);
+  \foreach \Q/\lab/\pos in {A/A/above,B/B/below left,C/C/below right,D/D/below,E/E/right,F/F/left,P/P/above right} {
+    \node[pt,label=\pos:$\lab$] at (\Q) {};
+  }
+\end{tikzpicture}
+\end{center}
 
 \begin{theorem}[Ceva, directed form]
 The cevians $AD$, $BE$, $CF$ are concurrent if and only if
@@ -12,32 +29,43 @@ The cevians $AD$, $BE$, $CF$ are concurrent if and only if
 \end{equation}
 \end{theorem}
 
-This result is due to Ceva in 1678.
-
-\begin{example}
-If the cevians meet and $BD:DC=2:3$ and $CE:EA=1:2$, then $\frac23\cdot\frac12\cdot\frac{AF}{FB}=1$, which gives $AF/FB=3$. With mass points, we can take weights $1$, $3$, $2$ at $A$, $B$, $C$. The weight at $D$ is $3+2=5$, so $AP:PD=5:1$.
-\end{example}
+The identity is due to Giovanni Ceva in 1678. The trigonometric form is older in pieces. The directed form is the one that belongs in a modern course.
 
 \subsection{Forward implication, by barycentric masses}
 
-If $AD$, $BE$, and $CF$ are concurrent at $P$ off the side lines, put masses at the vertices so $P$ is the balance point. Let
+Assume $AD$, $BE$, and $CF$ meet at a point $P$ not on the side-lines. Define signed areas
 \[
 a=[PBC],\qquad b=[PCA],\qquad c=[PAB].
 \]
-On line $BC$, the point $D$ balances mass $b$ at $B$ and $c$ at $C$, giving $D=(bB+cC)/(b+c)$. By the section formula, $\overline{BD}:\overline{DC}=c:b$, and similarly for the other two sides. Multiplying gives
+Then $P$ is the barycenter of masses $a$, $b$, $c$ at $A$, $B$, $C$. Restricting to the line $BC$, the point $D=AP\cap BC$ is the barycenter of masses $b$ at $B$ and $c$ at $C$, so
 \[
-\frac{c}{b}\cdot\frac{a}{c}\cdot\frac{b}{a}=1.
+\overrightarrow{D}=\frac{b\,\overrightarrow{B}+c\,\overrightarrow{C}}{b+c}.
 \]
+The section formula says that this is the point with $\overline{BD}:\overline{DC}=c:b$. Hence
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{c}{b}=\frac{[PAB]}{[PCA]}.
+\]
+Cycling the vertices,
+\[
+\frac{\overline{CE}}{\overline{EA}}=\frac{a}{c}=\frac{[PBC]}{[PAB]},
+\qquad
+\frac{\overline{AF}}{\overline{FB}}=\frac{b}{a}=\frac{[PCA]}{[PBC]}.
+\]
+The product of the three ratios is $1$. This is \eqref{eq:ceva}.
 
 \subsection{Converse}
 
-Suppose the product equals $1$. Let $AD$ and $BE$ meet at $P$, and let $CP$ meet $AB$ at $F'$. Since $AD$, $BE$, and $CF'$ are concurrent, the forward direction gives
+Conversely, suppose \eqref{eq:ceva} holds, and suppose $AD$ and $BE$ meet at a point $P$. Let the line $CP$ meet the line $AB$ at $F'$. Apply the forward implication to the concurrent triple $AD$, $BE$, $CF'$:
 \[
 \frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF'}}{\overline{F'B}}=1.
 \]
-Comparing this with the given product shows $\overline{AF'}/\overline{F'B}=\overline{AF}/\overline{FB}$. Because a cut ratio corresponds to only one point on the line, $F'=F$, so $CF$ passes through $P$ too.
+The hypothesis says that the same product with $F$ in place of $F'$ equals $1$. Therefore
+\[
+\frac{\overline{AF'}}{\overline{F'B}}=\frac{\overline{AF}}{\overline{FB}}.
+\]
+A point on the line $AB$ is uniquely determined by its cut ratio with respect to $A$ and $B$. Hence $F'=F$, so $C$, $P$, and $F$ are collinear, and the three cevians meet at $P$.
 
-If $AD$ is parallel to $BE$, there is no intersection point $P$ in the ordinary plane, and these notes focus on configurations where the intersections exist.
+If $AD$ is parallel to $BE$, there is no point $P$ in the affine plane. In these notes the theorem is understood for configurations in which the relevant intersections exist.
 
 \subsection{Trigonometric Ceva}
 
