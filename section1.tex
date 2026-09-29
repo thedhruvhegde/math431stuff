@@ -1,16 +1,16 @@
 \section{Overture: five theorems in search of a theory}
 
-When three or more lines all go through one single point, they are concurrent. When three or more points all sit on one single line, they are collinear. A cevian is a line from a vertex of a triangle to a point on the opposite side line. Medians, altitudes, and angle bisectors are all cevians. A perpendicular bisector is not one, since it is the set of every point that is the same distance from two vertices.
+A first geometry course often feels like a sequence of diagrams in which extra lines appear and then three lines meet, or three points line up. Each proof is a short chase of similar triangles. Each theorem is true. What is missing is a sense of what the theorems are instances of.
 
-This section puts five results about concurrent lines and collinear points on the table.
+This section puts five such results on the table before any systematic language is built. They are not the only five one could choose. They are five that keep appearing, that look metric at first glance, and that later split cleanly according to how much Euclidean structure they actually use. The rest of the module will not prove all five in full. It will prove Ceva and Menelaus carefully, after signed ratios are in place, and it will recover the medians, the internal angle bisectors, and the altitudes as corollaries. The perpendicular bisectors and the Euler line remain as reminders that Euclidean geometry is larger than a product of three cut ratios.
 
 \subsection{Medians}
 
 \begin{theorem}[Concurrency of medians]
-In a triangle $ABC$, the three medians are concurrent at the centroid $G$. If $D$ is the midpoint of $BC$, then $\overline{AG}=2\,\overline{GD}$.
+In a triangle $ABC$, the three medians are concurrent. The common point $G$ is the centroid. It trisects each median, with the longer piece toward the vertex, so that if $D$ is the midpoint of $BC$ then $\overline{AG}=2\,\overline{GD}$.
 \end{theorem}
 
-You can prove this with similar triangles, vectors, or coordinates, though vectors are the quickest. Since $D=(B+C)/2$, going $2/3$ of the way from $A$ to $D$ gives $(A+B+C)/3$. Because this formula treats $A$, $B$, and $C$ symmetrically, the other two medians pass through the same point. Still, this does not explain why three lines from vertices to opposite sides keep meeting for completely different choices of where those lines land on the opposite sides.
+The usual school proofs use a midline and similar triangles, or vectors, or coordinates. Any of those proofs works. None of them explains why the same pattern, three lines from vertices to opposite sides, will keep succeeding for completely different choices of the three feet.
 
 \subsection{Altitudes}
 
@@ -18,7 +18,7 @@ You can prove this with similar triangles, vectors, or coordinates, though vecto
 In a triangle $ABC$, the three altitudes are concurrent. The common point is the orthocenter $H$.
 \end{theorem}
 
-Because right angles are built right into altitudes, this theorem looks like it genuinely needs the Euclidean metric. For an acute triangle, the diagram stays neat and $H$ sits inside, while for an obtuse triangle, $H$ lands outside. That shows that ``the foot on the opposite side'' has to be allowed anywhere along the line through that side, not just on the segment itself.
+Right angles are essential in the construction, so the statement looks as if it needs the Euclidean inner product. In an acute triangle the picture is friendly. In an obtuse triangle $H$ falls outside the triangle, which already hints that ``the foot on the opposite side'' should be allowed to lie on the line through the side, not only on the segment.
 
 \subsection{Angle bisectors}
 
@@ -26,7 +26,7 @@ Because right angles are built right into altitudes, this theorem looks like it 
 In a triangle $ABC$, the three internal angle bisectors are concurrent. The common point is the incenter $I$, which is the center of the unique incircle.
 \end{theorem}
 
-The standard proof uses the angle bisector theorem, meaning the bisector from $A$ divides $BC$ in the ratio $AB:AC$, and then tracks ratios. So even an angle theorem is really about how a line from a vertex intersects the opposite side line.
+The usual proof uses the angle bisector theorem, which is already a ratio statement on the opposite side, and then a ratio chase. Even this ``angle'' theorem is secretly a theorem about how a ray from a vertex cuts the opposite side-line.
 
 \subsection{Perpendicular bisectors}
 
@@ -34,13 +34,15 @@ The standard proof uses the angle bisector theorem, meaning the bisector from $A
 The perpendicular bisectors of the three sides of a triangle are concurrent. The common point is the circumcenter $O$, the center of the unique circumcircle.
 \end{theorem}
 
-This is not a cevian theorem because the lines do not start at $A$, $B$, or $C$; each perpendicular bisector is the set of points equidistant from two vertices. I include it here because it completes the four classical triangle centers and because $O$, $G$, and $H$ end up connected.
+This one is not a cevian theorem. The lines are not drawn from $A$, $B$, $C$ to the opposite sides. They are the loci of points equidistant from pairs of vertices. It is included here because it completes the classical four-centers picture, and because $O$, $G$, and $H$ are not independent once a Euclidean metric is present.
 
 \subsection{The Euler line}
 
 \begin{theorem}[Euler line]
-In a triangle that is not equilateral, the orthocenter $H$, the centroid $G$, and the circumcenter $O$ are collinear, and $\overline{HG}=2\,\overline{GO}$.
+In a triangle that is not equilateral, the orthocenter $H$, the centroid $G$, and the circumcenter $O$ are collinear, and $G$ divides the segment $HO$ in the ratio $2:1$, with $\overline{HG}=2\,\overline{GO}$.
 \end{theorem}
+
+This is the moment where the first four theorems stop feeling like four separate miracles. The same triangle produces several concurrent triples, and three of the resulting points are forced to line up with a definite ratio.
 
 To prove it, put the circumcenter at the origin so $O=0$ and $|A|=|B|=|C|=R$, while the centroid is $G=(A+B+C)/3$. Setting $H=A+B+C$ gives the orthocenter because
 \[
@@ -48,14 +50,13 @@ To prove it, put the circumcenter at the origin so $O=0$ and $|A|=|B|=|C|=R$, wh
 \]
 meaning $H$ lies on the altitude from $A$, and the exact same check works for $B$ and $C$. Since $H=3G$, point $G$ lies on line $HO$ with $H-G=2(G-O)$, giving the $2:1$ ratio.
 
-At this point, the first four theorems stop looking like four separate coincidences.
-
 \subsection{What the five theorems are searching for}
 
-There are two senses of having ``a theory'' here.
+The five theorems are searching for a theory in two senses.
 
-First, it is a theory of incidence because the main conclusions are usually that three lines meet or three points lie on a line, even when lengths and angles help set up the picture.
+First, a unifying incidence theory. Many of the conclusions are of the form ``three lines meet'' or ``three points line up.'' Lengths and angles are used in the constructions, but the punchline is often more primitive than the Euclidean metric.
 
-Second, it is one main calculation. When lines go from vertices to opposite sides, meeting is tested by a product of three ratios (Ceva's theorem), and when a line cuts the three side lines, collinearity is tested by a similar ratio product with the opposite sign (Menelaus's theorem).
+Second, a unifying computational theory. When the construction is made from vertices to opposite sides, as with medians, altitudes, and bisectors, the concurrency criterion is the same shape of product of three ratios. That criterion is Ceva's theorem. When the interesting object is a line cutting the three side-lines of a triangle, the collinearity criterion is Menelaus's theorem, and the formula is the same product with a change of sign.
 
-Overall, this overture suggests that beneath the diagrams, much of Euclidean geometry runs on signed ratios along lines plus a few basic facts about points and lines.
+The overture is therefore a promise. The five theorems are evidence that Euclidean geometry, once one looks past the diagrams, is organized by signed ratios on lines and by a small number of incidence identities.
+
