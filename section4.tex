@@ -69,49 +69,81 @@ If $AD$ is parallel to $BE$, there is no point $P$ in the affine plane. In these
 
 \subsection{Trigonometric Ceva}
 
-In any triangle, a side divided by the sine of the opposite angle is the same for all three sides, so a side ratio can be traded for a sine ratio.
-
 \begin{theorem}[Trigonometric Ceva]
 The cevians $AD$, $BE$, $CF$ are concurrent if and only if
 \begin{equation}
 \label{eq:trceva}
 \frac{\sin\angle BAD}{\sin\angle CAD}\cdot\frac{\sin\angle CBE}{\sin\angle ABE}\cdot\frac{\sin\angle ACF}{\sin\angle BCF}=1,
 \end{equation}
-using signed sines, or plain sines when all three cevians are inside.
+where the sines are signed in the same way as oriented angles. For the all-internal case, unsigned sines already suffice.
 \end{theorem}
 
 \begin{proof}
-Applying the law of sines to triangles $ABD$ and $ACD$ gives $BD/\sin\angle BAD=AB/\sin\angle ADB$ and $DC/\sin\angle CAD=AC/\sin\angle ADC$. Since the angles at $D$ add to $180^\circ$, their sines are equal, and dividing gives
+Apply the law of sines in triangles $ABD$ and $ACD$:
 \[
-\frac{BD}{DC}=\frac{\sin\angle BAD}{\sin\angle CAD}\cdot\frac{AB}{AC}.
+\frac{\overline{BD}}{\sin\angle BAD}=\frac{\overline{AB}}{\sin\angle ADB},
+\qquad
+\frac{\overline{DC}}{\sin\angle CAD}=\frac{\overline{AC}}{\sin\angle ADC}.
 \]
-Doing the same at $B$ and $C$ and multiplying leaves $\frac{AB}{AC}\cdot\frac{BC}{BA}\cdot\frac{CA}{CB}=1$, so the Ceva side product equals the sine product and one equals $1$ if and only if the other equals $1$.
+The angles $\angle ADB$ and $\angle ADC$ are adjacent on a straight line, so they sum to $\pi$ and have equal sines. Therefore
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{\sin\angle BAD}{\sin\angle CAD}\cdot\frac{\overline{AB}}{\overline{AC}}.
+\]
+Cycle the identity around the triangle:
+\begin{align*}
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}
+&=
+\left(\frac{\sin\angle BAD}{\sin\angle CAD}\cdot\frac{\overline{AB}}{\overline{AC}}\right)
+\left(\frac{\sin\angle CBE}{\sin\angle ABE}\cdot\frac{\overline{BC}}{\overline{BA}}\right)
+\left(\frac{\sin\angle ACF}{\sin\angle BCF}\cdot\frac{\overline{CA}}{\overline{CB}}\right).
+\end{align*}
+The side-length factors cancel:
+\[
+\frac{\overline{AB}}{\overline{AC}}\cdot\frac{\overline{BC}}{\overline{BA}}\cdot\frac{\overline{CA}}{\overline{CB}}=1.
+\]
+Thus the Ceva product of directed side ratios equals the trigonometric product. Concurrent cevians occur if and only if either product equals $1$.
 \end{proof}
 
 \subsection{Corollaries that recover the overture}
 
 \begin{corollary}[Medians]
-If $D$, $E$, and $F$ are midpoints, each directed ratio is $1$, so $1\cdot 1\cdot 1=1$ and the medians are concurrent.
+If $D$, $E$, and $F$ are midpoints, then each directed ratio equals $1$, so the product in \eqref{eq:ceva} equals $1$, so the medians are concurrent.
 \end{corollary}
 
 \begin{lemma}[Angle bisector theorem]
-If the internal bisector of $\angle BAC$ meets $BC$ at $D$, then $BD/DC=AB/AC$.
+If the internal bisector of $\angle BAC$ meets line $BC$ at $D$, then
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{\overline{AB}}{\overline{AC}}.
+\]
 \end{lemma}
 
 \begin{proof}
-In the formula from the last proof, equal angles at $A$ make the sine ratio equal to $1$.
+This is trigonometric Ceva's local identity, or a direct law-of-sines argument. In triangles $ABD$ and $ACD$ the angles at $A$ are equal, and $\sin\angle ADB=\sin\angle ADC$, so $\overline{BD}/\overline{DC}=\overline{AB}/\overline{AC}$.
 \end{proof}
 
 \begin{corollary}[Internal angle bisectors]
-Substituting $BD/DC=AB/AC$, $CE/EA=BC/BA$, and $AF/FB=CA/CB$ gives a product of $1$, so the internal angle bisectors are concurrent, while external bisectors give negative ratios and lead to excenters.
+By the angle bisector theorem,
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{\overline{AB}}{\overline{AC}},
+\qquad
+\frac{\overline{CE}}{\overline{EA}}=\frac{\overline{BC}}{\overline{BA}},
+\qquad
+\frac{\overline{AF}}{\overline{FB}}=\frac{\overline{CA}}{\overline{CB}}.
+\]
+The product is $1$, so the internal bisectors are concurrent. External bisectors correspond to negative ratios and produce the excenters.
 \end{corollary}
 
 \begin{corollary}[Altitudes]
-In an acute triangle, $\angle ADB=90^\circ$ makes $\angle BAD=90^\circ-B$ and $\angle CAD=90^\circ-C$, so $\sin\angle BAD/\sin\angle CAD=\cos B/\cos C$. Going around gives
+If $AD$, $BE$, $CF$ are altitudes in an acute triangle, then in triangle $ABD$ one has $\angle ADB=\pi/2$ and $\angle ABD=B$, so $\angle BAD=\pi/2-B$. Likewise $\angle CAD=\pi/2-C$. Therefore
 \[
-\frac{\cos B}{\cos C}\cdot\frac{\cos C}{\cos A}\cdot\frac{\cos A}{\cos B}=1,
+\frac{\sin\angle BAD}{\sin\angle CAD}=\frac{\cos B}{\cos C}.
 \]
-so trigonometric Ceva shows the altitudes are concurrent. The obtuse case works the same way with signed sines. This uses a genuinely Euclidean fact because the angles of a triangle add to $180^\circ$.
+Cycling gives
+\[
+\frac{\cos B}{\cos C}\cdot\frac{\cos C}{\cos A}\cdot\frac{\cos A}{\cos B}=1.
+\]
+Trigonometric Ceva applies, so the altitudes are concurrent. In the obtuse case the same identity holds with signed sines. This uses a genuinely Euclidean fact, namely $A+B+C=\pi$.
 \end{corollary}
 
-Ceva's theorem does not cover perpendicular bisectors because they are not cevians, nor the Euler line because it is a distance statement about centers, though it covers every theorem where three vertex-to-opposite-side lines meet.
+The perpendicular bisectors are not a Ceva configuration, and the Euler line is a metric relation among centers rather than a cevian product. They remain in the overture as reminders that Euclidean geometry is larger than Ceva. What Ceva does unify is every concurrence of three vertex-to-side lines.
+
