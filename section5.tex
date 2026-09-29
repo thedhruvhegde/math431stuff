@@ -1,75 +1,79 @@
-\RequirePackage{fix-cm}
-\documentclass[letterpaper,11pt]{article}
+\section{Menelaus's theorem}
 
-\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
+\subsection{The configuration}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{textcomp}
-\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{microtype}
-\microtypesetup{protrusion=false,expansion=false}
-\DisableLigatures{encoding=*,family=*}
+A transversal is a line that cuts the three side lines $BC$, $CA$, and $AB$ at $D$, $E$, and $F$ while missing the vertices. Usually the line cuts two sides inside and the third outside, and signs handle that automatically.
 
-\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
-\usepackage[document]{ragged2e}
-\setlength{\RaggedRightRightskip}{0pt plus 1fil}
-\setlength{\RaggedRightParindent}{0pt}
-\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
-\hyphenpenalty=10000
-\exhyphenpenalty=0
-\frenchspacing
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\setlength{\topskip}{11bp}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{9bp}
+\begin{theorem}[Menelaus, directed form]
+The points $D$ on line $BC$, $E$ on line $CA$, and $F$ on line $AB$ are collinear if and only if
+\begin{equation}
+\label{eq:men}
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}=-1.
+\end{equation}
+\end{theorem}
 
-\usepackage{enumitem}
-\setlist[itemize]{label=-,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+Menelaus of Alexandria, around 100~CE, proved a version on the sphere, while the flat signed version sits alongside Ceva's theorem.
 
-\RenewDocumentCommand{\section}{s m}{\par #2\par}
-\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+\subsection{Proof by barycentric coordinates}
 
-\pagestyle{empty}
+Each foot has one zero weight, so the determinant has three zeros and only two terms remain. Write
+\[
+D=(0:d_B:d_C),\qquad
+E=(e_A:0:e_C),\qquad
+F=(f_A:f_B:0).
+\]
+By the section formula,
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{d_C}{d_B},\qquad
+\frac{\overline{CE}}{\overline{EA}}=\frac{e_A}{e_C},\qquad
+\frac{\overline{AF}}{\overline{FB}}=\frac{f_B}{f_A}.
+\]
+Three points lie on one line if and only if the determinant of their barycentric coordinates equals $0$. Here that determinant is
+\[
+\det
+\begin{pmatrix}
+0 & d_B & d_C \\
+e_A & 0 & e_C \\
+f_A & f_B & 0
+\end{pmatrix}
+=
+d_B e_C f_A + d_C e_A f_B.
+\]
+Since no foot is a vertex, none of the denominators are zero, so setting this equal to $0$ is equivalent to
+\[
+\frac{d_C}{d_B}\cdot\frac{e_A}{e_C}\cdot\frac{f_B}{f_A}=-1.
+\]
+Because the left side is the Menelaus product and every step is reversible, both directions are proved at once.
 
-\AtBeginDocument{\catcode`\'=\active}
-{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+\subsection{A synthetic sketch with a parallel}
 
-\begin{document}
+Suppose $D$, $E$, and $F$ are collinear, draw the line through $B$ parallel to $DEF$, and let it meet line $AC$ at $K$. By the intercept theorem,
+\[
+\frac{\overline{AF}}{\overline{FB}}=\frac{\overline{AE}}{\overline{EK}},\qquad
+\frac{\overline{BD}}{\overline{DC}}=\frac{\overline{KE}}{\overline{EC}}.
+\]
+Multiplying all three ratios, each top segment appears reversed on the bottom, giving $(-1)(-1)(-1)=-1$. The barycentric proof remains the main one because it also gives the converse.
 
-\section*{Section 5. Menelaus's Theorem}
+\subsection{Menelaus versus Ceva}
 
-\subsection*{Important Concepts}
-
-\begin{itemize}
-  \item A transversal is a line that cuts the three side lines BC, CA, and AB at D, E, and F while missing the vertices.
-  \item Menelaus's theorem (5.1) states that D, E, and F lie on one line if and only if (BD / DC) * (CE / EA) * (AF / FB) = -1.
-  \item Barycentric coordinates describe a point using three weights xA : xB : xC at the vertices, where only the ratio matters and a zero weight means the point lies on the opposite side line.
-  \item The collinearity test says three points lie on one line if and only if the 3 x 3 determinant of their barycentric coordinates equals 0.
-  \item Thales' intercept theorem states that parallel lines cut two transversals in the same ratios.
-  \item Finally, Pi is short for the product (BD / DC) * (CE / EA) * (AF / FB).
+Both theorems take one point on each side line and compute
+\[
+\Pi=\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}.
+\]
+\begin{itemize}[leftmargin=1.3em]
+  \item $\Pi=+1$ if and only if $AD$, $BE$, and $CF$ are concurrent (Ceva).
+  \item $\Pi=-1$ if and only if $D$, $E$, and $F$ are collinear (Menelaus).
 \end{itemize}
+Both cannot hold at once in a real triangle since $1$ is not equal to $-1$, matching the geometry that an interior point gives three interior feet while a line can only cross two sides on the inside.
 
-\subsection*{5.1-5.3 The Theorem and Its Proofs}
+\subsection{A worked example}
 
-This basically uses the same kind of setup as the Ceva warm-ups, except now one straight line cuts the triangle and the product equals -1. Suppose a line cuts AB at F with AF : FB = 1 : 2 and cuts CA at E with CE : EA = 1 : 1, both inside, and we want to find where it hits line BC. Solving (BD / DC) * 1 * (1 / 2) = -1 gives BD / DC = -2. Because it is negative, D is outside, with BD = -2 * DC = 2 * CD so D is twice as far from B as from C. If B = 0 and C = 3, then x / (3 - x) = -2 gives x = 6. Checking with coordinates B = (0, 0), C = (3, 0), and A = (0, 3) gives F = (0, 2) and E = (1.5, 1.5), so the slope of FE is -1 / 3, the line is y = 2 - x / 3, and setting y = 0 gives x = 6. In that same triangle, if AF : FB = 1 : 3 instead, then BD / DC = -3 and x = 4.5.
+\begin{example}
+A line $\ell$ meets $AB$ at its midpoint $F$ and meets line $BC$ at $D$ with $\overline{BD}=2\,\overline{DC}$. Where does it meet line $CA$?
+\end{example}
 
-For Theorem 5.1, a line can only cross the inside of two sides of a triangle, so the third crossing is always outside, giving one minus sign and explaining where -1 comes from. Let a line l meet side lines BC, CA, and AB at D, E, and F and miss the vertices. In directed form, D, E, and F are collinear if and only if (BD / DC) * (CE / EA) * (AF / FB) = -1. Usually the line cuts two sides inside and the third outside, and signs handle that automatically. Menelaus of Alexandria, around 100 CE, proved a version on the sphere, while the flat signed version sits alongside Ceva's theorem.
-
-To use the determinant test for a line, write each point as three weights and stack them as rows, since three points lie on one line if and only if one row is a combination of the other two, which makes the determinant 0. Expanding along the top row of a 3 x 3 determinant with entries a, b, c; d, e, f; g, h, i gives a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g). Using the earlier setup where AF : FB = 1 : 2 gives F = 2 : 1 : 0, E is a midpoint so E = 1 : 0 : 1, and BD / DC = -2 = dC / dB gives D = 0 : 1 : -2. The determinant of the rows (0, 1, -2), (1, 0, 1), and (2, 1, 0) is 0 - 1 * (0 - 2) + (-2) * (1 - 0) = 2 - 2 = 0. By contrast, the three midpoints 0 : 1 : 1, 1 : 0 : 1, and 1 : 1 : 0 have determinant 0 - 1 * (0 - 1) + 1 * (1 - 0) = 2, which is not 0, because they form the medial triangle rather than a line. The ratios flip because D = 0 : dB : dC = (dB * B + dC * C) / (dB + dC), so more weight on B pulls D closer to B, making BD shorter and giving BD / DC = dC / dB. For 1 : 1 : 1, 1 : 0 : 0, and 0 : 1 : 1, they are collinear (the determinant is 0), representing the centroid, A, and the midpoint of BC along a median.
-
-For the proof with barycentric coordinates, each foot has one zero weight, so the determinant has three zeros and only two terms remain. Write D = 0 : dB : dC, E = eA : 0 : eC, and F = fA : fB : 0. By the section formula, BD / DC = dC / dB, CE / EA = eA / eC, and AF / FB = fB / fA. The points are collinear if and only if the determinant of those three rows equals dB * eC * fA + dC * eA * fB = 0. Since no foot is a vertex, none of the denominators are zero, so this is equivalent to (dC / dB) * (eA / eC) * (fB / fA) = -1. Because the left side is the Menelaus product and every step is reversible, both directions are proved at once.
-
-For a synthetic sketch with a parallel line, draw one extra parallel so all three ratios land on line AC and cancel. Suppose D, E, and F are collinear, draw the line through B parallel to DEF, and let it meet line AC at K. By the intercept theorem, AF / FB = AE / EK and BD / DC = KE / EC. Multiplying all three gives Pi = (KE / EC) * (CE / EA) * (AE / EK), where each top segment appears reversed on the bottom (KE with EK, CE with EC, AE with EA), giving -1 * -1 * -1 = -1. The original notes only sketched this approach, while the barycentric proof remains the main one because it also gives the converse.
-
-\subsection*{5.4-5.5 Comparing and Using It}
-
-Because the product is the same, I think a set of three feet can satisfy at most one of the two theorems, and the sign tells which one. Both theorems take one point on each side line and compute Pi = (BD / DC) * (CE / EA) * (AF / FB). We have Pi = +1 if and only if AD, BE, and CF are concurrent (Ceva), and Pi = -1 if and only if D, E, and F are collinear (Menelaus). Both cannot hold at once in a real triangle since 1 is not equal to -1, matching the geometry that an interior point gives three interior feet while a line can only cross two sides on the inside.
-
-In Example 5.2, a line l meets AB at its midpoint F and meets line BC at D with BD = 2 * DC, and we want to find where it meets line CA. Menelaus gives 2 * (CE / EA) * 1 = -1, so CE / EA = -1 / 2. Because it is negative, E lies outside CA, and we have EA = -2 * CE. Using Chasles' relation CE + EA = CA gives -CE = CA, so CE = -CA, meaning C lies between E and A with EC = CA—in other words, C is the midpoint of EA.
-
-\end{document}
+Menelaus gives
+\[
+2\cdot\frac{\overline{CE}}{\overline{EA}}\cdot 1=-1,
+\]
+so $\overline{CE}/\overline{EA}=-1/2$. Because it is negative, $E$ lies outside $CA$, and we have $\overline{EA}=-2\,\overline{CE}$. Using Chasles' relation $\overline{CE}+\overline{EA}=\overline{CA}$ gives $\overline{CE}=-\overline{CA}$, meaning $C$ lies between $E$ and $A$ with $EC=CA$.
