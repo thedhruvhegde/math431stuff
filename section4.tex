@@ -1,76 +1,89 @@
-\RequirePackage{fix-cm}
-\documentclass[letterpaper,11pt]{article}
+\section{Ceva's theorem}
 
-\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
+\subsection{The configuration}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{textcomp}
-\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{microtype}
-\microtypesetup{protrusion=false,expansion=false}
-\DisableLigatures{encoding=*,family=*}
+A cevian from $A$ is a line through $A$ that hits line $BC$ at a point $D$ that is not $B$ or $C$, with $E$ on $CA$ and $F$ on $AB$ defined the same way. Start at $B$ and walk around the triangle so each ratio is the first piece over the second piece along the walk.
 
-\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
-\usepackage[document]{ragged2e}
-\setlength{\RaggedRightRightskip}{0pt plus 1fil}
-\setlength{\RaggedRightParindent}{0pt}
-\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
-\hyphenpenalty=10000
-\exhyphenpenalty=0
-\frenchspacing
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\setlength{\topskip}{11bp}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{9bp}
+\begin{theorem}[Ceva, directed form]
+The cevians $AD$, $BE$, $CF$ are concurrent if and only if
+\begin{equation}
+\label{eq:ceva}
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}=1.
+\end{equation}
+\end{theorem}
 
-\usepackage{enumitem}
-\setlist[itemize]{label=-,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+This result is due to Ceva in 1678.
 
-\RenewDocumentCommand{\section}{s m}{\par #2\par}
-\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+\begin{example}
+If the cevians meet and $BD:DC=2:3$ and $CE:EA=1:2$, then $\frac23\cdot\frac12\cdot\frac{AF}{FB}=1$, which gives $AF/FB=3$. With mass points, we can take weights $1$, $3$, $2$ at $A$, $B$, $C$. The weight at $D$ is $3+2=5$, so $AP:PD=5:1$.
+\end{example}
 
-\pagestyle{empty}
+\subsection{Forward implication, by barycentric masses}
 
-\AtBeginDocument{\catcode`\'=\active}
-{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+If $AD$, $BE$, and $CF$ are concurrent at $P$ off the side lines, put masses at the vertices so $P$ is the balance point. Let
+\[
+a=[PBC],\qquad b=[PCA],\qquad c=[PAB].
+\]
+On line $BC$, the point $D$ balances mass $b$ at $B$ and $c$ at $C$, giving $D=(bB+cC)/(b+c)$. By the section formula, $\overline{BD}:\overline{DC}=c:b$, and similarly for the other two sides. Multiplying gives
+\[
+\frac{c}{b}\cdot\frac{a}{c}\cdot\frac{b}{a}=1.
+\]
 
-\begin{document}
+\subsection{Converse}
 
-\section*{Section 4. Ceva's Theorem}
+Suppose the product equals $1$. Let $AD$ and $BE$ meet at $P$, and let $CP$ meet $AB$ at $F'$. Since $AD$, $BE$, and $CF'$ are concurrent, the forward direction gives
+\[
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF'}}{\overline{F'B}}=1.
+\]
+Comparing this with the given product shows $\overline{AF'}/\overline{F'B}=\overline{AF}/\overline{FB}$. Because a cut ratio corresponds to only one point on the line, $F'=F$, so $CF$ passes through $P$ too.
 
-\begin{itemize}
-  \item A cevian from A is a line through A that hits line BC at a point D that is not B or C, with E on CA and F on AB defined the same way.
-  \item Ceva's theorem (4.1) says that AD, BE, and CF all meet at one point if and only if (BD / DC) * (CE / EA) * (AF / FB) = 1, which you get by walking around the triangle B -> C -> A -> B and multiplying.
-  \item Trigonometric Ceva (4.2) is the same idea using sines of the angles the cevians make at the vertices: (sin(angle BAD) / sin(angle CAD)) * (sin(angle CBE) / sin(angle ABE)) * (sin(angle ACF) / sin(angle BCF)) = 1.
-  \item The angle bisector theorem (4.4) says the bisector from A cuts BC in the ratio of the neighboring sides, so BD / DC = AB / AC.
-  \item Mass point or barycenter means putting weights at the vertices so P is where the triangle balances.
-  \item The law of sines says that in any triangle, a side divided by the sine of the opposite angle is the same for all three sides.
-  \item As corollaries, medians, internal angle bisectors, and altitudes are each concurrent.
-\end{itemize}
+If $AD$ is parallel to $BE$, there is no intersection point $P$ in the ordinary plane, and these notes focus on configurations where the intersections exist.
 
-\subsection*{4.1-4.3 The Theorem and Its Proof}
+\subsection{Trigonometric Ceva}
 
-Before proving Ceva's theorem, it helps to see how it works when two ratios are known and the third has to make the product equal 1. If the cevians meet and BD : DC = 2 : 3 and CE : EA = 1 : 2, then (2 / 3) * (1 / 2) * (AF / FB) = 1, which gives AF / FB = 3. To test whether cevians meet when BD = 3, DC = 4, CE = 2, EA = 3, AF = 5, and FB = 2 all inside, multiplying (3 / 4) * (2 / 3) * (5 / 2) gives 5 / 4, which is not 1, so they do not meet. WIth those same lengths except changing FB, to make them meet you need AF / FB = 2, so FB = 2.5. For Theorem 4.1, start at B and walk around the triangle so each ratio is the first piece over the second piece along the walk. Let ABC be a triangle with D on line BC, E on line CA, and F on line AB, none of them a vertex. In directed form, AD, BE, and CF are concurrent if and only if (BD / DC) * (CE / EA) * (AF / FB) = 1. This result basically is due to Ceva in 1678, since assuming the lines are not parallel so the intersection points exist. And with mass points, you hang a weight on each vertex so every side balances at its foot, making the whole triangle balance where the cevians meet so you can read off ratios by adding weights. On a side, weight times distance is equal on both ends, the weight at a foot is the sum of the two ends, and the same balance rule works along a cevian. Suppose D is on BC with BD : DC = 2 : 3, E is on CA with CE : EA = 1 : 2, and cevians AD and BE meet at P. Along BC, wB * 2 = wC * 3, so we can take wB = 3 and wC = 2. Along CA, wC * 1 = wA * 2, which gives wA = 1. The weight at D is 3 + 2 = 5, so on cevian AD we have 1 * AP = 5 * PD, giving AP : PD = 5 : 1. Along AB, 1 * AF = 3 * FB gives AF : FB = 3 : 1, matching Ceva's theorem. The weights wA : wB : wC = 1 : 3 : 2 are the barycentric cordinates of P, since mass points and barycentric coordinates are the same thing. In that same setup, BP : PE = 1 : 1 because wB = 3 and wE = 1 + 2 = 3. For the forward direction, if AD, BE, and CF are concurrent at P off the side lines, put masses at the vertices so P is the balance point. Let a = PBC, b = PCA, and c = PAB, so P balances masses a, b, and c at A, B, and C. On line BC, D = AP intersection BC balances mass b at B and c at C, giving D = (b * B + c * C) / (b + c). By the section formula, BD : DC = c : b, so BD / DC = c / b, and similarly CE / EA = a / c and AF / FB = b / a. Multiplying gives (c / b) * (a / c) * (b / a) = 1. For the converse, suppose the product equals 1. Let AD and BE meet at P, and let CP meet AB at F'. Since AD, BE, and CF' are concurrent, the forward direction gives (BD / DC) * (CE / EA) * (AF' / F'B) = 1. Comparing this with the given product shows AF' / F'B = AF / FB. Because a cut ratio corresponds to only one point on the line, F' = F, so CF passes through P too. If AD is parallel to BE, there is no intersection point P in the ordinary plane, and these notes focus on configurations where the intersections exist.
+In any triangle, a side divided by the sine of the opposite angle is the same for all three sides, so a side ratio can be traded for a sine ratio.
 
-\subsection*{4.4 Trigonometric Ceva}
+\begin{theorem}[Trigonometric Ceva]
+The cevians $AD$, $BE$, $CF$ are concurrent if and only if
+\begin{equation}
+\label{eq:trceva}
+\frac{\sin\angle BAD}{\sin\angle CAD}\cdot\frac{\sin\angle CBE}{\sin\angle ABE}\cdot\frac{\sin\angle ACF}{\sin\angle BCF}=1,
+\end{equation}
+using signed sines, or plain sines when all three cevians are inside.
+\end{theorem}
 
-In a triangle, bigger angles face bigger sides, and side divided by sine of the opposite angle is the same for all three sides, so a side ratio can be traded for a sine ratio: a / sin(A) = b / sin(B) = c / sin(C). Dropping the height h from C to AB gives h = b * sin(A) and h = a * sin(B), so setting them equal and dividing proves the rule. For instance, if A = 30 degrees, B = 45 degrees, and a = 4, then b = 4 * sin(45 degrees) / sin(30 degrees) = 4 * sqrt(2), which is about 5.66. Trigonometric Ceva also relies on sin(180 degrees - theta) = sin(theta), meaning two supplementary angles have the same sine and cancel, such as sin(110 degrees) = sin(70 degrees). If D is on BC with angle BAD = 30 degrees, angle CAD = 90 degrees, AB = 6, and AC = 3, then (sin(30 degrees) / sin(90 degrees)) * (6 / 3) = 1, so D is the midpoint.
+\begin{proof}
+Applying the law of sines to triangles $ABD$ and $ACD$ gives $BD/\sin\angle BAD=AB/\sin\angle ADB$ and $DC/\sin\angle CAD=AC/\sin\angle ADC$. Since the angles at $D$ add to $180^\circ$, their sines are equal, and dividing gives
+\[
+\frac{BD}{DC}=\frac{\sin\angle BAD}{\sin\angle CAD}\cdot\frac{AB}{AC}.
+\]
+Doing the same at $B$ and $C$ and multiplying leaves $\frac{AB}{AC}\cdot\frac{BC}{BA}\cdot\frac{CA}{CB}=1$, so the Ceva side product equals the sine product and one equals $1$ if and only if the other equals $1$.
+\end{proof}
 
-Theorem 4.2 states that AD, BE, and CF are concurrent if and only if (sin(angle BAD) / sin(angle CAD)) * (sin(angle CBE) / sin(angle ABE)) * (sin(angle ACF) / sin(angle BCF)) = 1, using signed sines, or plain sines when all three cevians are inside. Applying the law of sines to triangles ABD and ACD gives BD / sin(angle BAD) = AB / sin(angle ADB) and DC / sin(angle CAD) = AC / sin(angle ADC). Since the angles at D add to 180 degrees, their sines are equal, and dividing gives BD / DC = (sin(angle BAD) / sin(angle CAD)) * (AB / AC). Doing the same at B and C and multiplying leaves (AB / AC) * (BC / BA) * (CA / CB) = 1, so the Ceva side product equals the sine product and one equals 1 if and only if the other equals 1.
+\subsection{Corollaries that recover the overture}
 
-\subsection*{4.5 Corollaries That Recover the Overture}
+\begin{corollary}[Medians]
+If $D$, $E$, and $F$ are midpoints, each directed ratio is $1$, so $1\cdot 1\cdot 1=1$ and the medians are concurrent.
+\end{corollary}
 
-Corollary 4.3 covers medians: if D, E, and F are midpoints, each directed ratio is 1, so 1 * 1 * 1 = 1 and the medians are concurrent.
+\begin{lemma}[Angle bisector theorem]
+If the internal bisector of $\angle BAC$ meets $BC$ at $D$, then $BD/DC=AB/AC$.
+\end{lemma}
 
-Lemma 4.4 is the angle bisector theorem: if the internal bisector of angle BAC meets BC at D, then BD / DC = AB / AC. From the earlier formula BD / DC = (sin(angle BAD) / sin(angle CAD)) * (AB / AC), equal angles at A make the sine ratio equal to 1.
+\begin{proof}
+In the formula from the last proof, equal angles at $A$ make the sine ratio equal to $1$.
+\end{proof}
 
-Corollary 4.5 covers internal angle bisectors: substituting BD / DC = AB / AC, CE / EA = BC / BA, and AF / FB = CA / CB gives a product of 1, so the internal angle bisectors are concurrent, while external bisectors give negative ratios and lead to excenters.
+\begin{corollary}[Internal angle bisectors]
+Substituting $BD/DC=AB/AC$, $CE/EA=BC/BA$, and $AF/FB=CA/CB$ gives a product of $1$, so the internal angle bisectors are concurrent, while external bisectors give negative ratios and lead to excenters.
+\end{corollary}
 
-Corollary 4.6 covers altitudes: altitudes form right triangles, so angles at each vertex are 90 degrees minus another angle, turning sines into cosines that cancel. In an acute triangle, angle ADB = 90 degrees makes angle BAD = 90 degrees - B and angle CAD = 90 degrees - C, so sin(angle BAD) / sin(angle CAD) = cos(B) / cos(C). Going around gives (cos(B) / cos(C)) * (cos(C) / cos(A)) * (cos(A) / cos(B)) = 1, so trigonometric Ceva shows the altitudes are concurrent, and the obtuse case works the same way with signed sines while a right triangle's altitudes meet at the right-angle vertex. This corollary uses a genuinely Euclidean fact because the angles of a triangle add to 180 degrees. Finally, Ceva's theorem does not cover perpendicular bisectors because they are not cevians, nor the Euler line because it is a distance statement about centers, though it covers every theorem where three vertex-to-opposite-side lines meet.
+\begin{corollary}[Altitudes]
+In an acute triangle, $\angle ADB=90^\circ$ makes $\angle BAD=90^\circ-B$ and $\angle CAD=90^\circ-C$, so $\sin\angle BAD/\sin\angle CAD=\cos B/\cos C$. Going around gives
+\[
+\frac{\cos B}{\cos C}\cdot\frac{\cos C}{\cos A}\cdot\frac{\cos A}{\cos B}=1,
+\]
+so trigonometric Ceva shows the altitudes are concurrent. The obtuse case works the same way with signed sines. This uses a genuinely Euclidean fact because the angles of a triangle add to $180^\circ$.
+\end{corollary}
 
-\end{document}
+Ceva's theorem does not cover perpendicular bisectors because they are not cevians, nor the Euler line because it is a distance statement about centers, though it covers every theorem where three vertex-to-opposite-side lines meet.
