@@ -1,49 +1,61 @@
 \section{Directed segments and cut ratios}
 
-I want one additional rule that works no matter what order the points are in. Lengths get a sign from a direction, and areas get a sign from a turning direction.
+Unsigned lengths make concurrence lemmas awkward as soon as a foot falls outside a segment. The orthocenter of an obtuse triangle is the standard picture. Signed quantities look like extra bureaucracy until the first converse proof, when they start cancelling instead of producing casework.
 
 \subsection{Orienting a line}
 
-An oriented line is a line where one direction is picked to be positive. The directed length $\overline{AB}$ is the distance from $A$ to $B$ if that direction agrees with the choice, and minus the distance if not.
+Fix a line $\ell$. Choose a direction on $\ell$, called the positive direction. Once that is done, the directed segment from $A$ to $B$ is assigned a real number: the Euclidean distance if the direction from $A$ to $B$ agrees with the orientation, and the negative of that distance otherwise.
 
 \begin{definition}[Directed length]
 If $A$ and $B$ lie on an oriented line, the directed length $\overline{AB}$ is a real number satisfying
 \[
 \overline{AB}=-\overline{BA},\qquad \overline{AB}+\overline{BC}=\overline{AC}
 \]
-for any third point $C$ on the same line. The second rule is Chasles' relation. In particular $\overline{AA}=0$.
+for any third point $C$ on the same line. The second identity is Chasles' relation. In particular $\overline{AA}=0$.
 \end{definition}
 
-The second rule is the whole point because it is true whether or not $B$ is between $A$ and $C$, whereas with plain lengths you would need cases. Putting coordinates $a$, $b$, $c$ on the line shows that $\overline{AB}+\overline{BC}=(b-a)+(c-b)=c-a=\overline{AC}$.
+The second identity is the whole point. It holds whether or not $B$ lies between $A$ and $C$. Unsigned lengths cannot add that way without cases.
 
-If I flip the positive direction, every directed length changes sign, but a ratio of two directed lengths on the same line does not change because top and bottom both flip.
+\begin{center}
+\begin{tikzpicture}
+  \draw[arr] (-0.4,0)--(7.2,0) node[right] {$\ell$};
+  \foreach \x/\lab in {0.8/A,2.6/B,5.4/C} {
+    \node[pt,label=below:$\lab$] at (\x,0) {};
+  }
+  \draw[arr,thick] (0.8,0.35)--(5.4,0.35) node[midway,above] {$\overline{AC}=\overline{AB}+\overline{BC}$};
+\end{tikzpicture}
+\end{center}
+
+The orientation of $\ell$ is a global choice. If it is reversed, every directed length on $\ell$ flips sign. Ratios of two directed lengths on the same line are therefore independent of the orientation, because numerator and denominator flip together.
 
 \subsection{Cut ratios}
 
-One real number should tell me exactly where $P$ is on line $AB$, and the sign tells me whether it is inside or outside.
-
 \begin{definition}[Cut ratio]
-Let $A$ and $B$ be distinct points, and let $P$ lie on the line $AB$. The cut ratio of $P$ is
+Let $A$ and $B$ be distinct points, and let $P$ lie on the line $AB$. The cut ratio of $P$ with respect to $\overrightarrow{AB}$ is
 \[
 k=\frac{\overline{AP}}{\overline{PB}}.
 \]
-We also say that $P$ divides $AB$ in the ratio $\overline{AP}:\overline{PB}$.
+One also says that $P$ divides $AB$ in the ratio $\overline{AP}:\overline{PB}$.
 \end{definition}
 
 \begin{example}
-For a midpoint, $\overline{AP}=\overline{PB}$, so $k=1$. If $P$ is past $B$, the two pieces point opposite ways, so $k<0$, and if $P$ is behind $A$, $k<0$ again. A negative cut ratio is not a mistake, because it is the right way to describe a point outside the segment.
+If $P$ is the midpoint of $AB$, then $\overline{AP}=\overline{PB}$, so $k=1$. If $P$ lies on the ray beyond $B$, then $\overline{AP}$ and $\overline{PB}$ have opposite signs, so $k$ is negative. If $P$ lies on the ray behind $A$, then $k$ is negative as well. Negative cut ratios are not pathologies. They are the correct description of external division.
 \end{example}
 
 \begin{proposition}[Section formula]
-If $\overline{AP}:\overline{PB}=\lambda:\mu$, then from any origin
+If $P$ divides $AB$ in the directed ratio $\overline{AP}:\overline{PB}=\lambda:\mu$, then as position vectors from any origin,
 \[
-P=\frac{\mu A+\lambda B}{\lambda+\mu},
+\overrightarrow{P}=\frac{\mu\,\overrightarrow{A}+\lambda\,\overrightarrow{B}}{\lambda+\mu},
 \]
-as long as $\lambda+\mu\neq 0$. If $\lambda+\mu=0$, then $\overline{AP}=-\overline{PB}$, so $\overline{AB}=0$ by Chasles, which cannot happen for $A\neq B$.
+provided $\lambda+\mu\neq 0$. The excluded case $\lambda+\mu=0$ would mean $\overline{AP}=-\overline{PB}$, hence $\overline{AB}=0$ by Chasles, which is impossible for distinct $A$ and $B$.
 \end{proposition}
 
 \begin{proof}
-The ratio says $\mu(P-A)=\lambda(B-P)$. Collecting the $P$ terms gives $(\lambda+\mu)P=\mu A+\lambda B$, and then you divide. If $\mu=0$, the formula gives $P=B$, which is right.
+Write $\overrightarrow{P}-\overrightarrow{A}=\overrightarrow{AP}$ and $\overrightarrow{B}-\overrightarrow{P}=\overrightarrow{PB}$. The hypothesis $\overline{AP}/\overline{PB}=\lambda/\mu$ becomes the vector equation
+\[
+\mu(\overrightarrow{P}-\overrightarrow{A})=\lambda(\overrightarrow{B}-\overrightarrow{P}).
+\]
+Collecting terms in $\overrightarrow{P}$ gives $(\lambda+\mu)\overrightarrow{P}=\mu\overrightarrow{A}+\lambda\overrightarrow{B}$. If $\mu=0$ then $P=B$ and the displayed formula collapses to $\overrightarrow{P}=\overrightarrow{B}$ upon taking $\lambda=1$.
 \end{proof}
 
 \subsection{Three points on a line}
@@ -59,7 +71,7 @@ If $A$, $B$, $C$ are collinear, then
 Chasles gives $\overline{AB}+\overline{BC}=\overline{AC}=-\overline{CA}$.
 \end{proof}
 
-This is the one-line version of Menelaus, where the same ``go around and it closes up'' idea is moved off a single line and onto the three side lines of a triangle.
+This is the one-dimensional prototype of Menelaus. A signed sum around a closed chain of collinear points is rigid. Menelaus lifts the same idea off a single line and onto the three side-lines of a triangle.
 
 \subsection{Signed areas}
 
