@@ -75,13 +75,17 @@ This is the one-dimensional prototype of Menelaus. A signed sum around a closed 
 
 \subsection{Signed areas}
 
+Directed lengths live on a line. For Ceva one also needs a two-dimensional signed quantity.
+
 \begin{definition}[Signed area]
-The signed area $[ABC]$ is the normal area if $A$ to $B$ to $C$ goes counterclockwise, and minus the area if it goes clockwise. Cycling the letters changes nothing and swapping two letters flips the sign, so
+The signed area $[ABC]$ is the usual area of triangle $ABC$ if the ordered triple $(A,B,C)$ is positively oriented, say counterclockwise, and the negative of that area if the orientation is clockwise. Then
 \[
 [ABC]=[BCA]=[CAB]=-[ACB]=-[BAC]=-[CBA],
 \]
-and $[ABC]=0$ exactly when the three points are collinear.
+and $[ABC]=0$ if and only if $A$, $B$, $C$ are collinear.
 \end{definition}
+
+The computational fact used constantly below is that signed areas with the same height add along a line.
 
 \begin{lemma}[Areas along a line]
 If $D$ lies on the line $BC$, then
@@ -91,17 +95,32 @@ If $D$ lies on the line $BC$, then
 \end{lemma}
 
 \begin{proof}
-Triangles $ABD$ and $ADC$ have the same height $h$ from $A$ to line $BC$ and signed bases $\overline{BD}$ and $\overline{DC}$. The height cancels and only the bases are left.
+The triangles $ABD$ and $ADC$ have the same height from $A$ to the line $BC$. Their signed bases on the oriented line $BC$ are $\overline{BD}$ and $\overline{DC}$. The ratio of signed areas is therefore the ratio of signed bases.
 \end{proof}
 
-The area across from a vertex tells how strongly $P$ is pulled toward that vertex. For a point $P$ off the side lines, let
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (1.2,3.0);
+  \coordinate (B) at (0,0);
+  \coordinate (D) at (2.3,0);
+  \coordinate (C) at (5.2,0);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (A)--(D);
+  \foreach \P/\lab/\pos in {A/A/above,B/B/below left,D/D/below,C/C/below right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+A second form of the same lemma will be used for barycentric coordinates. If $P$ is a point not on line $BC$, the numbers
 \[
-a=[PBC],\qquad b=[PCA],\qquad c=[PAB].
+a=[PBC],\qquad b=[PCA],\qquad c=[PAB]
 \]
-If you put weights $a$, $b$, $c$ at $A$, $B$, $C$, then $P$ is the balance point $P=(aA+bB+cC)/(a+b+c)$, which is what makes the proof of Ceva short. As a sanity check, if $P=G$, the three areas are equal, so $P=(A+B+C)/3$.
+are the signed areas of the three corner triangles. They serve as masses at $A$, $B$, $C$ whose barycenter is $P$.
 
 \subsection{Why the signs are worth the annoyance}
 
-Without signs, Ceva and Menelaus break into inside and outside cases, and the converses need extra conditions like saying all three feet are inside or exactly two are outside. With signs, one equation covers everything, the product is $+1$ or $-1$, and the converse is clean.
+Without signs, Ceva and Menelaus split into internal and external cases, and the converses acquire extra hypotheses such as ``the three feet are internal, or exactly two are external.'' With signs, one equation covers everything, the product is $+1$ or $-1$, and the converse is clean.
 
-The convention from here on is that $\dfrac{BD}{DC}$ in a Ceva or Menelaus product always means the directed ratio on line $BC$, and I do not have to say which way the line points because the ratio is the same either way.
+A practical convention used below: when a ratio $\dfrac{BD}{DC}$ appears in a Ceva or Menelaus product, it means the directed ratio $\dfrac{\overline{BD}}{\overline{DC}}$ on the line $BC$. The orientation of that line need not be recorded, because each ratio is orientation-invariant.
+
