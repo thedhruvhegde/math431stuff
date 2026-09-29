@@ -12,6 +12,23 @@ In a triangle $ABC$, the three medians are concurrent. The common point $G$ is t
 
 The usual school proofs use a midline and similar triangles, or vectors, or coordinates. Any of those proofs works. None of them explains why the same pattern, three lines from vertices to opposite sides, will keep succeeding for completely different choices of the three feet.
 
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.2,0);
+  \coordinate (C) at (1.7,3.3);
+  \coordinate (D) at ($(B)!0.5!(C)$);
+  \coordinate (E) at ($(C)!0.5!(A)$);
+  \coordinate (F) at ($(A)!0.5!(B)$);
+  \coordinate (G) at (barycentric cs:A=1,B=1,C=1);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (A)--(D) (B)--(E) (C)--(F);
+  \foreach \P/\lab/\pos in {A/A/below left,B/B/below right,C/C/above,D/D/right,E/E/left,F/F/below,G/G/above left} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
 \subsection{Altitudes}
 
 \begin{theorem}[Concurrency of altitudes]
@@ -19,6 +36,23 @@ In a triangle $ABC$, the three altitudes are concurrent. The common point is the
 \end{theorem}
 
 Right angles are essential in the construction, so the statement looks as if it needs the Euclidean inner product. In an acute triangle the picture is friendly. In an obtuse triangle $H$ falls outside the triangle, which already hints that ``the foot on the opposite side'' should be allowed to lie on the line through the side, not only on the segment.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.4,0);
+  \coordinate (C) at (1.4,3.1);
+  \coordinate (D) at (1.4,0);
+  \coordinate (F) at ($(A)!(B)!(C)$);
+  \coordinate (H) at (intersection of C--D and B--F);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (C)--(D) (B)--(F) (A)--(H);
+  \draw ($(D)+(0.22,0)$)--++(0,0.22)--++(-0.22,0);
+  \foreach \P/\lab/\pos in {A/A/below left,B/B/below right,C/C/above,D/D/below,H/H/above right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
 
 \subsection{Angle bisectors}
 
@@ -42,13 +76,32 @@ This one is not a cevian theorem. The lines are not drawn from $A$, $B$, $C$ to 
 In a triangle that is not equilateral, the orthocenter $H$, the centroid $G$, and the circumcenter $O$ are collinear, and $G$ divides the segment $HO$ in the ratio $2:1$, with $\overline{HG}=2\,\overline{GO}$.
 \end{theorem}
 
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \coordinate (A) at (0,0.2);
+  \coordinate (B) at (5.6,0);
+  \coordinate (C) at (1.8,3.4);
+  \coordinate (G) at (barycentric cs:A=1,B=1,C=1);
+  \coordinate (F) at ($(A)!0.5!(B)$);
+  \coordinate (O) at (2.822,0.719);
+  \coordinate (H) at ($(O)!3!(G)$);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[very thick] (H)--(O);
+  \foreach \P/\lab/\pos in {A/A/below left,B/B/below right,C/C/above,H/H/left,G/G/above,O/O/right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
 This is the moment where the first four theorems stop feeling like four separate miracles. The same triangle produces several concurrent triples, and three of the resulting points are forced to line up with a definite ratio.
 
-To prove it, put the circumcenter at the origin so $O=0$ and $|A|=|B|=|C|=R$, while the centroid is $G=(A+B+C)/3$. Setting $H=A+B+C$ gives the orthocenter because
+A short vector proof is worth recording now, even though it uses more Euclidean structure than Ceva will need. Place the circumcenter at the origin of the vector plane, so that $\overrightarrow{O}=\mathbf{0}$ and $|\overrightarrow{A}|=|\overrightarrow{B}|=|\overrightarrow{C}|=R$. Then $\overrightarrow{A}\cdot\overrightarrow{A}=\overrightarrow{B}\cdot\overrightarrow{B}=\overrightarrow{C}\cdot\overrightarrow{C}$. The centroid is
 \[
-(H-A)\cdot(B-C)=(B+C)\cdot(B-C)=|B|^2-|C|^2=R^2-R^2=0,
+\overrightarrow{G}=\frac{\overrightarrow{A}+\overrightarrow{B}+\overrightarrow{C}}{3}.
 \]
-meaning $H$ lies on the altitude from $A$, and the exact same check works for $B$ and $C$. Since $H=3G$, point $G$ lies on line $HO$ with $H-G=2(G-O)$, giving the $2:1$ ratio.
+In Euclidean geometry one also has the identity $\overrightarrow{H}=\overrightarrow{A}+\overrightarrow{B}+\overrightarrow{C}$ when $O$ is the origin, which is equivalent to $\overrightarrow{H}=3\overrightarrow{G}$. Therefore $G$ lies on the segment $HO$ (or on the line $HO$, in any case) and $\overrightarrow{H}-\overrightarrow{G}=2(\overrightarrow{G}-\overrightarrow{O})$. That is the ratio $2:1$.
+
+The coordinate proof is short. What it does not explain is why concurrence and collinearity statements of this flavor keep having product-of-ratios conclusions.
 
 \subsection{What the five theorems are searching for}
 
