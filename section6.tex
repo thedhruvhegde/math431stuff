@@ -84,35 +84,142 @@ d(P,\overleftrightarrow{AB})=d(P,\overleftrightarrow{AC})=d(P,\overleftrightarro
 \subsection{Medians, method 1: areas (Problems 18--20)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=18]
-\item For M on line BC, Area(ABM) = Area(AMC) if and only if M is the midpoint of BC. Both triangles share height h = d(A, BC) $>$ 0, so their areas are (1 / 2) $\cdot$ h $\cdot$ BM and (1 / 2) $\cdot$ h $\cdot$ MC, which are equal if and only if BM = MC; if M were on line BC outside segment BC, one length would equal the other plus BC so they could not be equal, meaning M lies between B and C with equal distances, which is the midpoint (and the converse is clear), using area = (1 / 2) $\cdot$ base $\cdot$ height, well-defined height to a line, and BM + MC = BC when M is between.
-\item Let P not equal A lie on line AM; then Area(ABP) = Area(APC) if and only if M is the midpoint of BC. With shared base AP, the areas are equal if and only if d(B, AM) = d(C, AM), and letting B' and C' be the feet of the perpendiculars from B and C to line AM, right triangles BB'M and CC'M are similar by right angles at B' and C' and equal vertical angles at M, giving d(B, AM) / d(C, AM) = BB' / CC' = BM / MC (still true if AM is perpendicular to BC so B' = C' = M), so distances are equal if and only if BM = MC and we finish as in Problem 18, needing P not equal to A so the triangles do not have zero area.
-\item Let l be the median from B to midpoint E of AC, m the median from C to midpoint F of AB, and P = l intersection m, which lies inside. Applying Problem 19 at B and at C gives Area(BAP) = Area(BPC) and Area(CAP) = Area(CPB), so ABP, BCP, and CAP all have equal area. If line AP meets BC at M, then Area(ABP) = Area(APC), so Problem 19 backward shows M is the midpoint of BC and P lies on the third median.
+\item \textbf{Claim.} For $M\in\overleftrightarrow{BC}$, $\operatorname{Area}(\triangle ABM)=\operatorname{Area}(\triangle AMC)$ if and only if $M$ is the midpoint of $BC$.
+
+\emph{Proof.} Both triangles have their base on line $BC$ and the same apex $A$, so they have the same height $h=d(A,\overleftrightarrow{BC})>0$. Hence
+\[
+\operatorname{Area}(ABM)=\tfrac12 h\,|BM|,\qquad \operatorname{Area}(AMC)=\tfrac12 h\,|MC|,
+\]
+and the areas are equal iff $|BM|=|MC|$. If $M$ is on the line but outside the segment, then one of $|BM|,|MC|$ equals the other plus $|BC|>0$, so they can't be equal. So $|BM|=|MC|$ forces $M$ to be between $B$ and $C$ at equal distances: the midpoint. The converse is clear. \qed
+
+\emph{Background I used} (for the Rolling List): area $=\frac12\,$base$\cdot$height; the height to a line is well defined (unique perpendicular); betweenness on a line ($|BM|+|MC|=|BC|$ exactly when $M$ is between).
+
+\item \textbf{Claim.} Let $P\neq A$ be on line $AM$. Then $\operatorname{Area}(ABP)=\operatorname{Area}(APC)$ iff $M$ is the midpoint of $BC$.
+
+\emph{Proof.} Now use $AP$ as the common base. Then
+\[
+\operatorname{Area}(ABP)=\tfrac12|AP|\,d(B,\overleftrightarrow{AM}),\qquad
+\operatorname{Area}(APC)=\tfrac12|AP|\,d(C,\overleftrightarrow{AM}),
+\]
+so the areas agree iff $d(B,\overleftrightarrow{AM})=d(C,\overleftrightarrow{AM})$. Let $B'$, $C'$ be the feet of the perpendiculars from $B$, $C$ to line $AM$. Triangles $BB'M$ and $CC'M$ have right angles at $B'$, $C'$ and equal (vertical) angles at $M$, so they are similar, and
+\[
+\frac{d(B,\overleftrightarrow{AM})}{d(C,\overleftrightarrow{AM})}=\frac{|BB'|}{|CC'|}=\frac{|BM|}{|MC|}.
+\]
+(If $AM\perp BC$ then $B'=C'=M$ and the same equation holds directly.) So the distances are equal iff $|BM|=|MC|$ iff $M$ is the midpoint, as in Problem~18. \qed
+
+\emph{Extra background:} AA similarity; vertical angles are equal. We need $P\neq A$, otherwise both ``triangles'' have zero area.
+
+\item Let $\ell$ be the median from $B$ (to the midpoint $E$ of $AC$), $m$ the median from $C$ (to the midpoint $F$ of $AB$), and $P=\ell\cap m$. Both are internal cevians, so $P$ is inside the triangle. Apply Problem~19 at vertex $B$ (cevian $BE$, $E$ a midpoint) and at vertex $C$:
+\[
+\operatorname{Area}(BAP)=\operatorname{Area}(BPC),\qquad \operatorname{Area}(CAP)=\operatorname{Area}(CPB).
+\]
+So the three small triangles $ABP$, $BCP$, $CAP$ all have the same area. Now let line $AP$ meet $BC$ at $M$ (it meets the segment because $P$ is interior). Since $\operatorname{Area}(ABP)=\operatorname{Area}(APC)$, the backward direction of Problem~19 says $M$ is the midpoint of $BC$. So $P$ lies on the third median, and the medians are concurrent. \qed
 \end{enumerate}
 
 \subsection{Medians, method 2: coordinates (Problems 21--23)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=21]
-\item Translations, rotations, and uniform scalings send lines to lines, send midpoints to midpoints, and preserve intersections, so if the medians meet in the moved triangle they meet in the original. Translating A to the origin, rotating so B lies on the positive x-axis, and scaling so AB = 2 uses all four degrees of freedom for two points, while C = (2 $\cdot$ s, 2 $\cdot$ t) with t not equal to 0 stays free to represent any triangle shape and avoid fractions in midpoints.
-\item Averaging coordinates gives midpoints $M_{BC}$ = (1 + s, t), $M_{AC}$ = (s, t), and $M_{AB}$ = (1, 0), and the medians are $m_{A}$: t $\cdot$ x - (1 + s) $\cdot$ y = 0, $m_{B}$: t $\cdot$ (x - 2) - (s - 2) $\cdot$ y = 0, and $m_{C}$: 2 $\cdot$ t $\cdot$ (x - 1) - (2 $\cdot$ s - 1) $\cdot$ y = 0. Plugging the vertex and the midpoint into each line gives 0 both times.
-\item Subtracting $m_{B}$ from $m_{A}$ eliminates x and gives 3 $\cdot$ y = 2 $\cdot$ t, so y = 2 $\cdot$ t / 3, and substituting gives x = (2 + 2 $\cdot$ s) / 3, so G = ((2 + 2 $\cdot$ s) / 3, 2 $\cdot$ t / 3). Checking $m_{C}$ confirms G lies on all three medians, and G = (A + B + C) / 3 is the average of the vertices.
+\item \textbf{Why we can place $A=(0,0)$, $B=(2,0)$ but not $C$.} Translations, rotations and uniform scalings send lines to lines and midpoints to midpoints and preserve intersections. So if the medians of the moved triangle are concurrent, so are the medians of the original. Translating puts $A$ at the origin; rotating puts $B$ on the positive $x$-axis; scaling makes $|AB|=2$. That uses up all of our freedom (4 parameters for 2 points). What remains, the position of $C$, encodes the \emph{shape} of the triangle (its angles). If we also fixed $C$, we would only be proving the theorem for one particular shape. So $C=(2s,2t)$ with $s,t$ arbitrary (and $t\neq0$ so the triangle is not degenerate). The factor $2$ is only there to make the midpoints come out without fractions.
+
+\item \textbf{Midpoints:}
+\[
+M_{BC}=(1+s,\;t),\qquad M_{AC}=(s,\;t),\qquad M_{AB}=(1,\;0).
+\]
+\textbf{Medians} (through two points each):
+\begin{align*}
+m_A&:\; t\,x-(1+s)\,y=0 &&\text{(through $(0,0)$ and $(1+s,t)$)},\\
+m_B&:\; t\,(x-2)-(s-2)\,y=0 &&\text{(through $(2,0)$ and $(s,t)$)},\\
+m_C&:\; 2t\,(x-1)-(2s-1)\,y=0 &&\text{(through $(1,0)$ and $(2s,2t)$)}.
+\end{align*}
+
+\item Solve $m_A$ and $m_B$: subtracting the two equations gives $2t-(1+s)y+(s-2)y=0$, so $-3y=-2t$, i.e.\ $y=\tfrac{2t}{3}$, and then $x=\tfrac{(1+s)y}{t}=\tfrac{2+2s}{3}$. So
+\[
+G=\left(\tfrac{2+2s}{3},\;\tfrac{2t}{3}\right).
+\]
+Check $m_C$: $2t\left(\tfrac{2+2s}{3}-1\right)-(2s-1)\tfrac{2t}{3}=\tfrac{2t}{3}\big((2s-1)-(2s-1)\big)=0$. So $G$ is on all three medians. Notice $G=\tfrac13(A+B+C)$, the average of the vertices. \qed
 \end{enumerate}
 
 \subsection{Medians, method 3: transformations (Problems 24--25)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=24]
-\item Take A = (0, a), B = (-b, 0), C = (b, 0), and reflection sigma(x, y) = (-x, y), so sigma(A) = A and sigma swaps B and C. In (a), sigma is linear so it sends midpoints to midpoints, fixing the midpoint of BC and swapping the midpoints of AB and AC. In (b), the median from A (the y-axis) is fixed while the medians from B and C swap. In (c), letting G = $m_{B}$ intersection $m_{C}$ gives sigma(G) in $m_{C}$ intersection $m_{B}$ = \{G\}, so sigma(G) = G, and since the only fixed points of sigma lie on the y-axis $m_{A}$, G lies on all three medians.
-\item In (a) a translation keeps midpoints, lines, and intersections, so place the midpoint of BC at the origin. In (b), with B = b, C = -b, and A = a not on line BC, vectors a and b are independent and form a basis, so defining T(b) = (1, 0) and T(a) = (0, 1) gives invertible T = (b a)$^{-1}$ sending a basis to a basis and producing an isosceles image with vertices (0, 1), (1, 0), and (-1, 0). In (c), T((P + Q) / 2) = (T(P) + T(Q)) / 2 so midpoints go to midpoints, and a line p + lambda $\cdot$ v goes to T(p) + lambda $\cdot$ T(v), which is a line because T(v) is not 0, so medians go to medians. In (d), the image medians meet at some G' by Problem 24, and because T is a bijection sending each median onto a median, T$^{-1}$(G') lies on all three original medians.
+\item Take $A=(0,a)$, $B=(-b,0)$, $C=(b,0)$ with $a,b>0$, and let $\sigma(x,y)=(-x,y)$ be the reflection in the $y$-axis. Then $\sigma(A)=A$ and $\sigma$ swaps $B$ and $C$.
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma$ is linear, so it maps the midpoint of $XY$ to the midpoint of $\sigma(X)\sigma(Y)$. Hence it fixes the midpoint of $BC$ (it is the midpoint of $CB$, the same segment), and swaps the midpoint of $AB$ with the midpoint of $AC$.
+\item The median from $A$ (the $y$-axis, joining $A$ to the fixed midpoint) is fixed. The median from $B$ (joining $B$ to $M_{AC}$) goes to the segment joining $C$ to $M_{AB}$, which is the median from $C$, and vice versa.
+\item Let $G=m_B\cap m_C$ (a single point, since the two medians are not parallel). Then $\sigma(G)\in\sigma(m_B)\cap\sigma(m_C)=m_C\cap m_B=\{G\}$, so $\sigma(G)=G$. The fixed points of $\sigma$ are exactly the points of the $y$-axis, which is $m_A$. So $G$ lies on all three medians. \qed
+\end{enumerate}
+
+\item \textbf{Reduction of the general case.}
+\begin{enumerate}[label=(\alph*)]
+\item A translation preserves midpoints, lines, and intersections, so we may translate the midpoint of $BC$ to the origin.
+\item Now $B=\vec b$, $C=-\vec b$, $A=\vec a$. Since $A$ is not on line $BC$ (which is $\operatorname{span}\vec b$), the vectors $\vec a,\vec b$ are linearly independent, so they form a basis of $\mathbb R^2$. Define the linear map $T$ by $T(\vec b)=(1,0)$ and $T(\vec a)=(0,1)$; explicitly $T=\begin{pmatrix}1&0\\0&1\end{pmatrix}\begin{pmatrix}\vec b&\vec a\end{pmatrix}^{-1}$. It is invertible because it sends a basis to a basis. Then $T(A)=(0,1)$, $T(B)=(1,0)$, $T(C)=-T(B)=(-1,0)$, an isosceles triangle symmetric in the $y$-axis with apex on the positive $y$-axis.
+\item For a linear $T$: $T\!\left(\tfrac{P+Q}{2}\right)=\tfrac{T(P)+T(Q)}{2}$, so midpoints go to midpoints. A line $\{\vec p+\lambda\vec v\}$ goes to $\{T\vec p+\lambda T\vec v\}$, which is a line because $T\vec v\neq\vec0$ ($T$ is injective). So the segment from a vertex to the midpoint of the opposite side goes to the corresponding segment of the image triangle: medians go to medians.
+\item The medians of $T(\triangle ABC)$ meet at a point $G'$ by Problem~24. Since $T$ is a bijection taking each median of $\triangle ABC$ onto a median of the image, $T^{-1}(G')$ lies on all three medians of $\triangle ABC$. \qed
+\end{enumerate}
 \end{enumerate}
 
 \subsection{Concluding thoughts (Problems 26--27)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=26]
-\item Using coordinates, on $m_{A}$ the point lambda $\cdot$ (1 + s, t) at lambda = 2 / 3 is G, on $m_{B}$ the point (2, 0) + (2 / 3) $\cdot$ (s - 2, t) = ((2 + 2 $\cdot$ s) / 3, 2 $\cdot$ t / 3) = G, and on $m_{C}$ the point (2 $\cdot$ s, 2 $\cdot$ t) + (2 / 3) $\cdot$ (1 - 2 $\cdot$ s, -2 $\cdot$ t) = G, so G is 2 / 3 of the way from each vertex. Using transformations in the isosceles case, the median from B = (-b, 0) to (b / 2, a / 2) is (-b + (3 $\cdot$ b / 2) $\cdot$ lambda, (a / 2) $\cdot$ lambda), which hits x = 0 at lambda = 2 / 3 to give G = (0, a / 3), 2 / 3 of the way down from (0, a), and linear maps preserve ratios along a line since T(P + lambda $\cdot$ (Q - P)) = T(P) + lambda $\cdot$ (T(Q) - T(P)), so 2 / 3 survives. Using areas from Problem 20, each small triangle is 1 / 3 of the whole, so GBC and ABC share base BC giving d(G, BC) = (1 / 3) $\cdot$ d(A, BC) and by similar triangles GM = (1 / 3) $\cdot$ AM, so AG = (2 / 3) $\cdot$ AM; coordinates and transformations are simplest while areas adds a height step.
-\item In a tetrahedron the four segments from each vertex to the centroid of the opposite face meet 3 / 4 of the way along at (A + B + C + D) / 4. If D, E, and F cut BC, CA, and AB in the same ratio k : 1, AD, BE, and CF meet only when k = 1 because Ceva requires k$^{3}$ = 1. Any affine statement about lines, midpoints, and ratios on lines can be checked on one convenient triangle, an idea used later for Menelaus.
+\item \textbf{The $2/3$ theorem.}
+\begin{itemize}[leftmargin=1.3em]
+\item \emph{Coordinates.} On $m_A$, the point $\lambda(1+s,t)$ with $\lambda=\tfrac23$ is $G$. On $m_B$, $(2,0)+\mu\big((s,t)-(2,0)\big)$ with $\mu=\tfrac23$ gives $\big(\tfrac{2+2s}{3},\tfrac{2t}{3}\big)=G$. On $m_C$, $(2s,2t)+\nu\big((1,0)-(2s,2t)\big)$ with $\nu=\tfrac23$ also gives $G$. So $G$ is $\tfrac23$ of the way from each vertex to the opposite midpoint.
+\item \emph{Transformations.} In the isosceles case, the median from $B=(-b,0)$ to $(\tfrac b2,\tfrac a2)$ is $\big(-b+\tfrac{3b}{2}\lambda,\ \tfrac a2\lambda\big)$, which hits $x=0$ at $\lambda=\tfrac23$, giving $G=(0,\tfrac a3)$: $\tfrac23$ of the way from $A=(0,a)$ to $(0,0)$, and by symmetry $\tfrac23$ along the other two medians too. Linear maps preserve ratios along a line, because $T(P+\lambda(Q-P))=T(P)+\lambda(T(Q)-T(P))$, so the $\tfrac23$ survives the reduction.
+\item \emph{Areas.} This also works. In Problem~20 we found $\operatorname{Area}(GBC)=\operatorname{Area}(GCA)=\operatorname{Area}(GAB)=\tfrac13\operatorname{Area}(ABC)$. Triangles $GBC$ and $ABC$ share the base $BC$, so $d(G,BC)=\tfrac13 d(A,BC)$. Since $G$ lies on the median $AM$ with $M$ on $BC$, distances to $BC$ along $AM$ are proportional to distance from $M$ (similar triangles), so $|GM|=\tfrac13|AM|$ and $|AG|=\tfrac23|AM|$.
+\end{itemize}
+The coordinate method and the transformation method give it most simply; the area method needs one extra step about heights.
+
+\item \textbf{Brainstorm.}
+\begin{itemize}[leftmargin=1.3em]
+\item The four segments joining the vertices of a tetrahedron to the centroids of the opposite faces are concurrent, at the point $\tfrac34$ of the way along each. (Coordinates: $\tfrac14(A+B+C+D)$.)
+\item If $D,E,F$ divide $BC,CA,AB$ in the \emph{same} ratio $k:1$, are $AD,BE,CF$ concurrent? Only when $k=1$ (this is what Ceva tells us: $k^3=1$).
+\item Any affine statement (involving only lines, midpoints and ratios on lines) can be checked on one convenient triangle, by the same transformation trick. This is exactly the idea we use later to prove Menelaus.
+\end{itemize}
 \end{enumerate}
 
 \subsection{Altitudes (Problem 28)}
 
-\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=28]
-\item Theorem 6.1 states that the three altitudes of a triangle are concurrent. In the proof, drawing through each vertex the line parallel to the opposite side forms a triangle A'B'C' with A' opposite A and so on; ABA'C, ABCB', and AC'BC are parallelograms, so opposite sides give AB' = BC = C'A, making A the midpoint of B'C' and similarly B and C the midpoints of C'A' and A'B'. Since the altitude from A is perpendicular to BC, it is perpendicular to parallel line B'C' through its midpoint A, so it is the perpendicular bisector of B'C', and likewise for the other two altitudes, so by Theorem 2.1.1 the perpendicular bisectors of A'B'C' meet and the altitudes of ABC meet, with the orthocenter of ABC being the circumcenter of A'B'C'.
-\end{enumerate}
+\begin{theorem}
+The three altitudes of a triangle are concurrent.
+\end{theorem}
+
+\noindent\emph{How I found the proof.} I tried to reduce it to a problem we had already solved. Altitudes are perpendicular to sides, and so are perpendicular bisectors; the difference is that an altitude goes through a vertex instead of a midpoint. So I wanted a \emph{bigger} triangle whose side midpoints are $A$, $B$, $C$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (1.3,2.6);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4,0);
+  \coordinate (A1) at ($(B)+(C)-(A)$);
+  \coordinate (B1) at ($(A)+(C)-(B)$);
+  \coordinate (C1) at ($(A)+(B)-(C)$);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[dashed] (A1)--(B1)--(C1)--cycle;
+  \coordinate (Fa) at ($(B)!(A)!(C)$);
+  \coordinate (Fb) at ($(C)!(B)!(A)$);
+  \coordinate (Fc) at ($(A)!(C)!(B)$);
+  \coordinate (H) at (intersection of A--Fa and B--Fb);
+  \draw[blue] (A)--(Fa) (B)--(Fb) (C)--(Fc);
+  \foreach \P/\lab/\pos in {A/A/above,B/B/left,C/C/right,A1/A'/below,B1/B'/above right,C1/C'/above left,H/H/right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+Through each vertex draw the line parallel to the opposite side. No two of these are parallel (their directions are the three side directions of a triangle), so they form a triangle $A'B'C'$, where $A'$ is opposite $A$, etc. In quadrilateral $ABA'C$ we have $AB\parallel CA'$ and $AC\parallel BA'$, so it is a parallelogram. Likewise $ABCB'$ and $AC'BC$ are parallelograms. Opposite sides of a parallelogram are equal, so
+\[
+|AB'|=|BC|=|C'A|.
+\]
+Since $B'$, $A$, $C'$ lie on one line (the parallel to $BC$ through $A$), $A$ is the midpoint of $B'C'$. Similarly $B$ is the midpoint of $C'A'$ and $C$ is the midpoint of $A'B'$.
+
+The altitude from $A$ is perpendicular to $BC$, hence to the parallel line $B'C'$, and it passes through the midpoint $A$ of $B'C'$. So it is the perpendicular bisector of $B'C'$. The same holds for the other two altitudes. By Theorem~2.1.1 the perpendicular bisectors of $\triangle A'B'C'$ are concurrent, so the altitudes of $\triangle ABC$ are concurrent. (Bonus: the orthocenter of $ABC$ is the circumcenter of $A'B'C'$.)
+\end{proof}
+
+\noindent\emph{Second proof (coordinates).} Put $A=(0,a)$, $B=(b,0)$, $C=(c,0)$ with the altitude from $A$ along the $y$-axis. The altitude from $B$ is perpendicular to $\vec{AC}=(c,-a)$: it is $c(x-b)-a y=0$. At $x=0$, $y=-\tfrac{bc}{a}$. By the symmetry $b\leftrightarrow c$ the altitude from $C$ also crosses the $y$-axis at $y=-\tfrac{bc}{a}$. So all three meet at $H=(0,-bc/a)$. (And Worksheet~3 gives a third proof, by Ceva.)
+
+\begin{remark}
+I really liked that this proof \emph{reduces} the altitudes to the perpendicular bisectors instead of starting over. Worksheet~3 Problem~37 later goes the other way, from altitudes to perpendicular bisectors, using the \emph{smaller} (medial) triangle.
+\end{remark}
+
+
