@@ -1,0 +1,127 @@
+\RequirePackage{fix-cm}
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\microtypesetup{protrusion=false,expansion=false}
+\DisableLigatures{encoding=*,family=*}
+
+\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
+\usepackage[document]{ragged2e}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\setlength{\RaggedRightParindent}{0pt}
+\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
+\hyphenpenalty=10000
+\exhyphenpenalty=0
+\frenchspacing
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\topskip}{11bp}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9bp}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=$\bullet$,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+
+\RenewDocumentCommand{\section}{s m}{\par #2\par}
+\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+
+\pagestyle{empty}
+
+\AtBeginDocument{\catcode`\'=\active}
+{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+
+\begin{document}
+
+\section*{Section 6. Worksheet 2: The Four Concurrence Conjectures, Explored and Proved}
+
+\subsection*{Important Concepts}
+
+\begin{itemize}
+  \item The perpendicular bisector lemma says P is on the perpendicular bisector of AB if and only if PA = PB.
+  \item The angle bisector lemma says a point P inside the angle is on the bisector of angle ABC if and only if it is equally far from lines AB and BC.
+  \item Theorem 2.1.1 for perpendicular bisectors says the three perpendicular bisectors meet at one point O, with OA = OB = OC.
+  \item Theorem 2.2.1 for angle bisectors says the three internal bisectors meet at one point I, with I equally far from the three sides.
+  \item The medians theorem says the three medians meet at G, two-thirds of the way down each median.
+  \item The altitudes theorem (6.1) says the three altitudes meet at H.
+  \item The circumcircle is the circle through the three vertices, and the incircle is the circle tangent to the three sides.
+  \item The equal area test says that if M is on line BC, then ABM and AMC have equal area if and only if M is the midpoint.
+  \item Linear map facts say an invertible linear map sends lines to lines, midpoints to midpoints, and keeps ratios along a line.
+  \item Finally, the medial or midpoint triangle is formed by the three side midpoints, and its sides are parallel to the original sides.
+\end{itemize}
+
+\subsection*{6.1 Exploring with GeoGebra (Problems 1-8)}
+
+\begin{itemize}
+  \item For Problem 1, I opened the Calculator Suite and switched to the Graphing view because the plain Graphing Calculator app lacks the Polygon and Angle Bisector tools.
+  \item For Problem 2, the Algebra pane lists every object with a name and formula and lets me type commands, the Tools pane is the click menu, and the Geometry (graphics) pane on the right shows the picture, with Algebra and Tools sharing one panel and toggled from the far left.
+  \item For Problem 3, after making points A, B, and C with the Point tool and using the Polygon tool (clicking A, B, C, then A again), GeoGebra created four new objects: the three sides as segments and the triangle whose value is its area, which updates live as I drag a vertex.
+  \item For Problem 4, I made midpoints P of AB, Q of BC, and R of AC, drew the perpendicular through each, and dragged a vertex. The three lines always met at one point, which was inside for an acute triangle, at the midpoint of the hypotenuse for a right triangle, and outside past the longest side for an obtuse triangle, so concurrency survived every drag while my guess that the point is always inside did not.
+  \item For Problem 5, after hiding the old lines and building the three angle bisectors, they met in every position and stayed inside the triangle because each internal bisector is a cevian hitting the opposite segment.
+  \item For Problem 6, the three medians always met inside, and the Distance tool showed the meeting point looks two-thirds of the way down each median (proved in Problem 26).
+  \item For Problem 7, the three altitudes always met, inside for acute, at the right-angle vertex for right, and outside for obtuse, and for obtuse triangles I needed the full perpendicular lines rather than segments because two segments would not reach each other, giving my first hint to think about side lines rather than just sides.
+  \item For Problem 8, I tested when special lines or centers match. In part (a), a median from A to midpoint M of BC is also an altitude if and only if AB = AC, because AM is perpendicular to BC if and only if line AM is the perpendicular bisector of BC, meaning A lies on that bisector, which by the lemma happens if and only if AB = AC. In part (b), all four centers merged in an equilateral triangle, which leads to the conjecture that this happens only then. In part (c), O, G, and H always looked collinear with G between them and HG = 2 * GO, which is the Euler line. In part (d), as far as I could tell, the incenter lies on that line only for isosceles triangles.
+\end{itemize}
+
+\subsection*{6.2 Perpendicular Bisectors (Problems 9-12)}
+
+\begin{itemize}
+  \item For Problem 9, let l, m, and n be the perpendicular bisectors of AB, BC, and AC, and let P be the intersection of l and m. Since P is on l, PA = PB, and since P is on m, PB = PC, so PA = PB = PC. As a challenge for why l and m cross, suppose l is parallel to m; then because l is perpendicular to AB and m is perpendicular to BC, lines perpendicular to parallel lines are parallel so AB is parallel to BC, yet they share B and would be the same line making A, B, and C collinear instead of a triangle, so l and m meet.
+  \item For Problem 10, from PA = PC and the backward direction of the lemma, P lies on the perpendicular bisector n of AC.
+  \item For Problem 11, combining Problems 9 and 10 shows P = l intersection m exists and also lies on n, so all three lines pass through P along with PA = PB = PC, making the theorem stronger than the conjecture because it states what is special about the meeting point. For Problem 12, drawing two perpendicular bisectors to find their intersection O and drawing the circle with center O and radius OA gives a circle through A, B, and C since OA = OB = OC, and it is unique because any circle through A, B, and C must have a center equidistant from all three vertices, which must be O with radius OA.
+\end{itemize}
+
+\subsection*{6.3 Angle Bisectors (Problems 13-17)}
+
+\begin{itemize}
+  \item For Problem 13, let l bisect angle BAC, let m bisect angle BCA, and let P be the intersection of l and m. From l we have d(P, AB) = d(P, AC), and from m we have d(P, CB) = d(P, CA), so d(P, AB) = d(P, AC) = d(P, BC). For why they meet, if l were parallel to m, transversal AC would form interior angles A / 2 and C / 2 adding to 180 degrees, whereas A / 2 + C / 2 < 90 degrees, so they meet, and P is inside the triangle because l hits segment BC and m hits segment AB and two interior cevians cross inside.
+  \item For Problem 14, since d(P, BA) = d(P, BC), the backward direction puts P on a bisector of angle ABC; points equidistant from two crossing lines form two lines (the internal and external bisectors), and because P is inside the triangle, it lies on the internal bisector, while external bisectors produce excenters.
+  \item For Problem 15, by Problems 13 and 14, the bisector of angle B passes through l intersection m, so all three internal bisectors meet at I and I is equally far from the three side lines. For Problem 16, setting r = d(I, BC), which equals the distance to the other two sides, and dropping perpendiculars from I to the sides at feet D, E, and F gives a circle with center I and radius r through D, E, and F. At each foot, the radius is perpendicular to the side so the side is tangent there, and since I is inside, the feet lie on the actual sides so the circle sits inside the triangle.
+  \item For Problem 17, brainstorming changes to the theorem show that one internal and two external bisectors also meet at an excenter, giving three excircles. The incenter equals the circumcenter only for an equilateral triangle, and R >= 2 * r holds always with equality only for equilateral (Euler's inequality). For a quadrilateral, perpendicular bisectors meet if and only if it is cyclic and angle bisectors meet if and only if it has an incircle, whereas a triangle is special because both always happen.
+\end{itemize}
+
+\subsection*{6.4 Medians, Method 1: Areas (Problems 18-20)}
+
+\begin{itemize}
+  \item For Problem 18, for M on line BC, Area(ABM) = Area(AMC) if and only if M is the midpoint of BC. Both triangles share height h = d(A, BC) > 0, so their areas are (1 / 2) * h * BM and (1 / 2) * h * MC, which are equal if and only if BM = MC; if M were on line BC outside segment BC, one length would equal the other plus BC so they could not be equal, meaning M lies between B and C with equal distances, which is the midpoint (and the converse is clear), using area = (1 / 2) * base * height, well-defined height to a line, and BM + MC = BC when M is between.
+  \item For Problem 19, let P not equal A lie on line AM; then Area(ABP) = Area(APC) if and only if M is the midpoint of BC. With shared base AP, the areas are equal if and only if d(B, AM) = d(C, AM), and letting B' and C' be the feet of the perpendiculars from B and C to line AM, right triangles BB'M and CC'M are similar by right angles at B' and C' and equal vertical angles at M, giving d(B, AM) / d(C, AM) = BB' / CC' = BM / MC (still true if AM is perpendicular to BC so B' = C' = M), so distances are equal if and only if BM = MC and we finish as in Problem 18, needing P not equal to A so the triangles do not have zero area.
+  \item For Problem 20, let l be the median from B to midpoint E of AC, m the median from C to midpoint F of AB, and P = l intersection m, which lies inside. Applying Problem 19 at B and at C gives Area(BAP) = Area(BPC) and Area(CAP) = Area(CPB), so ABP, BCP, and CAP all have equal area. If line AP meets BC at M, then Area(ABP) = Area(APC), so Problem 19 backward shows M is the midpoint of BC and P lies on the third median.
+\end{itemize}
+
+\subsection*{6.5 Medians, Method 2: Coordinates (Problems 21-23)}
+
+\begin{itemize}
+  \item For Problem 21, translations, rotations, and uniform scalings send lines to lines, send midpoints to midpoints, and preserve intersections, so if the medians meet in the moved triangle they meet in the original. Translating A to the origin, rotating so B lies on the positive x-axis, and scaling so AB = 2 uses all four degrees of freedom for two points, while C = (2 * s, 2 * t) with t not equal to 0 stays free to represent any triangle shape and avoid fractions in midpoints.
+  \item For Problem 22, averaging coordinates gives midpoints M\_BC = (1 + s, t), M\_AC = (s, t), and M\_AB = (1, 0), and the medians are m\_A: t * x - (1 + s) * y = 0, m\_B: t * (x - 2) - (s - 2) * y = 0, and m\_C: 2 * t * (x - 1) - (2 * s - 1) * y = 0. Plugging the vertex and the midpoint into each line gives 0 both times.
+  \item For Problem 23, subtracting m\_B from m\_A eliminates x and gives 3 * y = 2 * t, so y = 2 * t / 3, and substituting gives x = (2 + 2 * s) / 3, so G = ((2 + 2 * s) / 3, 2 * t / 3). Checking m\_C confirms G lies on all three medians, and G = (A + B + C) / 3 is the average of the vertices.
+\end{itemize}
+
+\subsection*{6.6 Medians, Method 3: Transformations (Problems 24-25)}
+
+\begin{itemize}
+  \item For Problem 24, take A = (0, a), B = (-b, 0), C = (b, 0), and reflection sigma(x, y) = (-x, y), so sigma(A) = A and sigma swaps B and C. In (a), sigma is linear so it sends midpoints to midpoints, fixing the midpoint of BC and swapping the midpoints of AB and AC. In (b), the median from A (the y-axis) is fixed while the medians from B and C swap. In (c), letting G = m\_B intersection m\_C gives sigma(G) in m\_C intersection m\_B = \{G\}, so sigma(G) = G, and since the only fixed points of sigma lie on the y-axis m\_A, G lies on all three medians.
+  \item For Problem 25, in (a) a translation keeps midpoints, lines, and intersections, so place the midpoint of BC at the origin. In (b), with B = b, C = -b, and A = a not on line BC, vectors a and b are independent and form a basis, so defining T(b) = (1, 0) and T(a) = (0, 1) gives invertible T = (b a)\textasciicircum{}(-1) sending a basis to a basis and producing an isosceles image with vertices (0, 1), (1, 0), and (-1, 0). In (c), T((P + Q) / 2) = (T(P) + T(Q)) / 2 so midpoints go to midpoints, and a line p + lambda * v goes to T(p) + lambda * T(v), which is a line because T(v) is not 0, so medians go to medians. In (d), the image medians meet at some G' by Problem 24, and because T is a bijection sending each median onto a median, T\textasciicircum{}(-1)(G') lies on all three original medians.
+\end{itemize}
+
+\subsection*{6.7 Concluding Thoughts (Problems 26-27)}
+
+\begin{itemize}
+  \item For Problem 26, using coordinates, on m\_A the point lambda * (1 + s, t) at lambda = 2 / 3 is G, on m\_B the point (2, 0) + (2 / 3) * (s - 2, t) = ((2 + 2 * s) / 3, 2 * t / 3) = G, and on m\_C the point (2 * s, 2 * t) + (2 / 3) * (1 - 2 * s, -2 * t) = G, so G is 2 / 3 of the way from each vertex. Using transformations in the isosceles case, the median from B = (-b, 0) to (b / 2, a / 2) is (-b + (3 * b / 2) * lambda, (a / 2) * lambda), which hits x = 0 at lambda = 2 / 3 to give G = (0, a / 3), 2 / 3 of the way down from (0, a), and linear maps preserve ratios along a line since T(P + lambda * (Q - P)) = T(P) + lambda * (T(Q) - T(P)), so 2 / 3 survives. Using areas from Problem 20, each small triangle is 1 / 3 of the whole, so GBC and ABC share base BC giving d(G, BC) = (1 / 3) * d(A, BC) and by similar triangles GM = (1 / 3) * AM, so AG = (2 / 3) * AM; coordinates and transformations are simplest while areas adds a height step.
+  \item For Problem 27, in a tetrahedron the four segments from each vertex to the centroid of the opposite face meet 3 / 4 of the way along at (A + B + C + D) / 4. If D, E, and F cut BC, CA, and AB in the same ratio k : 1, AD, BE, and CF meet only when k = 1 because Ceva requires k\textasciicircum{}3 = 1. Any affine statement about lines, midpoints, and ratios on lines can be checked on one convenient triangle, an idea used later for Menelaus.
+\end{itemize}
+
+\subsection*{6.8 Altitudes (Problem 28)}
+
+\begin{itemize}
+  \item For Problem 28, Theorem 6.1 states that the three altitudes of a triangle are concurrent. In the proof, drawing through each vertex the line parallel to the opposite side forms a triangle A'B'C' with A' opposite A and so on; ABA'C, ABCB', and AC'BC are parallelograms, so opposite sides give AB' = BC = C'A, making A the midpoint of B'C' and similarly B and C the midpoints of C'A' and A'B'. Since the altitude from A is perpendicular to BC, it is perpendicular to parallel line B'C' through its midpoint A, so it is the perpendicular bisector of B'C', and likewise for the other two altitudes, so by Theorem 2.1.1 the perpendicular bisectors of A'B'C' meet and the altitudes of ABC meet, with the orthocenter of ABC being the circumcenter of A'B'C'.
+\end{itemize}
+
+\end{document}
