@@ -1,49 +1,84 @@
 \section{Worksheet 2: the four concurrence conjectures, explored and proved}
 
-\noindent Facts used throughout this section:
-\begin{itemize}[leftmargin=1.3em]
-  \item The perpendicular bisector lemma says P is on the perpendicular bisector of AB if and only if PA = PB.
-  \item The angle bisector lemma says a point P inside the angle is on the bisector of angle ABC if and only if it is equally far from lines AB and BC.
-  \item Theorem 2.1.1 for perpendicular bisectors says the three perpendicular bisectors meet at one point O, with OA = OB = OC.
-  \item Theorem 2.2.1 for angle bisectors says the three internal bisectors meet at one point I, with I equally far from the three sides.
-  \item The medians theorem says the three medians meet at G, two-thirds of the way down each median.
-  \item The altitudes theorem (6.1) says the three altitudes meet at H.
-  \item The circumcircle is the circle through the three vertices, and the incircle is the circle tangent to the three sides.
-  \item The equal area test says that if M is on line BC, then ABM and AMC have equal area if and only if M is the midpoint.
-  \item Linear map facts say an invertible linear map sends lines to lines, midpoints to midpoints, and keeps ratios along a line.
-  \item Finally, the medial or midpoint triangle is formed by the three side midpoints, and its sides are parallel to the original sides.
-\end{itemize}
+This section is my record of Worksheet~2. The worksheet first asked us to play with the four classical triangle constructions in GeoGebra and then to prove each concurrence. I write down what I saw on the screen first, because the proofs only made sense to me after I had dragged the vertices around and watched which facts survived.
 
 \subsection{Exploring with GeoGebra (Problems 1--8)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item I opened the Calculator Suite and switched to the Graphing view because the plain Graphing Calculator app lacks the Polygon and Angle Bisector tools.
-\item The Algebra pane lists every object with a name and formula and lets me type commands, the Tools pane is the click menu, and the Geometry (graphics) pane on the right shows the picture, with Algebra and Tools sharing one panel and toggled from the far left.
-\item After making points A, B, and C with the Point tool and using the Polygon tool (clicking A, B, C, then A again), GeoGebra created four new objects: the three sides as segments and the triangle whose value is its area, which updates live as I drag a vertex.
-\item I made midpoints P of AB, Q of BC, and R of AC, drew the perpendicular through each, and dragged a vertex. The three lines always met at one point, which was inside for an acute triangle, at the midpoint of the hypotenuse for a right triangle, and outside past the longest side for an obtuse triangle, so concurrency survived every drag while my guess that the point is always inside did not.
-\item After hiding the old lines and building the three angle bisectors, they met in every position and stayed inside the triangle because each internal bisector is a cevian hitting the opposite segment.
-\item The three medians always met inside, and the Distance tool showed the meeting point looks two-thirds of the way down each median (proved in Problem 26).
-\item The three altitudes always met, inside for acute, at the right-angle vertex for right, and outside for obtuse, and for obtuse triangles I needed the full perpendicular lines rather than segments because two segments would not reach each other, giving my first hint to think about side lines rather than just sides.
-\item I tested when special lines or centers match. In part (a), a median from A to midpoint M of BC is also an altitude if and only if AB = AC, because AM is perpendicular to BC if and only if line AM is the perpendicular bisector of BC, meaning A lies on that bisector, which by the lemma happens if and only if AB = AC. In part (b), all four centers merged in an equilateral triangle, which leads to the conjecture that this happens only then. In part (c), O, G, and H always looked collinear with G between them and HG = 2 $\cdot$ GO, which is the Euler line. In part (d), as far as I could tell, the incenter lies on that line only for isosceles triangles.
+\item \textbf{Setup.} I opened the Calculator Suite and switched to the Graphing view. (The plain ``Graphing Calculator'' app is missing the Polygon and Angle Bisector tools, which is why the worksheet warns against it.)
+
+\item \textbf{The three panes.} The \emph{Algebra} pane is where every object appears as a named formula and where I can type commands; the \emph{Tools} pane is the point-and-click menu; the \emph{Geometry} (graphics) pane on the right is where the picture lives. Algebra and Tools share one panel, toggled by the buttons on the far left.
+
+\item \textbf{Basic constructions.} With the Point tool I made $A$, $B$, $C$. With the Polygon tool (clicking $A,B,C$ and then $A$ again) GeoGebra created four new objects: the three sides as segments and the triangle itself (as an object whose ``value'' is its area). I noticed that the area updates live when a vertex is dragged.
+
+\item \textbf{Perpendicular bisectors.} I built the midpoints $P$ (of $AB$), $Q$ (of $BC$), $R$ (of $AC$) and the perpendicular through each one. While dragging:
+\begin{itemize}[leftmargin=1.3em]
+\item the three lines \emph{always} passed through one point;
+\item that point was inside the triangle when it was acute, exactly at the midpoint of the hypotenuse when it was right, and outside (beyond the longest side) when it was obtuse.
+\end{itemize}
+So the conjecture from class, ``the perpendicular bisectors are concurrent,'' survived every deformation I tried, but the guess that the point is always inside the triangle did \emph{not}.
+
+\item \textbf{Angle bisectors.} After hiding the previous lines, I built the three angle bisectors. They were concurrent in every position, and the common point never left the interior of the triangle. That fits with the fact that each internal bisector is a cevian that hits the \emph{segment} opposite.
+
+\item \textbf{Medians.} With the midpoints shown again, the three medians were always concurrent and always met inside the triangle. Using the Distance tool I also noticed that the intersection seemed to sit two-thirds of the way down each median (we prove this in Problem~26).
+
+\item \textbf{Altitudes.} The three altitudes (lines through a vertex perpendicular to the opposite side) were always concurrent. The point was inside for acute triangles, at the right-angle vertex for right triangles, and outside for obtuse triangles. For the obtuse case I had to use the perpendicular \emph{line} rather than a segment, otherwise two altitudes did not visibly reach each other. This was my first hint that we should think about side \emph{lines}, not just sides.
+
+\item \textbf{Playing around: my questions and conjectures.}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{When is a median also an altitude?} Conjecture: the median from $A$ is an altitude exactly when $AB=AC$.
+
+\emph{Proof.} Let $M$ be the midpoint of $BC$. The median $AM$ is perpendicular to $BC$ if and only if the line $AM$ is the perpendicular bisector of $BC$, i.e.\ if and only if $A$ lies on the perpendicular bisector of $BC$. By the Perpendicular Bisector Lemma (Section~\ref{sec:ws2-perp}) this happens exactly when $AB=AC$. \qed
+\item \emph{When do all four centers coincide?} When I made the triangle equilateral, circumcenter, incenter, centroid and orthocenter merged into a single point. Conjecture: they coincide only for equilateral triangles.
+\item \emph{Do the other centers line up?} The circumcenter $O$, centroid $G$ and orthocenter $H$ always looked collinear, with $G$ between them and $HG=2\,GO$. This is the Euler line from the overture.
+\item \emph{Is the incenter on that line?} Only for isosceles triangles, as far as I could tell.
+\end{enumerate}
 \end{enumerate}
 
 \subsection{Perpendicular bisectors (Problems 9--12)}\label{sec:ws2-perp}
 
+The tool is the \textbf{Perpendicular Bisector Lemma}: $P$ lies on the perpendicular bisector of $AB$ if and only if $PA=PB$. Let $\ell$, $m$, $n$ be the perpendicular bisectors of $AB$, $BC$, $AC$.
+
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=9]
-\item Let l, m, and n be the perpendicular bisectors of AB, BC, and AC, and let P be the intersection of l and m. Since P is on l, PA = PB, and since P is on m, PB = PC, so PA = PB = PC. As a challenge for why l and m cross, suppose l is parallel to m; then because l is perpendicular to AB and m is perpendicular to BC, lines perpendicular to parallel lines are parallel so AB is parallel to BC, yet they share B and would be the same line making A, B, and C collinear instead of a triangle, so l and m meet.
-\item From PA = PC and the backward direction of the lemma, P lies on the perpendicular bisector n of AC.
-\item Combining Problems 9 and 10 shows P = l intersection m exists and also lies on n, so all three lines pass through P along with PA = PB = PC, making the theorem stronger than the conjecture because it states what is special about the meeting point.
-\item Drawing two perpendicular bisectors to find their intersection O and drawing the circle with center O and radius OA gives a circle through A, B, and C since OA = OB = OC, and it is unique because any circle through A, B, and C must have a center equidistant from all three vertices, which must be O with radius OA.
+\item Let $P=\ell\cap m$. Since $P\in\ell$, the forward direction of the lemma gives $PA=PB$. Since $P\in m$, it gives $PB=PC$. Hence
+\[
+PA=PB=PC.
+\]
+\emph{Challenge: why are $\ell$ and $m$ not parallel?} Suppose $\ell\parallel m$. Since $\ell\perp AB$ and $m\perp BC$, two lines perpendicular to parallel lines are parallel, so $AB\parallel BC$. But $AB$ and $BC$ share the point $B$, so parallel means they are the same line, which makes $A$, $B$, $C$ collinear. That contradicts having a triangle. So $\ell$ and $m$ must meet.
+
+\item From Problem~9, $PA=PC$. By the backward direction of the lemma, $P$ lies on the perpendicular bisector of $AC$, which is $n$.
+
+\item Problems 9 and 10 show that the point $P=\ell\cap m$ (which exists) also lies on $n$, so all three lines pass through $P$. That is the concurrence. Problem~9 also shows $PA=PB=PC$, which is the ``moreover'' clause. The theorem is stronger than the conjecture because it does not only say \emph{that} the lines meet; it says \emph{what is special} about where they meet.
+
+\item \textbf{Circumscribing a circle.} The center has to be equidistant from $A$, $B$, $C$, so by Theorem~2.1.1 it must be the common point $O$ of the perpendicular bisectors. Construction: draw two perpendicular bisectors, call their intersection $O$, and draw the circle with center $O$ and radius $OA$. Since $OA=OB=OC$, it passes through all three vertices. It is also unique: any circle through $A,B,C$ has its center equidistant from them, hence at $O$, and its radius is then $OA$.
 \end{enumerate}
 
 \subsection{Angle bisectors (Problems 13--17)}
 
+The tool is the \textbf{Angle Bisector Lemma}: a point $P$ (in the interior of the angle) lies on the bisector of $\angle ABC$ if and only if $d(P,\overleftrightarrow{AB})=d(P,\overleftrightarrow{BC})$.
+
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=13]
-\item Let l bisect angle BAC, let m bisect angle BCA, and let P be the intersection of l and m. From l we have d(P, AB) = d(P, AC), and from m we have d(P, CB) = d(P, CA), so d(P, AB) = d(P, AC) = d(P, BC). For why they meet, if l were parallel to m, transversal AC would form interior angles A / 2 and C / 2 adding to 180 degrees, whereas A / 2 + C / 2 $<$ 90 degrees, so they meet, and P is inside the triangle because l hits segment BC and m hits segment AB and two interior cevians cross inside.
-\item Since d(P, BA) = d(P, BC), the backward direction puts P on a bisector of angle ABC; points equidistant from two crossing lines form two lines (the internal and external bisectors), and because P is inside the triangle, it lies on the internal bisector, while external bisectors produce excenters.
-\item By Problems 13 and 14, the bisector of angle B passes through l intersection m, so all three internal bisectors meet at I and I is equally far from the three side lines.
-\item Setting r = d(I, BC), which equals the distance to the other two sides, and dropping perpendiculars from I to the sides at feet D, E, and F gives a circle with center I and radius r through D, E, and F. At each foot, the radius is perpendicular to the side so the side is tangent there, and since I is inside, the feet lie on the actual sides so the circle sits inside the triangle.
-\item Brainstorming changes to the theorem show that one internal and two external bisectors also meet at an excenter, giving three excircles. The incenter equals the circumcenter only for an equilateral triangle, and R $\ge$ 2 $\cdot$ r holds always with equality only for equilateral (Euler's inequality). For a quadrilateral, perpendicular bisectors meet if and only if it is cyclic and angle bisectors meet if and only if it has an incircle, whereas a triangle is special because both always happen.
+\item Let $\ell$ bisect $\angle BAC$, $m$ bisect $\angle BCA$, and $P=\ell\cap m$. From $P\in\ell$, $d(P,\overleftrightarrow{AB})=d(P,\overleftrightarrow{AC})$. From $P\in m$, $d(P,\overleftrightarrow{CB})=d(P,\overleftrightarrow{CA})$. So
+\[
+d(P,\overleftrightarrow{AB})=d(P,\overleftrightarrow{AC})=d(P,\overleftrightarrow{BC}).
+\]
+\emph{Challenge: why do $\ell$ and $m$ meet?} If they were parallel, the transversal $AC$ would make co-interior angles $\tfrac12\angle A$ and $\tfrac12\angle C$ summing to $180^\circ$. But $\tfrac12\angle A+\tfrac12\angle C<\tfrac12\cdot180^\circ=90^\circ$. (Another way: $\ell$ crosses segment $BC$ and $m$ crosses segment $AB$ by the crossbar theorem, and two such internal cevians must cross inside the triangle.) In fact $P$ is inside the triangle, which we need in the next step.
+
+\item From Problem~13, $d(P,\overleftrightarrow{BA})=d(P,\overleftrightarrow{BC})$. The backward direction of the lemma puts $P$ on the bisector of $\angle ABC$.
+
+\emph{A subtlety I almost missed.} The set of points equidistant from two intersecting lines is actually \emph{two} lines: the internal and the external bisectors. The lemma as stated is about points inside the angle, and $P$ is inside the triangle, so it lies on the internal bisector. (The external bisectors are where the excenters come from.)
+
+\item Problems 13--14 show the bisector of $\angle B$ passes through $\ell\cap m$, so all three bisectors are concurrent, and the common point $I$ is equidistant from the three side lines.
+
+\item \textbf{Inscribing a circle.} Let $I$ be the incenter and $r=d(I,\overleftrightarrow{BC})$; by Theorem~2.2.1, $r$ is also the distance to the other two side lines. Drop perpendiculars from $I$ to the three sides with feet $D$, $E$, $F$. The circle with center $I$ and radius $r$ passes through $D,E,F$, and at each foot the radius is perpendicular to the side, so the side is tangent there. Since $I$ is interior, the feet lie on the actual sides, so the circle sits inside the triangle.
+
+\item \textbf{Brainstorm.} Questions I came up with:
+\begin{itemize}[leftmargin=1.3em]
+\item One internal bisector and two external bisectors are also concurrent (at an \emph{excenter}); there are three excircles.
+\item When does the incenter coincide with the circumcenter? (Equilateral only.)
+\item Is it always true that $R\ge 2r$ (circumradius at least twice the inradius)? GeoGebra said yes, with equality only for equilateral triangles. (This is Euler's inequality.)
+\item For a quadrilateral, the perpendicular bisectors are concurrent exactly when it is cyclic, and the angle bisectors are concurrent exactly when it has an incircle. So the triangle is special because these always happen.
+\end{itemize}
 \end{enumerate}
 
 \subsection{Medians, method 1: areas (Problems 18--20)}
