@@ -415,70 +415,282 @@ the medial-triangle theorem and altitude concurrency.
 
 \subsection{Proving Ceva's theorem (Section 3.7)}
 
-In Problems 38 through 43, AQ, BR, and CP are cevians of triangle ABC.
+For Questions 38--43, let $AQ$, $BR$, and $CP$ be cevians of
+$\triangle ABC$.
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=38]
-\item If they meet at M, triangles AMP and BMP share height from M to AB so $r_{AB}(P)$ = AMP / PMB, and since C, M, P are collinear, replacing P with C scales both areas equally to give $r_{AB}(P)$ = AMC / CMB.
-\item Similarly $r_{BC}(Q)$ = BMA / AMC and $r_{CA}(R)$ = CMB / BMA.
-\item Multiplying gives $r_{AB}(P)$ $\cdot$ $r_{BC}(Q)$ $\cdot$ $r_{CA}(R)$ = (AMC / CMB) $\cdot$ (BMA / AMC) $\cdot$ (CMB / BMA) = 1, proving the forward direction.
-\item Assuming the product is 1, set M = AQ intersect BR and P' = CM intersect AB, so AQ, BR, and CP' concur and the forward direction gives $r_{AB}(P')$ $\cdot$ $r_{BC}(Q)$ $\cdot$ $r_{CA}(R)$ = 1.
-\item Cancelling the nonzero common factors gives $r_{AB}(P')$ = $r_{AB}(P)$, and since a cut ratio other than -1 determines a unique point, P' = P.
-\item Since P' = P lies on CM, line CP passes through M, which already lies on AQ and BR, completing the proof of Ceva's theorem.
+\item Assume first that the cevians meet at $M$. Triangles $AMP$ and
+$BMP$ have the same signed altitude from $M$ to $AB$, so
+\[
+r_{AB}(P)=\frac{\overline{AP}}{\overline{PB}}
+=\frac{[AMP]}{[PMB]}.
+\]
+Since $C,M,P$ are collinear, replacing the common vertex $P$ by $C$ scales
+both signed areas by the same factor. Thus one may also write
+\[
+r_{AB}(P)=\frac{[AMC]}{[CMB]}.
+\]
+
+\item Applying the same argument on the other two sides gives
+\[
+r_{BC}(Q)=\frac{[BMA]}{[AMC]},
+\qquad
+r_{CA}(R)=\frac{[CMB]}{[BMA]}.
+\]
+
+\item The three area ratios telescope:
+\[
+r_{AB}(P)r_{BC}(Q)r_{CA}(R)
+=\frac{[AMC]}{[CMB]}
+ \frac{[BMA]}{[AMC]}
+ \frac{[CMB]}{[BMA]}
+=1.
+\]
+This proves the forward direction of Ceva: concurrency implies the product
+condition.
+
+\item For the converse, assume
+\[
+r_{AB}(P)r_{BC}(Q)r_{CA}(R)=1.
+\]
+Let $M=AQ\cap BR$, and let $P'=CM\cap AB$. The cevians
+$AQ,BR,CP'$ are concurrent by construction, so the direction already proved
+gives
+\[
+r_{AB}(P')r_{BC}(Q)r_{CA}(R)=1.
+\]
+
+\item Comparing this equation with the hypothesis and cancelling the two
+nonzero common factors gives
+\[
+r_{AB}(P')=r_{AB}(P).
+\]
+A cut ratio other than $-1$ determines a unique finite point on line $AB$.
+Therefore $P'=P$.
+
+\item Since $P'=P$ and $P'$ lies on $CM$, the line $CP$ passes through
+$M$. But $M$ already lies on $AQ$ and $BR$. Thus $AQ$, $BR$, and $CP$
+are concurrent, which proves the converse and completes Ceva's theorem.
 \end{enumerate}
 
 \subsection{A digression: affine transformations (Problems 44--53)}
 
-An affine map F(v) = L(v) + w with L linear is generally not linear because F(0) = w.
+An affine transformation is $F(\vec v)=L(\vec v)+\vec w$ with $L$ linear. It is not linear in general, because $F(\vec 0)=\vec w$, and a linear map must send $\vec 0$ to $\vec 0$.
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=44]
-\item If F(u) = $L_{1}$(u) + $w_{1}$ and G(v) = $L_{2}$(v) + $w_{2}$, then (G circle F)(u) = $L_{2}$($L_{1}$(u) + $w_{1}$) + $w_{2}$ = ($L_{2}$ $\cdot$ $L_{1}$)(u) + ($L_{2}$($w_{1}$) + $w_{2}$), which is affine.
-\item The identity map is Id(v) = I(v) + 0.
-\item Solving u = L(v) + w for invertible L gives F$^{-1}$(u) = L$^{-1}$(u) - L$^{-1}$(w), which is affine; conversely, if F is a bijection, L(v) = F(v) - w is a composition of bijections and hence invertible (noting the worksheet had a typo writing Lv + v instead of Lv + w).
-\item The invertible affine maps Aff(V) form a group under composition because they are closed under composition, contain the identity, have affine inverses, and function composition is associative.
-\item Pushing line r(t) = $r_{0}$ + t $\cdot$ v (v not equal to 0) through F gives F(r(t)) = L($r_{0}$) + t $\cdot$ L(v) + w = F($r_{0}$) + t $\cdot$ L(v), which is a line since L is invertible and thus L(v) is not zero.
-\item For A = r(a), B = r(b), and P = r(p), $r_{AB}(P)$ = (p - a) / (b - p), and since A', B', P' lie on F circle r at parameters a, b, and p with direction L(v), $r_{A'B'}(P')$ = (p - a) / (b - p) = $r_{AB}(P)$.
-\item Sending (t, 0) to b + t $\cdot$ v uses F(x, y) = b + x $\cdot$ v + y $\cdot$ u with any u not parallel to v, so F is not unique.
-\item Sending line $r_{1}$(t) = $b_{1}$ + t $\cdot$ $v_{1}$ to $r_{2}$(t) = $b_{2}$ + t $\cdot$ $v_{2}$ via F = $G_{2}$ circle $G_{1}$$^{-1}$ using $G_{i}$(x, y) = $b_{i}$ + x $\cdot$ $v_{i}$ + y $\cdot$ $u_{i}$ is likewise not unique.
-\item Given lines X + t $\cdot$ $v_{1}$ and X + s $\cdot$ $v_{2}$ meeting at X and lines Y + t $\cdot$ $v_{3}$ and Y + s $\cdot$ $v_{4}$ meeting at Y, defining L($v_{1}$) = $v_{3}$ and L($v_{2}$) = $v_{4}$ and F(x) = L(x - X) + Y gives the unique affine map sending the crossing and directions to their partners (assuming matching parameterizations if keeping parameters).
-\item For triangles PQR and XYZ, Q - P and R - P form a basis, so there is a unique invertible linear L with L(Q - P) = Y - X and L(R - P) = Z - X, and F(v) = L(v - P) + X is the unique affine map sending P $\to$ X, Q $\to$ Y, and R $\to$ Z; because F preserves lines and cut ratios, it preserves betweenness and maps each side segment onto the corresponding side segment.
+\item \textbf{Compositions.} If $F(\vec u)=L_1\vec u+\vec w_1$ and $G(\vec v)=L_2\vec v+\vec w_2$, then
+\[
+(G\circ F)(\vec u)=L_2(L_1\vec u+\vec w_1)+\vec w_2=(L_2L_1)\vec u+(L_2\vec w_1+\vec w_2),
+\]
+which is affine with linear part $L_2L_1$ and translation part $L_2\vec w_1+\vec w_2$.
+
+\item \textbf{Identity.} $\operatorname{Id}(\vec v)=I\vec v+\vec 0$.
+
+\item \textbf{Inverses.} (The worksheet writes $F(v)=L(v)+v$; I think it means $F(v)=L(v)+w$.)
+If $L$ is invertible, solve $\vec u=L\vec v+\vec w$ for $\vec v$:
+\[
+F^{-1}(\vec u)=L^{-1}\vec u-L^{-1}\vec w,
+\]
+which is again affine. Conversely, if $F$ is a bijection, then $L(\vec v)=F(\vec v)-\vec w$ is $F$ followed by the translation $\vec x\mapsto\vec x-\vec w$, a composition of two bijections, so $L$ is bijective, i.e.\ invertible.
+
+\item \textbf{$\operatorname{Aff}(V)$ is a group} under composition: closure is Problem~44 (and the composition of invertible maps is invertible), the identity is Problem~45, inverses are Problem~46, and composition of functions is always associative.
+
+\item \textbf{Lines go to lines.} With $\vec r(t)=\vec r_0+t\vec v$ ($\vec v\ne\vec 0$),
+\[
+F(\vec r(t))=L\vec r_0+tL\vec v+\vec w=(F(\vec r_0))+t\,(L\vec v).
+\]
+Since $L$ is invertible, $L\vec v\neq\vec 0$, so this is a parametrized line through $F(\vec r_0)$ with direction $L\vec v$, and its point set is exactly $F(\ell)$.
+
+\item \textbf{Cut ratios are preserved.} Write $A=\vec r(a)$, $B=\vec r(b)$, $P=\vec r(p)$. Orient $\ell$ by $\vec v$. Then signed distances are $\overline{AP}=(p-a)|\vec v|$ and $\overline{PB}=(b-p)|\vec v|$, so $r_{AB}(P)=\frac{p-a}{b-p}$. By Problem~48, $A'=F(A)$, $B'=F(B)$, $P'=F(P)$ are the points of the line $F\circ\vec r$ with the \emph{same} parameters $a,b,p$, so by the same computation (with $L\vec v$ instead of $\vec v$)
+\[
+r_{A'B'}(P')=\frac{p-a}{b-p}=r_{AB}(P).
+\]
+
+\item With $\vec r_1(t)=\langle t,0\rangle$ and $\vec r_2(t)=\vec b+t\vec v$: I want $F(t,0)=\vec b+t\vec v$. Take
+\[
+F(x,y)=\vec b+x\,\vec v+y\,\vec u,\qquad\text{i.e. } L=\begin{pmatrix}\vec v&\vec u\end{pmatrix},\ \vec w=\vec b,
+\]
+where $\vec u$ is \emph{any} vector not parallel to $\vec v$ (so that $L$ is invertible). Then $F\circ\vec r_1=\vec r_2$. $F$ is \emph{not} unique, since $\vec u$ can be chosen freely.
+
+\item For general $\ell:\vec r_1(t)=\vec b_1+t\vec v_1$ and $m:\vec r_2(t)=\vec b_2+t\vec v_2$, use Problem~50 twice: $G_1(x,y)=\vec b_1+x\vec v_1+y\vec u_1$ takes the $x$-axis to $\ell$ and $G_2(x,y)=\vec b_2+x\vec v_2+y\vec u_2$ takes it to $m$. Then
+\[
+F=G_2\circ G_1^{-1}
+\]
+is affine (Problems 44, 46) and $F(\vec r_1(t))=G_2(t,0)=\vec r_2(t)$. Again not unique (choices of $\vec u_1,\vec u_2$).
+
+\item \textbf{Two pairs of intersecting lines.} Let lines 1, 2 meet at $X$ and lines 3, 4 meet at $Y$, and write them as $X+t\vec v_1$, $X+s\vec v_2$, $Y+t\vec v_3$, $Y+s\vec v_4$ (reparametrizing so the intersection is at parameter $0$). Since lines 1 and 2 are different, $\vec v_1,\vec v_2$ are a basis, and likewise $\vec v_3,\vec v_4$. Define $L$ by $L\vec v_1=\vec v_3$, $L\vec v_2=\vec v_4$ and $F(\vec x)=L(\vec x-X)+Y$. Then $F(X+t\vec v_1)=Y+t\vec v_3$ and $F(X+s\vec v_2)=Y+s\vec v_4$. This $F$ is unique: an affine map is determined by where it sends one point and what its linear part does to a basis.
+
+\emph{Caveat I noticed:} if we insist on the original parametrizations, we need the intersection to happen at matching parameter values ($\vec r_1(t_0)=\vec r_2(s_0)$ and $\vec r_3(t_0)=\vec r_4(s_0)$); otherwise no map can preserve both coordinates, because the intersection point has to go to the intersection point.
+
+\item \textbf{Theorem.} \emph{For triangles $PQR$ and $XYZ$ there is a unique affine $F$ with $P\mapsto X$, $Q\mapsto Y$, $R\mapsto Z$.}
+
+\emph{Existence.} $Q-P$ and $R-P$ are linearly independent (the points are not collinear), so there is a unique linear $L$ with $L(Q-P)=Y-X$ and $L(R-P)=Z-X$. It is invertible because $Y-X$, $Z-X$ are also independent. Put $F(\vec v)=L(\vec v-P)+X$. Then $F(P)=X$, $F(Q)=X+(Y-X)=Y$, $F(R)=Z$.
+
+\emph{Uniqueness.} If $G(\vec v)=M\vec v+\vec w$ also works, then $M(Q-P)=G(Q)-G(P)=Y-X$ and $M(R-P)=Z-X$, so $M=L$ on a basis, so $M=L$, and then $\vec w=X-LP$. So $G=F$.
+
+Since $F$ maps lines to lines and preserves cut ratios (hence betweenness: internal $\Leftrightarrow$ positive ratio), it maps each side segment onto the corresponding side segment, i.e.\ the triangle onto the triangle. \qed
 \end{enumerate}
 
 \subsection{Proving Menelaus's Theorem (Problems 54--58)}
 
-In the special case A = (0, 0), B = (0, 1), C = (1, 0), P = (0, k) on AB, and R = (h, 0) on AC with k, h not equal to 0 or 1.
+Special case: $A=(0,0)$, $B=(0,1)$, $C=(1,0)$, $P=(0,k)\in\overleftrightarrow{AB}$, $R=(h,0)\in\overleftrightarrow{AC}$, with $k\neq0,1$ and $h\neq0,1$ (not vertices).
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=54]
-\item We have $r_{AB}(P)$ = k / (1 - k) and $r_{CA}(R)$ = (h - 1) / (0 - h) = (1 - h) / h.
-\item Intersecting line PR given by x / h + y / k = 1 with line BC given by x + y = 1 (assuming h not equal to k so they are not parallel) gives x = (h(k - 1)) / (k - h) and y = (k(1 - h)) / (k - h), so on BC (where B has x = 0 and C has x = 1), $r_{BC}(Q)$ = x / (1 - x) = (h(k - 1)) / (k(1 - h)).
-\item Multiplying gives (k / (1 - k)) $\cdot$ ((h(k - 1)) / (k(1 - h))) $\cdot$ ((1 - h) / h) = (k - 1) / (1 - k) = -1.
-\item For the converse, if h = k then ($r_{AB}(P)$) $\cdot$ ($r_{CA}(R)$) = (k / (1 - k)) $\cdot$ ((1 - k) / k) = 1, which would force $r_{BC}(Q)$ = -1, impossible for a finite point; thus PR and BC cross at some Q', where Problem 56 gives the product -1 and dividing yields $r_{BC}(Q)$ = $r_{BC}(Q')$, so Q = Q' lies on PR.
-\item An affine map F taking any triangle ABC to the special triangle preserves collinearity (via F and F$^{-1}$) and preserves every cut ratio, extending Menelaus's theorem to all triangles as an affine result depending only on lines and ratios along lines.
+\item Using the coordinate formulas from Problems 16--17:
+\[
+r_{AB}(P)=\frac{k-0}{1-k}=\frac{k}{1-k},\qquad
+r_{CA}(R)=\frac{h-1}{0-h}=\frac{1-h}{h}.
+\]
+
+\item Line $PR$ is $\frac{x}{h}+\frac{y}{k}=1$ and line $BC$ is $x+y=1$. (If $h=k$ these are parallel and there is no $Q$, so assume $h\ne k$.) Substituting $y=1-x$:
+\[
+\frac xh+\frac{1-x}{k}=1\ \Longrightarrow\ x\cdot\frac{k-h}{hk}=\frac{k-1}{k}\ \Longrightarrow\
+x=\frac{h(k-1)}{k-h},\quad y=1-x=\frac{k(1-h)}{k-h}.
+\]
+So $Q=\left(\frac{h(k-1)}{k-h},\frac{k(1-h)}{k-h}\right)$. Along $BC$ (not horizontal or vertical), Problem~18 lets me use $x$-coordinates: $B$ has $x=0$, $C$ has $x=1$, so
+\[
+r_{BC}(Q)=\frac{x-0}{1-x}=\frac{h(k-1)}{k(1-h)}.
+\]
+
+\item Multiply:
+\[
+r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)=\frac{k}{1-k}\cdot\frac{h(k-1)}{k(1-h)}\cdot\frac{1-h}{h}=\frac{k-1}{1-k}=-1.\ \checkmark
+\]
+
+\item \textbf{Converse.} Suppose $Q\in\overleftrightarrow{BC}$ and the product is $-1$. First, $PR\not\parallel BC$: if $h=k$ then $r_{AB}(P)r_{CA}(R)=\frac{k}{1-k}\cdot\frac{1-k}{k}=1$, which would force $r_{BC}(Q)=-1$, impossible for a finite point (Problem~7). So $Q'=PR\cap BC$ exists, and by Problem~56, $r_{AB}(P)r_{BC}(Q')r_{CA}(R)=-1$. Dividing, $r_{BC}(Q)=r_{BC}(Q')$, and a cut ratio determines its point (Problem~12), so $Q=Q'$ lies on $PR$. \qed
+
+\item \textbf{General case.} Given any triangle $ABC$ and Menelaus triplet $(P,Q,R)$, Problem~53 gives an affine $F$ with $F(A)=(0,0)$, $F(B)=(0,1)$, $F(C)=(1,0)$. $F$ maps the side lines onto the side lines, so $(F(P),F(Q),F(R))$ is a Menelaus triplet of the special triangle. Moreover:
+\begin{itemize}[leftmargin=1.3em]
+\item $F$ preserves each cut ratio (Problem~49), so the product is unchanged;
+\item $F$ and $F^{-1}$ map lines to lines, so $P,Q,R$ are collinear iff $F(P),F(Q),F(R)$ are.
+\end{itemize}
+Both sides of the ``iff'' in Menelaus are invariant, and the special case is proven, so the theorem holds for every triangle. \qed
+
+\emph{Why I like this:} it shows Menelaus is an \emph{affine} theorem. It uses nothing about angles or lengths, only lines and ratios along lines.
 \end{enumerate}
 
 \subsection{Menelaus implies Ceva (Problems 59--62)}
 
-Suppose cevians AQ, BR, and CP meet at M with P on AB, Q on BC, and R on CA.
+Let $\overleftrightarrow{AQ}$, $\overleftrightarrow{BR}$, $\overleftrightarrow{CP}$ be concurrent at $M$ ($P\in AB$, $Q\in BC$, $R\in CA$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (1.6,3.6);
+  \coordinate (M) at (2.1,1.3);
+  \coordinate (P) at (intersection of C--M and A--B);
+  \coordinate (Q) at (intersection of A--M and B--C);
+  \coordinate (R) at (intersection of B--M and C--A);
+  \fill[blue!10] (A)--(B)--(R)--cycle;
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (A)--(Q) (B)--(R) (C)--(P);
+  \draw[blue,very thick] (A)--(B)--(R)--cycle;
+  \foreach \X/\lab/\pos in {A/A/below left,B/B/below right,C/C/above,P/P/below,Q/Q/right,R/R/left,M/M/above right} {
+    \node[pt,label=\pos:$\lab$] at (\X) {};
+  }
+\end{tikzpicture}
+\end{center}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=59]
-\item Applying Menelaus to triangle ABR with line CP hitting AB at P, BR at M, and RA at C gives $r_{AB}(P)$ $\cdot$ $r_{BR}(M)$ $\cdot$ $r_{RA}(C)$ = -1.
-\item Applying Menelaus to triangle RBC with line AQ hitting RB at M, BC at Q, and CR at A gives $r_{RB}(M)$ $\cdot$ $r_{BC}(Q)$ $\cdot$ $r_{CR}(A)$ = -1.
-\item Since $r_{BR}(M)$ $\cdot$ $r_{RB}(M)$ = 1, multiplying gives $r_{AB}(P)$ $\cdot$ $r_{BC}(Q)$ $\cdot$ $r_{RA}(C)$ $\cdot$ $r_{CR}(A)$ = 1, and putting coordinates rho, a, c on CA for R, A, C gives $r_{RA}(C)$ $\cdot$ $r_{CR}(A)$ = ((c - rho) / (a - c)) $\cdot$ ((a - c) / (rho - a)) = (rho - c) / (a - rho) = $r_{CA}(R)$, yielding $r_{AB}(P)$ $\cdot$ $r_{BC}(Q)$ $\cdot$ $r_{CA}(R)$ = 1.
-\item The converse from Problems 41-43 still holds because it uses only the forward direction of Ceva and uniqueness of points for cut ratios not equal to -1.
+\item In $\triangle ABR$ (shaded), the line $CP$ cuts side line $AB$ at $P$, side $BR$ at $M$, and side line $RA$ at $C$ (because $C$ is on line $CA=$ line $RA$). These three points are collinear (all on line $CP$), so Menelaus gives
+\[
+r_{AB}(P)\,r_{BR}(M)\,r_{RA}(C)=-1.
+\]
+\item In $\triangle RBC$, the line $AQ$ cuts $RB$ at $M$, $BC$ at $Q$, and $CR$ at $A$:
+\[
+r_{RB}(M)\,r_{BC}(Q)\,r_{CR}(A)=-1.
+\]
+\item Multiply the two equations. Since $r_{BR}(M)\,r_{RB}(M)=1$ (Problem~13),
+\[
+r_{AB}(P)\,r_{BC}(Q)\cdot r_{RA}(C)\,r_{CR}(A)=1.
+\]
+Now put coordinates $\rho,a,c$ on line $CA$ for $R,A,C$. Then
+\[
+r_{RA}(C)\,r_{CR}(A)=\frac{c-\rho}{a-c}\cdot\frac{a-c}{\rho-a}=\frac{c-\rho}{\rho-a}=\frac{\rho-c}{a-\rho}=r_{CA}(R).
+\]
+So $r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)=1$. \qed
+\item The converse argument of Problems 41--43 only used (i) the forward direction of Ceva and (ii) the fact that a cut ratio determines its point. Both are still available, so it goes through unchanged.
 \end{enumerate}
 
 \subsection{Ceva implies Menelaus (Problems 63--75)}
 
-Now P, Q, and R on lines AB, BC, and CA are collinear, with P and Q inside and R outside past A.
+Now let $P\in\overleftrightarrow{AB}$, $Q\in\overleftrightarrow{BC}$, $R\in\overleftrightarrow{CA}$ be \emph{collinear} (the worksheet says ``concurrent Menelaus points''; for points I read this as ``collinear''), with $P,Q$ internal and $R$ external (in my picture $R$ is beyond $A$, and the Menelaus line is red).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (6,0);
+  \coordinate (C) at (2,4);
+  \coordinate (P) at ($(A)!0.14!(B)$);
+  \coordinate (Q) at ($(B)!0.65!(C)$);
+  \coordinate (R) at (intersection of P--Q and A--C);
+  \coordinate (X) at (intersection of B--R and C--P);
+  \coordinate (Y) at (intersection of B--R and A--Q);
+  \coordinate (Z) at (intersection of A--Q and C--P);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[gray] (A)--(R);
+  \draw[red,thick] (R)--(Q);
+  \draw (B)--(Y) (C)--(X) (Q)--(Y);
+  \foreach \Pt/\lab/\pos in {A/A/above left,B/B/below right,C/C/above,P/P/above right,Q/Q/right,R/R/left,X/X/below,Y/Y/left,Z/Z/above left} {
+    \node[pt,label=\pos:$\lab$] at (\Pt) {};
+  }
+\end{tikzpicture}
+\end{center}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=63]
-\item[\textbf{63--67.}] Drawing cevians BR, CP, and AQ defines X = BR intersect CP, Y = BR intersect AQ, and Z = AQ intersect CP.
+\item[63--67.] \textbf{Construction.} Draw the three Cevian lines $BR$, $CP$, $AQ$ and set
+\[
+X=BR\cap CP,\qquad Y=BR\cap AQ,\qquad Z=AQ\cap CP.
+\]
+I made this in GeoGebra with exactly these names, which really helped.
+
 \setcounter{enumi}{67}
-\item In triangle RBA with lines through Q (RQ hitting BA at P, BQ hitting AR at C, AQ hitting RB at Y), Ceva gives (I) $r_{RB}(Y)$ $\cdot$ $r_{BA}(P)$ $\cdot$ $r_{AR}(C)$ = 1.
-\item Correcting the worksheet's misprint ``triangle MBA'' to triangle ACQ with center P (QP hitting AC at R, AB hitting CQ at B, CP hitting QA at Z) gives (II) $r_{AC}(R)$ $\cdot$ $r_{CQ}(B)$ $\cdot$ $r_{QA}(Z)$ = 1.
-\item In triangle PCB with center R (BR hitting PC at X, PR hitting CB at Q, CA hitting BP at A), Ceva gives (III) $r_{PC}(X)$ $\cdot$ $r_{CB}(Q)$ $\cdot$ $r_{BP}(A)$ = 1.
-\item In triangle RQB with center A (BA hitting RQ at P, RA hitting QB at C, QA hitting BR at Y), Ceva gives (IV) $r_{RQ}(P)$ $\cdot$ $r_{QB}(C)$ $\cdot$ $r_{BR}(Y)$ = 1.
-\item In triangle QPA with center C (AC hitting QP at R, QC hitting PA at B, PC hitting AQ at Z), Ceva gives (V) $r_{QP}(R)$ $\cdot$ $r_{PA}(B)$ $\cdot$ $r_{AQ}(Z)$ = 1.
-\item In triangle PRC with center B (CB hitting PR at Q, PB hitting RC at A, RB hitting CP at X), Ceva gives (VI) $r_{PR}(Q)$ $\cdot$ $r_{RC}(A)$ $\cdot$ $r_{CP}(X)$ = 1.
-\item Multiplying (I) through (VI) cancels helper-point pairs via $r_{UV}(W)$ $\cdot$ $r_{VU}(W)$ = 1 (for RBY/BRY, QAZ/AQZ, and PCX/CPX). Using the identity $r_{UV}(W)$ $\cdot$ $r_{VW}(U)$ $\cdot$ $r_{WU}(V)$ = (UW / WV) $\cdot$ (VU / UW) $\cdot$ (WV / VU) = 1 for distinct collinear U, V, W, line PQR gives $r_{RQ}(P)$ $\cdot$ $r_{QP}(R)$ $\cdot$ $r_{PR}(Q)$ = 1, while line AB gives ($r_{BA}(P)$)$^{2}$, line BC gives ($r_{CB}(Q)$)$^{2}$, and line CA gives ($r_{AC}(R)$)$^{2}$, so ($r_{BA}(P)$ $\cdot$ $r_{CB}(Q)$ $\cdot$ $r_{AC}(R)$)$^{2}$ = 1 and flipping each factor gives ($r_{AB}(P)$ $\cdot$ $r_{BC}(Q)$ $\cdot$ $r_{CA}(R)$)$^{2}$ = 1.
-\item Since P and Q are inside and R is outside, the signs are (+)(+)(-), giving -1; in general a line not along a side meets a triangle's boundary in at most two points, so 1 or 3 points lie outside and the product is always -1, with the converse following as in Problem 57 and showing Ceva and Menelaus are dual equivalents.
+\item In $\triangle RBA$, the lines through $Q$ from each vertex are: $RQ$ (the Menelaus line) meeting $BA$ at $P$; $BQ$ (= line $BC$) meeting $AR$ at $C$; $AQ$ meeting $RB$ at $Y$. These are concurrent at $Q$, so Ceva gives
+\[
+\text{(I)}\qquad r_{RB}(Y)\;r_{BA}(P)\;r_{AR}(C)=1.
+\]
+\item The worksheet's ``$\triangle MBA$'' has no point $M$ in this construction, and no triangle with both $A$ and $B$ as vertices can have Cevians meeting at $P$, because $P$ is on $AB$. Following the pattern of the other five equations, the triangle that works is $\triangle ACQ$, whose Cevians meet at $P$: $QP$ meets $AC$ at $R$, $AP$ (= line $AB$) meets $CQ$ at $B$, and $CP$ meets $QA$ at $Z$. So
+\[
+\text{(II)}\qquad r_{AC}(R)\;r_{CQ}(B)\;r_{QA}(Z)=1.
+\]
+\item $\triangle PCB$ with Cevians through $R$: $BR$ meets $PC$ at $X$, $PR$ meets $CB$ at $Q$, $CR$ (= line $CA$) meets $BP$ at $A$:
+\[
+\text{(III)}\qquad r_{PC}(X)\;r_{CB}(Q)\;r_{BP}(A)=1.
+\]
+\item $\triangle RQB$ with Cevians through $A$: $BA$ meets $RQ$ at $P$, $RA$ meets $QB$ at $C$, $QA$ meets $BR$ at $Y$:
+\[
+\text{(IV)}\qquad r_{RQ}(P)\;r_{QB}(C)\;r_{BR}(Y)=1.
+\]
+\item $\triangle QPA$ with Cevians through $C$: $AC$ meets $QP$ at $R$, $QC$ meets $PA$ at $B$, $PC$ meets $AQ$ at $Z$:
+\[
+\text{(V)}\qquad r_{QP}(R)\;r_{PA}(B)\;r_{AQ}(Z)=1.
+\]
+\item $\triangle PRC$ with Cevians through $B$: $CB$ meets $PR$ at $Q$, $PB$ meets $RC$ at $A$, $RB$ meets $CP$ at $X$:
+\[
+\text{(VI)}\qquad r_{PR}(Q)\;r_{RC}(A)\;r_{CP}(X)=1.
+\]
+\item \textbf{Combining.} Multiply (I)--(VI). The auxiliary points cancel in pairs because $r_{UV}(W)\,r_{VU}(W)=1$:
+\[
+r_{RB}(Y)r_{BR}(Y)=1,\qquad r_{QA}(Z)r_{AQ}(Z)=1,\qquad r_{PC}(X)r_{CP}(X)=1.
+\]
+The twelve remaining factors live on four lines. I needed one more identity: for three distinct collinear points $U,V,W$,
+\[
+r_{UV}(W)\,r_{VW}(U)\,r_{WU}(V)=\frac{\overline{UW}}{\overline{WV}}\cdot\frac{\overline{VU}}{\overline{UW}}\cdot\frac{\overline{WV}}{\overline{VU}}=1. \tag{$\ast$}
+\]
+\begin{itemize}[leftmargin=1.3em]
+\item \emph{Line $PQR$:} $r_{RQ}(P)\,r_{QP}(R)\,r_{PR}(Q)=1$ by $(\ast)$ with $(U,V,W)=(R,Q,P)$.
+\item \emph{Line $AB$:} the factors are $r_{BA}(P)$, $r_{BP}(A)$, $r_{PA}(B)$. By $(\ast)$ with $(U,V,W)=(B,A,P)$, $r_{BA}(P)\,r_{AP}(B)\,r_{PB}(A)=1$, and $r_{PA}(B)=1/r_{AP}(B)$, $r_{BP}(A)=1/r_{PB}(A)$. So the product is $r_{BA}(P)\big/\big(r_{AP}(B)r_{PB}(A)\big)=r_{BA}(P)^2$.
+\item \emph{Line $BC$:} $r_{CB}(Q)\,r_{QB}(C)\,r_{CQ}(B)=r_{CB}(Q)^2$, the same way.
+\item \emph{Line $CA$:} $r_{AC}(R)\,r_{RC}(A)\,r_{AR}(C)=r_{AC}(R)^2$, the same way.
+\end{itemize}
+So $\big(r_{BA}(P)\,r_{CB}(Q)\,r_{AC}(R)\big)^2=1$. Each factor is the reciprocal of $r_{AB}(P)$, $r_{BC}(Q)$, $r_{CA}(R)$ (Problem~13), hence
+\[
+\big(r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)\big)^2=1.
+\]
+\item So the product is $\pm1$. With $P$, $Q$ internal and $R$ external, the signs are $(+)(+)(-)$, so the product is \textbf{$-1$}. In general a line cannot cross all three sides of a triangle internally (a line meets the boundary of a convex region in at most two points), so the number of external points is $1$ or $3$, and the sign is always $-1$. That is the forward direction of Menelaus. The converse follows exactly as in Problem~57 (construct $Q'=PR\cap BC$ and compare cut ratios). \qed
+
+\emph{Reflection.} Sections 3.10 and 3.11 together show Ceva $\Leftrightarrow$ Menelaus. The two statements are duals of each other (concurrent lines through vertices vs.\ collinear points on sides), which is what Worksheet~4 makes precise.
 \end{enumerate}
+
+
