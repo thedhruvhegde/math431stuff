@@ -1,82 +1,416 @@
 \section{Worksheet 3: worked solutions}
 
-\noindent Facts used throughout this section:
-\begin{itemize}[leftmargin=1.3em]
-  \item For the cut ratio $r_{AB}(P)$ = AP / PB, the value is positive when P is inside AB, negative when P is outside AB, 0 at A, undefined at B, and never -1 for a real finite point.
-  \item Using coordinates a, b, and p for A, B, and P on a line, the coordinate formula is $r_{AB}(P)$ = (p - a) / (b - p).
-  \item By uniqueness, every real number except -1 corresponds to exactly one finite point, while the flip rule states that $r_{BA}(P)$ = 1 / $r_{AB}(P)$.
-  \item Adding a point at infinity gives the extra point whose cut ratio is -1.
-  \item For any point C off the line, the area form is $r_{AB}(P)$ = CAP / CPB using signed areas, and the trig form is $r_{AB}(P)$ = (AC $\cdot$ sin(angle ACP)) / (BC $\cdot$ sin(angle PCB)) using oriented angles.
-  \item A Menelaus point lies on a side line of a triangle (not at a vertex), and a Menelaus triplet consists of one such point on each of the three side lines.
-  \item Ceva's theorem says cevians AQ, BR, and CP meet if and only if $r_{AB}(P)$ $\cdot$ $r_{BC}(Q)$ $\cdot$ $r_{CA}(R)$ = 1, while Menelaus's theorem says P, Q, and R are collinear if and only if $r_{AB}(P)$ $\cdot$ $r_{BC}(Q)$ $\cdot$ $r_{CA}(R)$ = -1.
-  \item An affine map has the form F(v) = L(v) + w (a linear map followed by a shift) and preserves lines and cut ratios.
-  \item The three-point theorem states there is a unique affine map sending a given triangle to another given triangle corner to corner, and Thales's intercept theorem says parallel lines cut two transversals in equal ratios.
-\end{itemize}
+These are my worked versions of the questions from the handout. I use
+\[
+r_{AB}(P)=\frac{\overline{AP}}{\overline{PB}},
+\]
+so $P=B$ is excluded because the denominator is zero. All lengths in a cut
+ratio are directed.
 
 \subsection{First explorations: Sections 3.1--3.2 (Problems 1--7)}
 
-In Problems 1 through 7, A = (0, 0), B = (0, 8), C = (6, 0), P = (0, 6) on AB, and Q = (3.75, 3) on BC, which satisfies x / 6 + y / 8 = 0.625 + 0.375 = 1.
+Throughout this subsection, $A=(0,0)$, $B=(0,8)$, $C=(6,0)$, $P=(0,6)\in AB$ and $Q=(3.75,3)\in BC$. (Check that $Q$ really is on $BC$: the line is $\tfrac x6+\tfrac y8=1$, and $\tfrac{3.75}{6}+\tfrac38=0.625+0.375=1$.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0,8);
+  \coordinate (C) at (6,0);
+  \coordinate (P) at (0,6);
+  \coordinate (Q) at (3.75,3);
+  \coordinate (R) at (7.5,0);
+  \coordinate (R2) at (5,0);
+  \coordinate (M) at (10/3,8/3);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[->] (-0.5,0)--(8.6,0) node[right] {$x$};
+  \draw[red,thick] (P)--(R);
+  \draw[blue] (C)--(P) (A)--(Q) (B)--(R2);
+  \foreach \X/\lab/\pos in {A/A/below left,B/B/left,C/C/below,P/P/left,Q/Q/above right,R/R/below,R2/R'/below,M/M/right} {
+    \node[pt,label=\pos:$\lab$] at (\X) {};
+  }
+  \node[red] at (6.4,2.2) {Menelaus line};
+  \node[blue] at (1.4,4.3) {cevians};
+\end{tikzpicture}
+\end{center}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item The slope of PQ is (3 - 6) / (3.75 - 0) = -0.8, giving y = 6 - 0.8x, and setting y = 0 gives x = 7.5, so R = (7.5, 0) lies on line AC outside segment AC past C.
-\item Q = (3.75, 3) is the midpoint of P = (0, 6) and R = (7.5, 0), which is special to these numbers rather than a general law, and line PR has equation x / 7.5 + y / 6 = 1.
-\item Using unsigned lengths gives AP / PB = 6 / 2 = 3, BQ / QC = (5 / 8) / (3 / 8) = 5 / 3 (since Q = B + (5 / 8)(C - B)), and AR / RC = 7.5 / 1.5 = 5, so (AP / PB) $\cdot$ (BQ / QC) $\cdot$ (CR / RA) = 3 $\cdot$ (5 / 3) $\cdot$ (1 / 5) = 1 unsigned.
-\item CP has equation x + y = 6 and AQ has equation y = 0.8x; solving 1.8x = 6 gives their intersection M = (10 / 3, 8 / 3). The line from B = (0, 8) through M has slope ((8 / 3) - 8) / (10 / 3) = -1.6, so y = 8 - 1.6x, which meets the x-axis at R' = (5, 0) inside segment AC.
-\item R' = (5, 0) is 5 units from A and 1 unit from C, while R = (7.5, 0) is 7.5 units from A and 1.5 units from C, so both have the unsigned ratio 5 : 1 to A and C, one inside and one outside.
-\item With R', AP / PB = 3, BQ / QC = 5 / 3, and AR' / R'C = 5 / 1 = 5, giving the same unsigned product of 1.
-\item Unsigned ratios lose information because both configurations give the same unsigned product even though R' inside corresponds to concurrent cevians (Ceva, signed product +1) and R outside corresponds to collinear points (Menelaus, signed product -1), with R and R' being harmonic conjugates with respect to A and C.
+\item \textbf{Where does $PQ$ cross the $x$-axis?} The slope of $PQ$ is $\frac{3-6}{3.75-0}=-0.8$, so $PQ$ is $y=6-0.8x$. Setting $y=0$ gives $x=7.5$. So
+\[
+R=(7.5,\,0),
+\]
+which is on line $AC$ but \emph{outside} the segment $AC$ (beyond $C$).
+
+\item \textbf{Relation among the coordinates.} The thing I noticed is that $Q=(3.75,3)$ is exactly the midpoint of $P=(0,6)$ and $R=(7.5,0)$. (That is special to these numbers, not a general law, but it helped me check my arithmetic.) Also $PR$ has intercept form $\frac{x}{7.5}+\frac{y}{6}=1$.
+
+\item \textbf{Relation among the ratios.} Using unsigned lengths:
+\[
+\frac{AP}{PB}=\frac{6}{2}=3,\qquad
+\frac{BQ}{QC}=\frac{5/8}{3/8}=\frac53\quad(\text{$Q=B+\tfrac58(C-B)$}),\qquad
+\frac{AR}{RC}=\frac{7.5}{1.5}=5.
+\]
+So $\dfrac{AR}{RC}=\dfrac{AP}{PB}\cdot\dfrac{BQ}{QC}$, or equivalently $\dfrac{AP}{PB}\cdot\dfrac{BQ}{QC}\cdot\dfrac{CR}{RA}=1$ (unsigned).
+
+\item \textbf{Concurrent cevians.} The cevian $CP$ joins $(6,0)$ and $(0,6)$: $x+y=6$. The cevian $AQ$ is $y=0.8x$. They meet where $1.8x=6$, at
+\[
+M=\left(\tfrac{10}{3},\tfrac83\right).
+\]
+The third cevian goes from $B=(0,8)$ through $M$, with slope $\frac{8/3-8}{10/3}=-1.6$: $y=8-1.6x$. It meets $AC$ (the $x$-axis) at
+\[
+R'=(5,\,0),
+\]
+this time \emph{inside} segment $AC$.
+
+\item \textbf{Coordinates.} $R'=(5,0)$ and $R=(7.5,0)$. Both of them are ``5 times as far from $A$ as from $C$'': $5=5\cdot1$ and $7.5=5\cdot1.5$. So $R$ and $R'$ are the two points on line $AC$ that split it in the unsigned ratio $5:1$, one internally and one externally.
+
+\item \textbf{Ratios.} $\dfrac{AP}{PB}=3$, $\dfrac{BQ}{QC}=\dfrac53$, $\dfrac{AR'}{R'C}=\dfrac51=5$, so again $\dfrac{AP}{PB}\cdot\dfrac{BQ}{QC}\cdot\dfrac{CR'}{R'A}=1$.
+
+\item \textbf{Comparing the two problems.} With unsigned ratios, the two problems give the \emph{same} equation, and that is a problem: the ratio $5$ does not tell us which of the two points we mean. The internal point gives concurrency (Ceva) and the external point gives collinearity (Menelaus). This is exactly the motivation for \emph{signed} distances in Section~3.3, where the two products will turn out to be $+1$ and $-1$ (see Problem~15 below). In the language of Worksheet~7, $R$ and $R'$ are \emph{harmonic conjugates} with respect to $A$ and $C$.
 \end{enumerate}
 
 \subsection{Directed segments and cut ratios (Section 3.3)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item With A = (0, 0), B = (1, 0), and P = (x, 0) for x not equal to 1, solving |x / (1 - x)| = r gives no solutions for r $<$ 0, one solution x = 0 for r = 0, one solution x = 1 / 2 for r = 1, and two solutions for r $>$ 0 with r not equal to 1: inside x = r / (1 + r) and outside x = r / (r - 1), which for A = 0, C = 6, and r = 5 are 5 and 7.5.
-\item A parametrization r(t) = $r_{0}$ + t $\cdot$ v with v not equal to 0 chooses v as the positive direction because increasing t moves along v.
-\item r(t) = $r_{0}$ - t $\cdot$ v traces the same line with the opposite orientation, moving along -v as t increases.
-\item Reversing direction multiplies both AP and PB by -1, and (-AP) / (-PB) = AP / PB, so cut ratios do not depend on direction.
-\item Scaling units by s $>$ 0 gives (s $\cdot$ AP) / (s $\cdot$ PB) = AP / PB, so cut ratios are unitless.
-\item Along AB oriented from A to B, r $>$ 0 when P is between A and B, r $<$ 0 when P is outside segment AB, r = 0 when P = A, and r is undefined when P = B.
-\item r = 1 means AP = PB (the midpoint), whereas r = -1 would require AP + PB = 0 while AP + PB = AB is nonzero, so no finite point has ratio -1.
-\item Using r = x / (1 - x) with A = 0 and B = 1, x = -2 gives -2 / 3, x = -1 gives -1 / 2, x = -1 / 2 gives -1 / 3, x = 0 gives 0, x = 1 / 4 gives 1 / 3, x = 1 / 2 gives 1, x = 3 / 4 gives 3, x = 1 is undefined, x = 3 / 2 gives -3, x = 2 gives -2, and x = 3 gives -3 / 2; left of A fills (-1, 0), inside fills (0, infinity), and right of B fills (-infinity, -1).
-\item r(x) = x / (1 - x) = -1 + 1 / (1 - x) is a rectangular hyperbola with vertical asymptote x = 1 and horizontal asymptote r = -1, passing through (0, 0) and (1 / 2, 1).
-\item Dividing numerator and denominator by x shows the limit as x goes to plus or minus infinity is 1 / (0 - 1) = -1 on both ends.
-\item Adding a single point at infinity matches the missing ratio -1, which is the limit in both directions.
-\item x = r / (1 + r) is unique for every real r not equal to -1, so each real r not equal to -1 belongs to a unique finite point P not equal to B, with r = -1 corresponding to the point at infinity on the projective line.
-\item For P not equal to A or B, $r_{BA}(P)$ = BP / PA = (-PB) / (-AP) = 1 / $r_{AB}(P)$, excluding A and B where one ratio is 0 and the other is undefined.
-\item Reflecting P to P' across the midpoint gives $r_{AB}(P')$ = 1 / $r_{AB}(P)$, since in unit coordinates x maps to 1 - x and r(1 - x) = (1 - x) / x = 1 / r(x).
-\item Using signed ratios in Problems 3 and 6 gives CR' / R'A = 1 / 5 and CR / RA = 1.5 / -7.5 = -1 / 5, so the signed product is +1 for concurrent lines CP, AQ, BR (Ceva) and -1 for collinear points P, Q, R (Menelaus).
-\item On a horizontal line, $r_{AB}(P)$ = (x - $x_{0}$) / ($x_{1}$ - x).
-\item On a vertical line, $r_{AB}(P)$ = (y - $y_{0}$) / ($y_{1}$ - y).
-\item On a slanted line with P = A + t(B - A), $r_{AB}(P)$ = t / (1 - t) = (x - $x_{0}$) / ($x_{1}$ - x) = (y - $y_{0}$) / ($y_{1}$ - y), so either coordinate gives the same result.
+\item Let $A=(0,0)$, $B=(1,0)$, and $P=(x,0)$ with $x\neq1$. With unsigned
+distances the equation $\frac{AP}{PB}=r$ reads $\frac{|x|}{|1-x|}=r$.
+\begin{itemize}[leftmargin=1.3em]
+\item $r<0$: no solutions (the left side is never negative).
+\item $r=0$: exactly one solution, $x=0$ ($P=A$).
+\item $r=1$: exactly one solution, $x=\tfrac12$ (the equation $x=-(1-x)$ has no solution).
+\item $r>0$, $r\neq1$: exactly two solutions, the internal point $x=\frac{r}{1+r}\in(0,1)$ (from $\frac{x}{1-x}=r$) and the external point $x=\frac{r}{r-1}$ (from $\frac{x}{1-x}=-r$).
+\end{itemize}
+Example: for $A=(0,0)$, $C=(6,0)$ and $r=5$ these are $x=5$ and $x=7.5$, the two points from Section~3.1--3.2. So the unsigned map $P\mapsto\frac{AP}{PB}$ is two-to-one, which is exactly the problem signed distances fix.
+
+\item Suppose a line has parametrization
+\[
+\mathbf r(t)=\mathbf r_0+t\mathbf v,\qquad \mathbf v\ne\mathbf 0.
+\]
+Increasing $t$ moves in the direction of $\mathbf v$. Therefore the
+parametrization chooses $\mathbf v$ as the positive direction on the line.
+
+\item A parametrization with the opposite orientation is
+\[
+\widetilde{\mathbf r}(t)=\mathbf r_0-t\mathbf v.
+\]
+It describes exactly the same set of points, but increasing $t$ now moves in
+the direction $-\mathbf v$.
+
+\item Reversing the chosen orientation multiplies both $\overline{AP}$ and
+$\overline{PB}$ by $-1$. Consequently
+\[
+\frac{-\overline{AP}}{-\overline{PB}}
+=\frac{\overline{AP}}{\overline{PB}},
+\]
+so $r_{AB}(P)$ does not depend on which direction was called positive.
+
+\item Changing the unit of measurement multiplies every directed length by
+the same positive scale factor $s$. It cancels:
+\[
+\frac{s\overline{AP}}{s\overline{PB}}
+=\frac{\overline{AP}}{\overline{PB}}.
+\]
+Thus a cut ratio has no units and does not depend on scale.
+
+\item Orient the line from $A$ toward $B$. Then
+\[
+\begin{array}{c|c}
+\text{position of }P& r_{AB}(P)\\ \hline
+P\text{ between }A\text{ and }B&>0\\
+P\text{ outside segment }AB&<0\\
+P=A&0\\
+P=B&\text{undefined}
+\end{array}
+\]
+The sign statements follow because the two directed pieces point the same
+way only when $P$ is internal.
+
+\item The equality $r_{AB}(P)=1$ means
+$\overline{AP}=\overline{PB}$, so $P$ is the midpoint of $AB$. There is no
+finite point for which $r_{AB}(P)=-1$: that equation would give
+\[
+\overline{AP}+\overline{PB}=0,
+\]
+but the left side is $\overline{AB}\ne0$.
+
+\item Put $A$ at coordinate $0$ and $B$ at coordinate $1$. If $P$ has
+coordinate $x$, then
+\[
+r_{AB}(P)=\frac{x}{1-x}.
+\]
+This formula gives the cut ratio at every tick mark: substitute its signed
+coordinate for $x$. For tick marks at quarter and half units:
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|ccccccccccc}
+x&-2&-1&-\tfrac12&0&\tfrac14&\tfrac12&\tfrac34&1&\tfrac32&2&3\\\hline
+r_{AB}(P)&-\tfrac23&-\tfrac12&-\tfrac13&0&\tfrac13&1&3&\text{undef.}&-3&-2&-\tfrac32
+\end{array}
+\]
+The values to the left of $A$ fill $(-1,0)$, those inside $AB$ fill $(0,\infty)$, and those to the right of $B$ fill $(-\infty,-1)$.
+
+\item Identifying $\overline{AB}$ with the unit interval gives the same
+function
+\[
+r(x)=\frac{x}{1-x},\qquad x\ne1.
+\]
+Its graph is a rectangular hyperbola with vertical asymptote $x=1$ and
+horizontal asymptote $r=-1$. It passes through $(0,0)$ and
+$(\tfrac12,1)$.
+
+\item Dividing numerator and denominator by $x$ shows
+\[
+\lim_{x\to+\infty}r(x)=\lim_{x\to-\infty}r(x)
+=\lim_{x\to\pm\infty}\frac{1}{1/x-1}=-1.
+\]
+
+\item If a single ``point at infinity'' is added to the Euclidean line, its
+cut ratio must be $-1$, because that is the common limiting value in both
+directions. No ordinary point has this ratio, so the missing value fits the
+new point exactly.
+
+\item The claim ``every real $r$ determines a unique point'' is false only
+at $r=-1$. Solving
+\[
+r=\frac{x}{1-x}
+\]
+gives
+\[
+x=\frac{r}{1+r},
+\]
+which is unique whenever $r\ne-1$. A correct statement is: for each
+$r\in\mathbb R\setminus\{-1\}$ there is a unique finite point
+$P\ne B$ with $r_{AB}(P)=r$; in the projective completion, $r=-1$
+corresponds to the point at infinity.
+
+\item For $P\ne A,B$,
+\[
+r_{BA}(P)=\frac{\overline{BP}}{\overline{PA}}
+=\frac{-\overline{PB}}{-\overline{AP}}
+=\frac{1}{r_{AB}(P)}.
+\]
+The endpoint restrictions matter: at one endpoint one ratio is zero and the
+other is undefined.
+
+\item Reflection across the midpoint interchanges $A$ and $B$. If $P$ is
+sent to $P'$, then
+\[
+r_{AB}(P')=\frac{1}{r_{AB}(P)}.
+\]
+In unit coordinates this is also clear because $x$ is sent to $1-x$ and
+$r(1-x)=(1-x)/x=1/r(x)$.
+
+\item Recomputing the products in the earlier concurrence and collinearity
+examples reveals the pattern
+\[
+r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)
+=\begin{cases}
+1,&CP,AQ,BR\text{ are concurrent},\\
+-1,&P,Q,R\text{ are collinear}.
+\end{cases}
+\]
+These observations become Ceva's and Menelaus's theorems below.
+
+\item Let $A=(x_0,0)$, $B=(x_1,0)$, and $P=(x,0)$, where $x_0\ne x_1$.
+Using the usual left-to-right coordinate as directed distance,
+\[
+r_{AB}(P)=\frac{x-x_0}{x_1-x}.
+\]
+The same formula works when $P$ is between the endpoints or beyond either
+one; the signs change automatically.
+
+\item Likewise, for $A=(0,y_0)$, $B=(0,y_1)$, and $P=(0,y)$,
+\[
+r_{AB}(P)=\frac{y-y_0}{y_1-y}.
+\]
+
+\item Let $A=(x_0,y_0)$, $B=(x_1,y_1)$, and $P=(x,y)$ lie on a line that is
+neither horizontal nor vertical. Parametrize it by
+$P=A+t(B-A)$. Then $\overline{AP}=t\,\overline{AB}$ and
+$\overline{PB}=(1-t)\overline{AB}$, so
+\[
+r_{AB}(P)=\frac{t}{1-t}
+=\frac{x-x_0}{x_1-x}
+=\frac{y-y_0}{y_1-y}.
+\]
+This also proves that the coordinate formulas agree.
 \end{enumerate}
 
 \subsection{Alternate forms of the cut ratio (Section 3.4)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=19]
-\item When P is inside AB and C is off line AB, triangles CAP and CPB share height h from C, so AP / PB = Area(CAP) / Area(CPB).
-\item Signed area XYZ is positive when X, Y, Z go counterclockwise and negative when clockwise, so XYZ = YZX = ZXY = -XZY and equals 0 if and only if X, Y, Z are collinear.
-\item For every finite P not equal to B on line AB and C off the line, $r_{AB}(P)$ = CAP / CPB using signed areas because both share the same directed height and the ratio equals the ratio of directed bases even for P outside.
-\item If M lies on cevian CP, triangles AMP and BMP share bases AP and PB on one line with equal heights from M, giving $r_{AB}(P)$ = AMP / PMB = AMC / CMB.
-\item Oriented angle angle($l_{1}$, $l_{2}$) is the signed rotation from $l_{1}$ to $l_{2}$ (counterclockwise positive, mod pi for undirected lines), and sin(-theta) = -sin(theta) lets trigonometric formulas cover outside points.
-\item The law of sines in ACP and BCP (with supplementary angles at P having equal sines) gives $r_{AB}(P)$ = (AC $\cdot$ sin(angle ACP)) / (BC $\cdot$ sin(angle PCB)), which works for outside points as well when using oriented angles.
+\item Let $P$ be internal to $AB$ and let $C$ be off line $AB$. Triangles
+$CAP$ and $CPB$ have the same altitude from $C$, so
+\[
+r_{AB}(P)=\frac{AP}{PB}
+=\frac{\operatorname{Area}(CAP)}{\operatorname{Area}(CPB)}.
+\]
+Thus a one-dimensional cut ratio can be read as an area ratio.
+
+\item For points $X,Y,Z$, I write $[XYZ]$ for signed area. It is positive
+when $(X,Y,Z)$ is counterclockwise and negative when it is clockwise.
+Therefore
+\[
+[XYZ]=[YZX]=[ZXY]=-[XZY],
+\]
+and it is zero exactly when the points are collinear.
+
+\item Signed area removes the internal-point restriction from the preceding
+answer. For every finite $P\in AB$ with $P\ne B$ and every $C\notin AB$,
+\[
+\boxed{\displaystyle r_{AB}(P)=\frac{[CAP]}{[CPB]}}.
+\]
+Both signed areas use the same directed altitude, so their ratio is the
+ratio of their directed bases even when $P$ is external.
+
+\item If $M$ lies on the cevian $CP$, where $P\in AB$, then triangles
+$AMP$ and $BMP$ have bases $AP$ and $PB$ on the same line and the same
+signed altitude from $M$. Hence
+\[
+r_{AB}(P)=\frac{[AMP]}{[PMB]}.
+\]
+Equivalently, using the two triangles that share vertex $M$ and have full
+bases on $AB$,
+\[
+r_{AB}(P)=\frac{[AMC]}{[CMB]},
+\]
+with the cyclic ordering chosen consistently. This is the area form used
+in the proof of Ceva.
+
+\item An oriented angle $\measuredangle(\ell_1,\ell_2)$ is the signed
+rotation from the first directed line to the second, taken modulo $\pi$ for
+unoriented lines. Counterclockwise rotation is positive. In particular,
+\[
+\sin(-\theta)=-\sin\theta.
+\]
+That sign is what lets trigonometric formulas cover external points.
+
+\item Applying the sine rule in triangles $ACP$ and $BCP$ gives the
+trigonometric form
+\[
+\boxed{\displaystyle
+r_{AB}(P)
+=\frac{|AC|\sin\angle ACP}{|BC|\sin\angle PCB}}.
+\]
+For an external point the angles are interpreted as oriented angles. The
+same identity then holds without a separate case.
 \end{enumerate}
 
 \subsection{Menelaus's and Ceva's theorems and applications (Sections 3.5--3.6)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=25]
-\item A Menelaus point lies on a side line of a triangle (not at a vertex), and a Menelaus triplet is P on AB, Q on BC, and R on CA (all lines, none a vertex), with the question being whether they are collinear.
-\item P, Q, and R are collinear if and only if $r_{AB}(P)$ $\cdot$ $r_{BC}(Q)$ $\cdot$ $r_{CA}(R)$ = -1, written out as (AP / PB) $\cdot$ (BQ / QC) $\cdot$ (CR / RA) = -1.
-\item Substituting the trigonometric form gives ((sin angle ACP) / (sin angle PCB)) $\cdot$ ((sin angle BAQ) / (sin angle QAC)) $\cdot$ ((sin angle CBR) / (sin angle RBA)) = -1 using oriented angles in cyclic order.
-\item Thales's intercept theorem states that parallel lines cut two transversals in equal ratios, so if AA' is parallel to BB' and CC', then AB / BC = A'B' / B'C'.
-\item Since Ceva's product is +1, an even number of points (0 or 2) are outside their segments, corresponding to cevians meeting inside or outside the triangle.
-\item Since Menelaus's product is -1, an odd number of points (1 or 3) are outside their segments, either two inside and one outside, or all three outside when the line misses the triangle.
-\item At the side midpoints each cut ratio is 1, so the product is 1 and Ceva implies the three medians concur.
-\item Trigonometric Ceva states that AQ, BR, and CP concur if and only if ((sin angle BAQ) / (sin angle QAC)) $\cdot$ ((sin angle CBR) / (sin angle RBA)) $\cdot$ ((sin angle ACP) / (sin angle PCB)) = 1 around the cycle A $\to$ B $\to$ C $\to$ A.
-\item Internal angle bisectors have equal paired angles, so each sine ratio is 1 and their product is 1, proving concurrency.
-\item For altitude CP to AB, AP = AC $\cdot$ cos(A) and PB = BC $\cdot$ cos(B) in right triangles ACP and BCP, and signed cosines handle outside feet so $r_{AB}(P)$ = (AC $\cdot$ cos angle CAB) / (BC $\cdot$ cos angle ABC).
-\item Cycling vertices gives $r_{BC}(Q)$ = (AB $\cdot$ cos angle ABC) / (AC $\cdot$ cos angle BCA) and $r_{CA}(R)$ = (BC $\cdot$ cos angle BCA) / (AB $\cdot$ cos angle CAB).
-\item Multiplying these three expressions cancels every side length and cosine to give 1, so Ceva shows the altitudes concur (while in a right triangle two feet land on a vertex, where the altitudes still meet at the right angle).
-\item With P, Q, R the midpoints of AB, BC, CA, QR is parallel to AB by the medial triangle theorem, so the perpendicular bisector of AB through P is perpendicular to QR and is an altitude of triangle PQR; since the altitudes of PQR concur, the perpendicular bisectors of ABC concur.
+\item A \emph{Menelaus point} is a point on one of the three side-lines of a
+triangle. A \emph{Menelaus triplet} is a choice
+\[
+P\in\overleftrightarrow{AB},\qquad
+Q\in\overleftrightarrow{BC},\qquad
+R\in\overleftrightarrow{CA},
+\]
+with none of the points equal to a vertex. The important question is
+whether the three selected points are collinear.
+
+\item Menelaus's theorem states
+\[
+P,Q,R\text{ are collinear}
+\quad\Longleftrightarrow\quad
+r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)=-1.
+\]
+In expanded notation, the three fractions are multiplied:
+\[
+\frac{\overline{AP}}{\overline{PB}}\,
+\frac{\overline{BQ}}{\overline{QC}}\,
+\frac{\overline{CR}}{\overline{RA}}=-1.
+\]
+
+\item Substituting the trigonometric cut-ratio formula into Menelaus and
+cancelling the side lengths gives trigonometric Menelaus:
+\[
+\frac{\sin\angle ACP}{\sin\angle PCB}\,
+\frac{\sin\angle BAQ}{\sin\angle QAC}\,
+\frac{\sin\angle CBR}{\sin\angle RBA}=-1,
+\]
+where the intersections and oriented angles are matched cyclically. With
+unsigned angles one instead records the necessary external-intersection
+sign separately.
+
+\item \textbf{Thales's intercept theorem.} If several parallel lines cut
+two transversals, they cut corresponding directed segments in equal
+ratios. For example, if $AA'\parallel BB'\parallel CC'$, then
+\[
+\frac{\overline{AB}}{\overline{BC}}
+=\frac{\overline{A'B'}}{\overline{B'C'}}.
+\]
+This follows from similarity of the triangles formed by the parallels.
+
+\item For concurrent cevians, Ceva gives a positive product. An internal
+point has positive cut ratio and an external point has negative cut ratio,
+so the number of external points must be even. Therefore either all three
+$P,Q,R$ are internal, or exactly one is internal and the other two are
+external. Both arrangements can occur.
+
+\item For a collinear Menelaus triplet the product is negative, so the
+number of external points is odd. Therefore either two points are internal
+and one is external, or all three are external. Both arrangements are
+possible.
+
+\item If $P,Q,R$ are the midpoints of $AB,BC,CA$, respectively, then
+\[
+r_{AB}(P)=r_{BC}(Q)=r_{CA}(R)=1.
+\]
+Their product is $1$, so Ceva says that $CP,AQ,BR$ are concurrent. These
+are exactly the three medians.
+
+\item Trigonometric Ceva says that cevians $AQ,BR,CP$ are concurrent if
+and only if
+\[
+\frac{\sin\angle BAQ}{\sin\angle QAC}\,
+\frac{\sin\angle CBR}{\sin\angle RBA}\,
+\frac{\sin\angle ACP}{\sin\angle PCB}=1.
+\]
+The order in every fraction follows the same cycle
+$A\to B\to C\to A$; this keeps the signs of oriented angles consistent.
+
+\item For internal angle bisectors the two angles in each sine ratio are
+equal. Every factor in trigonometric Ceva is therefore $1$, so their
+product is $1$. Hence the three internal angle bisectors are concurrent.
+
+\item Let $CP$ be the altitude from $C$ to line $AB$. In the right
+triangles $ACP$ and $BCP$,
+\[
+\overline{AP}=|AC|\cos\angle CAB,\qquad
+\overline{PB}=|BC|\cos\angle ABC.
+\]
+The cosine automatically has the required sign when the foot is external,
+so
+\[
+\boxed{\displaystyle
+r_{AB}(P)=
+\frac{|AC|\cos\angle CAB}{|BC|\cos\angle ABC}}.
+\]
+
+\item Cyclically, if $AQ$ and $BR$ are the other two altitudes, then
+\[
+r_{BC}(Q)=
+\frac{|AB|\cos\angle ABC}{|AC|\cos\angle BCA},
+\qquad
+r_{CA}(R)=
+\frac{|BC|\cos\angle BCA}{|AB|\cos\angle CAB}.
+\]
+
+\item Multiplying the three formulas from Questions 34--35, every side
+length and every cosine cancels:
+\[
+r_{AB}(P)r_{BC}(Q)r_{CA}(R)=1.
+\]
+Ceva therefore proves that the three altitudes are concurrent. Because the
+cosines are signed, the same computation covers acute and obtuse triangles.
+
+\item Let $P,Q,R$ be the midpoints of $AB,BC,CA$. The medial-triangle
+theorem gives $QR\parallel AB$. The perpendicular bisector of $AB$ passes
+through $P$ and is perpendicular to $AB$, hence also perpendicular to
+$QR$. It is therefore the altitude from $P$ in $\triangle PQR$.
+Cyclically, the other two perpendicular bisectors are the other two
+altitudes of $\triangle PQR$. Since a triangle's altitudes are concurrent,
+the perpendicular bisectors of $\triangle ABC$ are concurrent. This uses
+the medial-triangle theorem and altitude concurrency.
 \end{enumerate}
 
 \subsection{Proving Ceva's theorem (Section 3.7)}
