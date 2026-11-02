@@ -1,0 +1,63 @@
+\RequirePackage{fix-cm}
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\microtypesetup{protrusion=false,expansion=false}
+\DisableLigatures{encoding=*,family=*}
+
+\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
+\usepackage[document]{ragged2e}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\setlength{\RaggedRightParindent}{0pt}
+\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
+\hyphenpenalty=10000
+\exhyphenpenalty=0
+\frenchspacing
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\topskip}{11bp}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9bp}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=$\bullet$,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+
+\RenewDocumentCommand{\section}{s m}{\par #2\par}
+\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+
+\pagestyle{empty}
+
+\AtBeginDocument{\catcode`\'=\active}
+{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+
+\begin{document}
+
+\section*{Section 8. Putting the Module Together}
+
+I'm essentially just writing this section to look back at the module. The overture gave five theorems, one of which was mostly my addition, that seemed like special effects, and now I can say which tool each one really uses and which ones are left over.
+
+\begin{itemize}
+  \item Chasles's identity was pretty direct and implied and says AB + BC = AC on a line in any order, and the section formula states that AP : PB = lambda : mu gives P = (mu * A + lambda * B) / (lambda + mu).
+  \item The area-to-base rule says Area(ABD) / Area(ADC) = BD / DC. Ceva's theorem says three cevians meet exactly when the product Pi = +1, while Menelaus's theorem says three feet line up exactly when Pi = -1.
+  \item Trigonometric Ceva is the version to use when angles are given, and the sign rule says that a point inside the side gives a positive cut ratio while a point outside gives a negative cut ratio.
+  \item The affine group keeps medians as well as the signed Ceva and Menelaus products, the similarity group keeps angle bisectors, and the full Euclidean metric and the parallel postulate are needed for altitudes, the circumcenter, and the Euler line.
+  \item Following the chain, signs, then areas, then masses, then Ceva, then the sign flip for Menelaus, directed segments let me record a point on a line with one real ratio even when the point is outside.
+  \item Signed areas connect those ratios to a point P through masses, giving the core pair: three cevians meet exactly when Pi = +1 (Ceva), and three feet line up exactly when Pi = -1 (Menelaus).
+  \item Medians (1 * 1 * 1) and internal angle bisectors ((c / b) * (a / c) * (b / a)) fall out of Ceva in two lines, and altitudes ((cos B / cos C) * (cos C / cos A) * (cos A / cos B)) fall out once I allow trig Ceva and the 180-degree angle sum.
+  \item The perpendicular bisectors and the Euler line are not Ceva statements; they belong to the next layer involving circles and the combination of O and H that gives G, namely G = (2 * O + H) / 3.
+\end{itemize}
+
+For Remark 8.1, if I could only keep an index card, the six things on it would be Chasles, the section formula, area ratio = base ratio, Ceva's +1, Menelaus's -1, and trig Ceva for when angles are given. One habit goes with them: draw the feet on the full lines, not only on the segments, which gets rid of most of the case-checking that makes school proofs feel random (for example, letting foot D lie outside segment BC on line BC so BD / DC < 0 works naturally).
+
+For Remark 8.2, I would say that before reading the worked exercises in Section 7 or other problems like we did in class, keep the pictures next to the text and check that the same sign rules hold everywhere: inside is positive, outside is negative, Ceva is +1, and Menelaus is -1.
+
+\end{document}
