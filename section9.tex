@@ -1,0 +1,97 @@
+\RequirePackage{fix-cm}
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\microtypesetup{protrusion=false,expansion=false}
+\DisableLigatures{encoding=*,family=*}
+
+\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
+\usepackage[document]{ragged2e}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\setlength{\RaggedRightParindent}{0pt}
+\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
+\hyphenpenalty=10000
+\exhyphenpenalty=0
+\frenchspacing
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\topskip}{11bp}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9bp}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=$\bullet$,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+
+\RenewDocumentCommand{\section}{s m}{\par #2\par}
+\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+
+\pagestyle{empty}
+
+\AtBeginDocument{\catcode`\'=\active}
+{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+
+\begin{document}
+
+\section*{Section 9. Worksheet 4: Desargues, Pappus, and Duality}
+
+\begin{itemize}
+  \item Here, a triangle is an ordered triple of non-collinear points, so triangles ABC and A'B'C' come with a matching A <-> A', B <-> B', and C <-> C'.
+  \item The polar lines are AA', BB', and CC' joining matching corners, and the triangles are copolar (perspective from a point) if those polar lines meet at one point called the pole O.
+  \item The axial points are where matching sides meet, N = AB intersect A'B', L = BC intersect B'C', and M = CA intersect C'A' and the triangles are coaxial (perspective from a line) if those axial points lie on one line called the axis.
+  \item Desargues's theorem states that two triangles are copolar if and only if they are coaxial.
+  \item A hexagon ABCDEF is six points in order (allowed to cross itself), with opposite sides AB \& DE, BC \& EF, and CD \& FA.
+  \item Pappus's theorem states that if A, C, E lie on one line and B, D, F lie on another, then the three crossings of opposite sides are collinear.
+  \item Finally, duality swaps "point" with "line" and "is on" with "goes through" (so collinear <-> concurrent), and a self-dual statement like Desargues is one whose dual is itself.
+\end{itemize}
+
+\subsection*{9.1 Discovering Desargues's Theorem (Problems 1-5)}
+
+\begin{itemize}
+  \item For Problem 1, building two free triangles and their polar lines AA', BB', and CC' usually makes a small triangle, though dragging lets me make them pass through one point.
+  \item For Problem 2, working backwards makes them always copolar: create a point O, three lines a, b, c through O, place A, A' on a, B, B' on b, C, C' on c, and draw the triangles so every drag keeps them copolar.
+  \item For Problem 3, in the first file I constructed N = AB intersect A'B', L = BC intersect B'C', and M = CA intersect C'A', and dragged until they lined up.
+  \item For Problem 4, working backwards from the axis s is harder because the corners become results rather than choices: place L, M, N on s, draw two lines through N (for AB, A'B'), two through L (for BC, B'C'), and two through M (for CA, C'A'). Since A must lie on both an N-line and an M-line, I made only the N-lines and L-lines free, picked A on the first N-line, and then drew the M-line through A.
+  \item For Problem 5, comparing the two files leads to the conjecture that two triangles are copolar if and only if they are coaxial.
+\end{itemize}
+
+\subsection*{9.2 Proving Desargues's Theorem, One Direction (Problems 6-11)}
+
+\begin{itemize}
+  \item For Problems 6 and 7, we assume copolar triangles with pole O and axial points N = AB intersect A'B', L = BC intersect B'C', and M = AC intersect A'C', without assuming they are collinear. The plan is to apply Menelaus three times, once in each triangle at O, and multiply. For Problem 8, in triangle OBC cut by line B'C' hitting OB at B', BC at L, and CO at C', Menelaus gives r\_OBB' * r\_BCL * r\_COC' = -1.
+  \item For Problem 9, in triangle OAB cut by line A'B' hitting OA at A', AB at N, and BO at B', we get r\_OAA' * r\_ABN * r\_BOB' = -1.
+  \item For Problem 10, in triangle AOC (ordered A -> O -> C so helper factors cancel) cut by line A'C' hitting AO at A', OC at C', and CA at M, we get r\_AOA' * r\_OCC' * r\_CAM = -1.
+  \item For Problem 11, multiplying the three equations cancels every primed pair (r\_OBB' * r\_BOB' = 1, r\_COC' * r\_OCC' = 1, and r\_OAA' * r\_AOA' = 1), leaving r\_ABN * r\_BCL * r\_CAM = (-1)\textasciicircum{}3 = -1. By the converse of Menelaus in triangle ABC, N, L, and M are collinear, so copolar triangles are coaxial (assuming no matching sides are parallel, O is not a corner, and A != A', etc.).
+\end{itemize}
+
+\subsection*{9.3 Pappus's Theorem (Problems 12-15)}
+
+\begin{itemize}
+  \item For Problem 12, I drew lines l and m, put A, C, E on l and B, D, F on m, and connected ABCDEF (which looks like a zig-zag, allowed under the definition of a hexagon).
+  \item For Problem 13, comparing with a regular hexagon shows opposite sides are AB \& DE, BC \& EF, and CD \& FA.
+  \item For Problem 14, dragging shows that L = AB intersect DE, M = BC intersect EF, and N = CD intersect FA are always collinear.
+  \item For Problem 15, let P = AB intersect CD, Q = CD intersect EF, and R = AB intersect EF, so triangle PQR has side lines PQ = CD, QR = EF, and RP = AB, placing C, D, N on PQ, E, F, M on QR, and A, B, L on RP. Applying Menelaus in triangle PQR to five cutting lines (the three opposite sides plus l and m) gives: line DE gives r\_PQD * r\_QRE * r\_RPL = -1; line BC gives r\_PQC * r\_QRM * r\_RPB = -1; line FA gives r\_PQN * r\_QRF * r\_RPA = -1; line l = ACE gives r\_PQC * r\_QRE * r\_RPA = -1; and line m = BDF gives r\_PQD * r\_QRF * r\_RPB = -1. The first three multiply to -1 and the last two multiply to +1; dividing cancels every factor with A through F, leaving r\_RPL * r\_QRM * r\_PQN = -1, so by the converse of Menelaus, L, M, and N are collinear (assuming P, Q, R, L, M, N exist and PQR is a real triangle).
+\end{itemize}
+
+\subsection*{9.4 Duality (Problems 16-23)}
+
+\begin{itemize}
+  \item For Problem 16, (a) the dual "given any two points A, B, there is at most one line through both" is true in Euclidean geometry, while (b) the dual "given any two lines alpha, beta, there is at least one point on both" is false in Euclidean geometry because parallel lines do not meet.
+  \item For Problem 17, "line l joins points A and B" dualizes to "point L is the intersection of lines alpha and beta".
+  \item For Problem 18, (a) "a line through a corner of a triangle" -> "a point on a side line of a triangle"; (b) "three lines, one through each corner" -> "three points, one on each side line"; and (c) "three concurrent lines, one through each corner" -> "three collinear points, one on each side line".
+  \item For Problem 19, a cevian (a line through a corner meeting the opposite side line away from the corners) dualizes to a Menelaus point (a point on a side line away from the corners).
+  \item For Problem 20, "a collinear Menelaus triplet" dualizes to "three concurrent cevians," so Ceva's and Menelaus's theorems are duals.
+  \item For Problem 21, "the lines joining matching corners are concurrent" and "the crossings of matching sides are collinear" swap under duality, so copolar and coaxial are dual ideas.
+  \item For Problem 22, Desargues ("copolar <=> coaxial") dualizes to "coaxial <=> copolar," making it self-dual; in projective geometry, the direction we did not prove (coaxial => copolar) follows for free from dualizing copolar => coaxial.
+  \item For Problem 23, dualizing Pappus by replacing points A through F with lines alpha through phi gives: let L and M be two points, and let alpha, beta, gamma, delta, epsilon, phi be six lines with alpha, gamma, epsilon through L and beta, delta, phi through M; then the line through (alpha intersect beta) and (delta intersect epsilon), the line through (beta intersect gamma) and (epsilon intersect phi), and the line through (gamma intersect delta) and (phi intersect alpha) are concurrent. Euclidean axioms are not self-dual because "two points determine a unique line" dualizes to "two lines determine a unique point," which fails for parallels; adding one point at infinity to every line, shared by all lines parallel to it, fixes this and motivates projective geometry.
+\end{itemize}
+
+\end{document}
