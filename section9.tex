@@ -1,35 +1,72 @@
 \section{Worksheet 4: Desargues, Pappus, and duality}
 
-\noindent Facts used throughout this section:
-\begin{itemize}[leftmargin=1.3em]
-  \item Here, a triangle is an ordered triple of non-collinear points, so triangles ABC and A'B'C' come with a matching A $\leftrightarrow$ A', B $\leftrightarrow$ B', and C $\leftrightarrow$ C'.
-  \item The polar lines are AA', BB', and CC' joining matching corners, and the triangles are copolar (perspective from a point) if those polar lines meet at one point called the pole O.
-  \item The axial points are where matching sides meet, N = AB intersect A'B', L = BC intersect B'C', and M = CA intersect C'A' and the triangles are coaxial (perspective from a line) if those axial points lie on one line called the axis.
-  \item Desargues's theorem states that two triangles are copolar if and only if they are coaxial.
-  \item A hexagon ABCDEF is six points in order (allowed to cross itself), with opposite sides AB \& DE, BC \& EF, and CD \& FA.
-  \item Pappus's theorem states that if A, C, E lie on one line and B, D, F lie on another, then the three crossings of opposite sides are collinear.
-  \item Finally, duality swaps ``point'' with ``line'' and ``is on'' with ``goes through'' (so collinear $\leftrightarrow$ concurrent), and a self-dual statement like Desargues is one whose dual is itself.
-\end{itemize}
+Convention: a triangle is an \emph{ordered} triple of non-collinear points, so $\triangle ABC$ and $\triangle A'B'C'$ come with a correspondence $A\leftrightarrow A'$, $B\leftrightarrow B'$, $C\leftrightarrow C'$.
 
 \subsection{Discovering Desargues's Theorem (Problems 1--5)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item Building two free triangles and their polar lines AA', BB', and CC' usually makes a small triangle, though dragging lets me make them pass through one point.
-\item Working backwards makes them always copolar: create a point O, three lines a, b, c through O, place A, A' on a, B, B' on b, C, C' on c, and draw the triangles so every drag keeps them copolar.
-\item In the first file I constructed N = AB intersect A'B', L = BC intersect B'C', and M = CA intersect C'A', and dragged until they lined up.
-\item Working backwards from the axis s is harder because the corners become results rather than choices: place L, M, N on s, draw two lines through N (for AB, A'B'), two through L (for BC, B'C'), and two through M (for CA, C'A'). Since A must lie on both an N-line and an M-line, I made only the N-lines and L-lines free, picked A on the first N-line, and then drew the M-line through A.
-\item Comparing the two files leads to the conjecture that two triangles are copolar if and only if they are coaxial.
+\item I built two free triangles and the polar lines $AA'$, $BB'$, $CC'$. By dragging, I could make the three lines pass through one point (it takes some fiddling, since generically they form a small triangle).
+
+\item \textbf{Always-copolar triangles (working backwards).} Make a point $O$; make three lines $a,b,c$ through $O$; put $A,A'$ on $a$, $B,B'$ on $b$, $C,C'$ on $c$ (using ``Point on Object''); draw the two triangles. Now any dragging keeps them copolar, because the polar lines \emph{are} $a,b,c$.
+
+\item In the original file, I constructed $N=AB\cap A'B'$, $L=BC\cap B'C'$, $M=CA\cap C'A'$ and dragged until they lined up.
+
+\item \textbf{Always-coaxial triangles (working backwards).} Make a line $s$ (the axis) and three points $L,M,N$ on it. Draw two lines through $N$ (these will be $AB$ and $A'B'$), two lines through $L$ ($BC$ and $B'C'$), and two through $M$ ($CA$ and $C'A'$). Then define the vertices as intersections: $B=(\text{first line through }N)\cap(\text{first line through }L)$, and so on. The catch is that $A$ must be on both a line through $N$ and a line through $M$, so I made only the lines through $N$ and $L$ free, defined $A$ as a point on the first $N$-line, and then made the $M$-line through $A$. That is why this is harder than Problem~2: the vertices are \emph{defined} by the lines, not chosen.
+
+\item \textbf{Observation and conjecture.} When I had the triangles copolar (in the file from Problem~2), the three axial points were always collinear. When I had them coaxial (Problem~4), the three polar lines were always concurrent.
+
+\emph{Conjecture:} two triangles are copolar if and only if they are coaxial.
 \end{enumerate}
 
 \subsection{Proving Desargues's Theorem, one direction (Problems 6--11)}
 
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2,1.8);
+  \coordinate (B) at (2.6,-0.3);
+  \coordinate (C) at (1.6,-1.6);
+  \coordinate (A1) at ($(O)!1.9!(A)$);
+  \coordinate (B1) at ($(O)!2.3!(B)$);
+  \coordinate (C1) at ($(O)!2.7!(C)$);
+  \coordinate (N) at (intersection of A--B and A1--B1);
+  \coordinate (L) at (intersection of B--C and B1--C1);
+  \coordinate (M) at (intersection of C--A and C1--A1);
+  \draw[gray] (O)--(A1) (O)--(B1) (O)--(C1);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[thick,blue] (A1)--(B1)--(C1)--cycle;
+  \draw[dashed] (B)--(N) (B1)--(N) (C)--(L) (C1)--(L) (A)--(M) (A1)--(M);
+  \draw[red,thick] ($(N)!-0.1!(M)$)--($(M)!-0.1!(N)$);
+  \foreach \P/\lab/\pos in {O/O/left,A/A/above,B/B/above right,C/C/below left,A1/A'/above,B1/B'/right,C1/C'/below,N/N/right,L/L/right,M/M/right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=6]
-\item[\textbf{6--7.}] We assume copolar triangles with pole O and axial points N = AB intersect A'B', L = BC intersect B'C', and M = AC intersect A'C', without assuming they are collinear. The plan is to apply Menelaus three times, once in each triangle at O, and multiply.
+\item[6--7.] The picture above shows copolar triangles with common pole $O$ and the axial points $N=AB\cap A'B'$, $L=BC\cap B'C'$, $M=AC\cap A'C'$. (In the proof I do not assume they are collinear; that is what we are proving.)
 \setcounter{enumi}{7}
-\item In triangle OBC cut by line B'C' hitting OB at B', BC at L, and CO at C', Menelaus gives $r_{OB}(B')$ $\cdot$ $r_{BC}(L)$ $\cdot$ $r_{CO}(C')$ = -1.
-\item In triangle OAB cut by line A'B' hitting OA at A', AB at N, and BO at B', we get $r_{OA}(A')$ $\cdot$ $r_{AB}(N)$ $\cdot$ $r_{BO}(B')$ = -1.
-\item In triangle AOC (ordered A $\to$ O $\to$ C so helper factors cancel) cut by line A'C' hitting AO at A', OC at C', and CA at M, we get $r_{AO}(A')$ $\cdot$ $r_{OC}(C')$ $\cdot$ $r_{CA}(M)$ = -1.
-\item Multiplying the three equations cancels every primed pair ($r_{OB}(B')$ $\cdot$ $r_{BO}(B')$ = 1, $r_{CO}(C')$ $\cdot$ $r_{OC}(C')$ = 1, and $r_{OA}(A')$ $\cdot$ $r_{AO}(A')$ = 1), leaving $r_{AB}(N)$ $\cdot$ $r_{BC}(L)$ $\cdot$ $r_{CA}(M)$ = (-1)$^{3}$ = -1. By the converse of Menelaus in triangle ABC, N, L, and M are collinear, so copolar triangles are coaxial (assuming no matching sides are parallel, O is not a corner, and A $\neq$ A', etc.).
+\item \textbf{$\triangle OBC$.} The line $B'C'$ meets the side line $OB$ at $B'$, side line $BC$ at $L$, side line $CO$ at $C'$. These three points are collinear because they all lie on line $B'C'$. Menelaus:
+\[
+r_{OB}(B')\;r_{BC}(L)\;r_{CO}(C')=-1.
+\]
+\item \textbf{$\triangle OAB$.} The line $A'B'$ meets $OA$ at $A'$, $AB$ at $N$, $BO$ at $B'$:
+\[
+r_{OA}(A')\;r_{AB}(N)\;r_{BO}(B')=-1.
+\]
+\item \textbf{$\triangle AOC$.} The line $A'C'$ meets $AO$ at $A'$, $OC$ at $C'$, $CA$ at $M$:
+\[
+r_{AO}(A')\;r_{OC}(C')\;r_{CA}(M)=-1.
+\]
+\item \textbf{Multiply.} The pairs $r_{OB}(B')r_{BO}(B')$, $r_{CO}(C')r_{OC}(C')$, $r_{OA}(A')r_{AO}(A')$ are each $1$ (Problem~13 of Worksheet~3), so
+\[
+r_{AB}(N)\,r_{BC}(L)\,r_{CA}(M)=(-1)^3=-1,
+\qquad\text{i.e.}\qquad
+\frac{\overline{AN}}{\overline{NB}}\cdot\frac{\overline{BL}}{\overline{LC}}\cdot\frac{\overline{CM}}{\overline{MA}}=-1.
+\]
+By the converse of Menelaus in $\triangle ABC$, the Menelaus triplet $(N,L,M)$ is collinear. \textbf{Conclusion:} copolar triangles are coaxial. \qed
+
+\emph{Assumptions I used:} the axial points exist (no corresponding sides parallel), $O$ is not a vertex, and $A\ne A'$, etc., so that every point used is a genuine Menelaus point (not a vertex of the triangle it is used with).
 \end{enumerate}
 
 \subsection{Pappus's Theorem (Problems 12--15)}
