@@ -72,21 +72,60 @@ By the converse of Menelaus in $\triangle ABC$, the Menelaus triplet $(N,L,M)$ i
 \subsection{Pappus's Theorem (Problems 12--15)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=12]
-\item I drew lines l and m, put A, C, E on l and B, D, F on m, and connected ABCDEF (which looks like a zig-zag, allowed under the definition of a hexagon).
-\item Comparing with a regular hexagon shows opposite sides are AB \& DE, BC \& EF, and CD \& FA.
-\item Dragging shows that L = AB intersect DE, M = BC intersect EF, and N = CD intersect FA are always collinear.
-\item Let P = AB intersect CD, Q = CD intersect EF, and R = AB intersect EF, so triangle PQR has side lines PQ = CD, QR = EF, and RP = AB, placing C, D, N on PQ, E, F, M on QR, and A, B, L on RP. Applying Menelaus in triangle PQR to five cutting lines (the three opposite sides plus l and m) gives: line DE gives $r_{PQ}(D)$ $\cdot$ $r_{QR}(E)$ $\cdot$ $r_{RP}(L)$ = -1; line BC gives $r_{PQ}(C)$ $\cdot$ $r_{QR}(M)$ $\cdot$ $r_{RP}(B)$ = -1; line FA gives $r_{PQ}(N)$ $\cdot$ $r_{QR}(F)$ $\cdot$ $r_{RP}(A)$ = -1; line l = ACE gives $r_{PQ}(C)$ $\cdot$ $r_{QR}(E)$ $\cdot$ $r_{RP}(A)$ = -1; and line m = BDF gives $r_{PQ}(D)$ $\cdot$ $r_{QR}(F)$ $\cdot$ $r_{RP}(B)$ = -1. The first three multiply to -1 and the last two multiply to +1; dividing cancels every factor with A through F, leaving $r_{RP}(L)$ $\cdot$ $r_{QR}(M)$ $\cdot$ $r_{PQ}(N)$ = -1, so by the converse of Menelaus, L, M, and N are collinear (assuming P, Q, R, L, M, N exist and PQR is a real triangle).
+\item I made lines $\ell$, $m$, put $A,C,E$ on $\ell$ and $B,D,F$ on $m$, and drew the hexagon $ABCDEF$ (it looks like a zig-zag, which is fine under the new definition of hexagon).
+\item In a regular hexagon $ABCDEF$, side $AB$ is across from side $DE$. The other opposite pairs are $BC$ \& $EF$ and $CD$ \& $FA$.
+\item With $L=AB\cap DE$, $M=BC\cap EF$, $N=CD\cap FA$: \emph{the three points are always collinear}, no matter how I drag.
+
+\item \textbf{Proof.} Let $P=AB\cap CD$, $Q=CD\cap EF$, $R=AB\cap EF$ and work in $\triangle PQR$, whose side lines are
+\[
+PQ=\text{line }CD,\qquad QR=\text{line }EF,\qquad RP=\text{line }AB.
+\]
+So $C,D\in PQ$, $E,F\in QR$, $A,B\in RP$, and also $L\in RP$, $M\in QR$, $N\in PQ$. (The worksheet's part (a) lists only three cutting lines; I needed five, the three below plus $\ell$ and $m$.)
+
+\textbf{(b)} Five collinear Menelaus triplets for $\triangle PQR$:
+\begin{align*}
+\text{line } DE:&\quad r_{PQ}(D)\,r_{QR}(E)\,r_{RP}(L)=-1,\\
+\text{line } BC:&\quad r_{PQ}(C)\,r_{QR}(M)\,r_{RP}(B)=-1,\\
+\text{line } FA:&\quad r_{PQ}(N)\,r_{QR}(F)\,r_{RP}(A)=-1,\\
+\text{line } \ell=ACE:&\quad r_{PQ}(C)\,r_{QR}(E)\,r_{RP}(A)=-1,\\
+\text{line } m=BDF:&\quad r_{PQ}(D)\,r_{QR}(F)\,r_{RP}(B)=-1.
+\end{align*}
+\textbf{(c)} Multiplying the first three gives $-1$; multiplying the last two gives $+1$. Dividing the first product by the second, every factor involving $A,\dots,F$ cancels (each appears exactly once in each product), leaving
+\[
+r_{RP}(L)\;r_{QR}(M)\;r_{PQ}(N)=-1.
+\]
+By the converse of Menelaus in $\triangle PQR$, $L$, $M$, $N$ are collinear. \qed
+
+\emph{Assumptions:} the points $P,Q,R,L,M,N$ exist (no relevant lines parallel) and $\triangle PQR$ is a genuine triangle.
 \end{enumerate}
 
 \subsection{Duality (Problems 16--23)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=16]
-\item (a) the dual ``given any two points A, B, there is at most one line through both'' is true in Euclidean geometry, while (b) the dual ``given any two lines $\alpha$, $\beta$, there is at least one point on both'' is false in Euclidean geometry because parallel lines do not meet.
-\item ``line l joins points A and B'' dualizes to ``point L is the intersection of lines $\alpha$ and $\beta$''.
-\item (a) ``a line through a corner of a triangle'' $\to$ ``a point on a side line of a triangle''; (b) ``three lines, one through each corner'' $\to$ ``three points, one on each side line''; and (c) ``three concurrent lines, one through each corner'' $\to$ ``three collinear points, one on each side line''.
-\item A cevian (a line through a corner meeting the opposite side line away from the corners) dualizes to a Menelaus point (a point on a side line away from the corners).
-\item ``a collinear Menelaus triplet'' dualizes to ``three concurrent cevians,'' so Ceva's and Menelaus's theorems are duals.
-\item ``the lines joining matching corners are concurrent'' and ``the crossings of matching sides are collinear'' swap under duality, so copolar and coaxial are dual ideas.
-\item Desargues (``copolar $\Leftrightarrow$ coaxial'') dualizes to ``coaxial $\Leftrightarrow$ copolar,'' making it self-dual; in projective geometry, the direction we did not prove (coaxial $\Rightarrow$ copolar) follows for free from dualizing copolar $\Rightarrow$ coaxial.
-\item Dualizing Pappus by replacing points A through F with lines $\alpha$ through $\varphi$ gives: let L and M be two points, and let $\alpha$, $\beta$, $\gamma$, $\delta$, $\varepsilon$, $\varphi$ be six lines with $\alpha$, $\gamma$, $\varepsilon$ through L and $\beta$, $\delta$, $\varphi$ through M; then the line through ($\alpha$ intersect $\beta$) and ($\delta$ intersect $\varepsilon$), the line through ($\beta$ intersect $\gamma$) and ($\varepsilon$ intersect $\varphi$), and the line through ($\gamma$ intersect $\delta$) and ($\varphi$ intersect $\alpha$) are concurrent. Euclidean axioms are not self-dual because ``two points determine a unique line'' dualizes to ``two lines determine a unique point,'' which fails for parallels; adding one point at infinity to every line, shared by all lines parallel to it, fixes this and motivates projective geometry.
+\item
+\begin{enumerate}[label=(\alph*)]
+\item Dual: \emph{Given any two points $A,B$, there exists at most one line $\pi$ that passes through both points.} True in Euclidean geometry.
+\item Dual: \emph{Given any two lines $\alpha,\beta$, there exists at least one point $P$ that lies on both lines.} \textbf{False} in Euclidean geometry: parallel lines have no common point. This is the example of a true statement with a false dual.
 \end{enumerate}
+\item ``Line $\ell$ joins points $A$ and $B$'' dualizes to ``point $L$ is the intersection of lines $\alpha$ and $\beta$.''
+\item
+\begin{enumerate}[label=(\alph*)]
+\item ``A line through a vertex of a triangle'' $\to$ ``a point on a side (line) of a triangle.''
+\item ``Three lines, one through each vertex'' $\to$ ``three points, one on each side line.''
+\item ``Three concurrent lines, one through each vertex'' $\to$ ``three collinear points, one on each side line.''
+\end{enumerate}
+\item A Cevian line is a line through a vertex (meeting the opposite side line away from the vertices). Its dual is a point on a side line (joined to the opposite vertex, and not on the other two sides): a \textbf{Menelaus point}.
+\item ``A collinear Menelaus triplet'' $\to$ ``three concurrent Cevian lines.'' So, from Problem~18(c), Ceva's and Menelaus's theorems are duals of each other. That finally explains why their statements looked so similar.
+\item
+\begin{enumerate}[label=(\alph*)]
+\item ``The lines joining corresponding vertices are concurrent'' $\to$ ``the points of intersection of corresponding sides are collinear.''
+\item ``The intersections of corresponding sides are collinear'' $\to$ ``the lines joining corresponding vertices are concurrent.''
+\end{enumerate}
+So \emph{copolar} and \emph{coaxial} are dual notions.
+\item Desargues says ``copolar $\Leftrightarrow$ coaxial.'' Its dual is ``coaxial $\Leftrightarrow$ copolar,'' which is the same theorem. \textbf{Desargues's Theorem is self-dual.} Even better: the dual of the direction we proved (copolar $\Rightarrow$ coaxial) is the direction we did not prove (coaxial $\Rightarrow$ copolar). So once duality is available in projective geometry, the other half comes for free.
+\item \textbf{Dual of Pappus.} \emph{Let $L$ and $M$ be two points, and let $\alpha,\beta,\gamma,\delta,\varepsilon,\varphi$ be six lines, with $\alpha,\gamma,\varepsilon$ passing through $L$ and $\beta,\delta,\varphi$ passing through $M$. Then the three lines joining ``opposite vertices,'' namely the line through $\alpha\cap\beta$ and $\delta\cap\varepsilon$, the line through $\beta\cap\gamma$ and $\varepsilon\cap\varphi$, and the line through $\gamma\cap\delta$ and $\varphi\cap\alpha$, are concurrent.}
+\end{enumerate}
+
+\noindent\textbf{Why the Euclidean axioms are not self-dual.} The axiom ``two points determine a unique line'' dualizes to ``two lines determine a unique point,'' which fails for parallel lines. (We met this in Problem~16(b).) Adding one point at infinity to every line, shared by all lines parallel to it, fixes exactly this. That is the plan for projective geometry.
+
+
