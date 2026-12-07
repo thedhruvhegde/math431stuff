@@ -1,0 +1,157 @@
+\RequirePackage{fix-cm}
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\microtypesetup{protrusion=false,expansion=false}
+\DisableLigatures{encoding=*,family=*}
+
+\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
+\usepackage[document]{ragged2e}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\setlength{\RaggedRightParindent}{0pt}
+\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
+\hyphenpenalty=10000
+\exhyphenpenalty=0
+\frenchspacing
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\topskip}{11bp}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9bp}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=$\bullet$,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+
+\RenewDocumentCommand{\section}{s m}{\par #2\par}
+\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+
+\pagestyle{empty}
+
+\AtBeginDocument{\catcode`\'=\active}
+{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+
+\begin{document}
+
+\section*{Section 10. Worksheet 5: The Projective Line}
+
+\subsection*{Important Concepts}
+
+\begin{itemize}
+  \item The projective line P\textasciicircum{}1 is the set of all lines through the origin O in the plane, and each of those lines counts as one projective point. My eye is at O, so I only care about directions.
+  \item Homogeneous coordinates [a:b] name the line through O and (a, b), and scaling changes nothing, so [a:b] = [ka:kb] for k not equal to 0.
+  \item An image line is a line l that misses O, and the image of a projective point is where it crosses l.
+  \item The point at infinity for l is the one line through O that is parallel to l, so it has no image in l.
+  \item The affine coordinate of a projective point is the parameter t of its image under a parametrization of l, where t = infinity is allowed.
+  \item A projective transformation (fractional linear map) has the form f(t) = (a * t + b) / (c * t + d) with ad - bc not equal to 0.
+  \item The cross ratio is (A, B; C, D) = r\_AB(C) / r\_AB(D), which is a ratio of two cut ratios, where r\_AB(C) = AC / CB using directed lengths.
+  \item An invariant is something that is the same on every image line. The cross ratio is one, but length, order, and cut ratio are not.
+  \item PGL\_2(R) is the group of invertible 2 x 2 matrices where a matrix and any nonzero multiple of it count as the same.
+  \item Finally, passive means the points stay and I change coordinates, while active means the points move.
+\end{itemize}
+
+\subsection*{10.1 Informal Introduction (Section 5.1)}
+
+\begin{itemize}
+  \item For Problem 1, I did the finger experiment. In (a), as my finger comes closer above me, my eyes roll up more and more to keep it in view. In (b), right above my head it disappears, because the line of sight is vertical and parallel to the "screen" in front of my face, so it never hits the screen. In (c), I can bring it back by tilting my head back, which changes the image plane without moving my hand. The finger never went anywhere, only its image went to infinity.
+  \item For Problem 2, the eye is at O = (0, 0) and the image of (a, b) is lambda * (a, b) for the lambda that lands on the screen. In (a), P = (10, 3) on the screen x = 1 has lambda = 1 / 10 and image (1, 0.3). In (b), P(t) = (10 - t / 2, 3) has image (1, 6 / (20 - t)), so for t = 4, 8, 12, 16, 24 the heights are 3 / 8, 1 / 2, 3 / 4, 3 / 2, and -3 / 2, with no image at t = 20. In (c), at t = 20 the object is at (0, 3), straight overhead, so the line of sight is parallel to x = 1. As t approaches 20 from below the image runs off to +infinity, and just after t = 20 it comes back from -infinity, so "the image is at infinity" really means the line of sight is parallel to the screen.
+  \item For the rest of Problem 2, in (d) the screen y = 1 sends (a, 3) to (a / 3, 1), so for t = 4, 8, 12, 16, 20, 24 the x-values are 8 / 3, 2, 4 / 3, 2 / 3, 0, and -2 / 3, and the image is never at infinity because the height of P(t) is always 3. In (e), the image in y = 1 is at infinity exactly when the line of sight is horizontal, which is Q = (q, 0) with q not equal to 0. In (f), the screen 2x + y = 3 gives lambda = 3 / (2a + b), and 2a + b = 23 - t for P(t), so the images for t = 4, 8, 12, 16, 20, 24 are (24 / 19, 9 / 19), (6 / 5, 3 / 5), (12 / 11, 9 / 11), (6 / 7, 9 / 7), (0, 3), and (6, -9). The image is at infinity when 2a + b = 0, which happens at t = 23 at the point (-3 / 2, 3), and all such points make the line 2x + y = 0 without the origin.
+  \item For Problem 3, the eye is at O = (0, 0, 0) and the screen is a plane. In (a), r\_1(a) = (a, a, 4) on the plane x = 3 has image (3, 3, 12 / a), which fills the vertical line through (3, 3, 0) except the point (3, 3, 0) itself, since 12 / a is never 0. In (b), r\_2(b) = (b, -b, 4) has image (3, -3, 12 / b) on the vertical line through (3, -3, 0). In (c), r\_1 and r\_2 cross at (0, 0, 4), but in (d) their images are parallel and do not cross, because the line of sight to (0, 0, 4) is the z-axis, which is parallel to x = 3.
+  \item For the rest of Problem 3, in (e) r\_3(s) = (3, 3, s) on the plane z = 4 has image (12 / s, 12 / s, 4), and in (f) r\_4(t) = (3, -3, t) has image (12 / t, -12 / t, 4). In (g), r\_3 and r\_4 are both vertical, so they do not cross, but in (h) their image lines both go through (0, 0, 4). In (i), this is the same situation run backwards, so lines that cross in one plane can be parallel in another. That means "parallel" is not a projective idea, because it depends on the screen.
+  \item For Problem 4, if P\_1 and P\_2 are collinear with O, they lie on the same line through O, so on any screen both images are the point where that line crosses it, or neither one has an image. Projectively they cannot be told apart.
+\end{itemize}
+
+\subsection*{10.2 The Real Projective Line (Section 5.2)}
+
+\begin{itemize}
+  \item For Problem 1, (a, b) \textasciitilde{} (a', b') means (a', b') = k * (a, b) for some k not equal to 0. This is reflexive with k = 1, symmetric using 1 / k, and transitive because multiplying by k and then k' is multiplying by k' * k, which is not 0. So scaling is an equivalence relation.
+  \item For Problem 2, a line through O is the span of any nonzero point on it. If (a', b') = k * (a, b), each span contains the other, so they are equal. If the spans are equal, then (a', b') is in span(a, b), so (a', b') = k * (a, b), and k is not 0 because (a', b') is not (0, 0).
+  \item For Problem 3, sending [a:b] to span(a, b) is well defined and one-to-one by Problem 2, and it is onto because every line through O is spanned by any of its nonzero points. So the coordinates match lines through O one to one.
+  \item For Problem 4, the claim that every projective point has an image is false. Take alpha = [1:0], the x-axis, and l: y = 1. They are parallel, so alpha has no image in l.
+  \item For Problem 5, to find the image of [3:2] in x + 5y = 4, plug in (3k, 2k) to get 13k = 4, so k = 4 / 13 and the image is (12 / 13, 8 / 13).
+  \item For Problem 6, in 3x + 2y = 10 the same step gives 13k = 10, so k = 10 / 13 and the image is (30 / 13, 20 / 13).
+  \item For Problem 7, in 2x - 3y = 10 we get 6k - 6k = 0, which is not 10, so there is no image. The direction (3, 2) is parallel to this line, so [3:2] is its point at infinity.
+  \item For Problem 8, let l: ax + by = c with c not equal to 0, and send each point X on l to the line OX. This is one-to-one, because if OX = OY with X not equal to Y, then l would go through O. A line through O meets l exactly when it is not parallel to l, so the only projective point missed is omega\_l = [b:-a]. So a line is P\textasciicircum{}1 minus one point.
+  \item For Problem 9, given alpha = [a:b], the line bx - ay = 1 is parallel to alpha and misses O, so alpha is at infinity for it. The line ax + by = 1 is perpendicular to alpha and meets it at (a, b) / (a\textasciicircum{}2 + b\textasciicircum{}2), so alpha is not at infinity for that one.
+  \item For Problem 10, two lines share a point at infinity exactly when they are parallel, because the point at infinity is just the line through O in their direction.
+  \item For Problem 11, x + 5y = 4 can be written as r(t) = (4, 0) + t * (-5, 1). The image of [3:2] is (12 / 13, 8 / 13), and since y = t, the affine coordinate is t = 8 / 13. This fits because x = 4 - 40 / 13 = 12 / 13.
+  \item For Problem 12, t -> r(t) is a bijection from R to l, and l matches P\textasciicircum{}1 minus omega\_l by Problem 8. Matching omega\_l with infinity gives a bijection between P\textasciicircum{}1 and R together with infinity.
+\end{itemize}
+
+\subsection*{10.3 Projective Invariants (Section 5.3)}
+
+The four projective points here are alpha = [1:1], beta = [1:2], gamma = [1:3], and delta = [1:4], which are the lines y = x, y = 2x, y = 3x, and y = 4x. All lengths in the cut ratios are directed.
+
+\begin{itemize}
+  \item For Problem 1, on the screen x = 1 the images are A = (1, 1), B = (1, 2), C = (1, 3), and D = (1, 4). Pointing the line up gives AC = 2, CB = -1, AD = 3, and DB = -2, so r\_AB(C) = -2 and r\_AB(D) = -3 / 2. Both are negative because C and D are outside AB, above B.
+  \item For Problem 2, on the screen y = 1 the line y = kx lands at x = 1 / k, so A, B, C, D are at x = 1, 1 / 2, 1 / 3, 1 / 4. Then AC = -2 / 3, CB = 1 / 6, AD = -3 / 4, and DB = 1 / 4, so r\_AB(C) = -4 and r\_AB(D) = -3. Both are outside again, to the left of B.
+  \item For Problem 3, on the screen y = (3 / 2) * x + 3, solving gives x = 3 / (k - 3 / 2), so A = (-6, -6), B = (6, 12), C = (2, 6), and D = (6 / 5, 24 / 5). Using only x-coordinates, which works by Worksheet 3, Problem 18, r\_AB(C) = 8 / 4 = 2 and r\_AB(D) = 7.2 / 4.8 = 3 / 2. Now both are inside, and the order on the line is A, D, C, B.
+  \item For Problem 4, comparing the screens shows what is not invariant. Length changes, since |AB| is 1 on the first screen and 1 / 2 on the second. Congruence changes, since |AB| = |CD| = 1 on the first but 1 / 2 is not 1 / 12 on the second. Betweenness changes, since C is outside AB on the first but inside on the third. The cut ratio changes too, since r\_AB(C) is -2, -4, and 2.
+  \item For Problem 5, both cut ratios changed every time, but dividing them gives (-2) / (-3 / 2) = (-4) / (-3) = 2 / (3 / 2) = 4 / 3. My conjecture is that the ratio of cut ratios is the same on every screen.
+  \item For Problem 6, the order A, C, B, D is impossible, because C would be inside and D outside, making the ratio negative, while the invariant is 4 / 3, which is positive.
+  \item For Problem 7, the order D, A, B, C is possible. Intersecting with y = mx + c gives x = c / (k - m), and taking m = 7 / 2 (between the slopes 3 and 4) and c = 1 gives x\_A = -0.4, x\_B = -2 / 3, x\_C = -2, and x\_D = 2. Reading right to left, the order is D, A, B, C. Then r\_AB(C) = -1.2 and r\_AB(D) = -0.9, so the ratio is still 4 / 3, and the line y = (7 / 2) * x + 1 works.
+\end{itemize}
+
+\subsection*{10.4 More on P\textasciicircum{}1 and Projective Transformations (Section 5.4)}
+
+\begin{itemize}
+  \item For Problem 1, two parametrizations of the same line have v\_1 = k * v\_2 with k not equal to 0 and b\_1 = b\_2 + c * v\_2. Then r\_1(t) = b\_2 + (c + k * t) * v\_2 = r\_2(k * t + c), so u = k * t + c.
+  \item For Problem 2, the point at infinity depends only on the line, so it is the same for both parametrizations, and u = k * infinity + c = infinity agrees with that.
+  \item For Problem 3, let l be r\_1(t) = (b\_x, b\_y) + t * (v\_x, v\_y) and let the screen y = 1 be r\_2(u) = (u, 1). In (a), the projective point through (x, y) meets y = 1 at (x / y, 1), so u = (b\_x + t * v\_x) / (b\_y + t * v\_y). In (b), this is (a * t + b) / (c * t + d) with a = v\_x, b = b\_x, c = v\_y, and d = b\_y. In (c), ad - bc = v\_x * b\_y - b\_x * v\_y, which is 0 exactly when the base point is parallel to v or is the origin, and that means l goes through the origin.
+  \item For Problem 4, in (a) being at infinity for l means the point is spanned by v, so u = v\_x / v\_y = a / c, or infinity if c = 0. In (b), being at infinity for the screen y = 1 means b\_y + t * v\_y = 0, so t = -d / c. In (c), the limits agree, since (a * t + b) / (c * t + d) goes to a / c as t goes to infinity, and near t = -d / c the bottom goes to 0 while the top goes to (bc - ad) / c, which is not 0. In (d), +infinity and -infinity should not be told apart, because both are the same horizontal line, so P\textasciicircum{}1 is a circle with one point at infinity. In (e), given a, b, c, d with ad - bc not equal to 0, the line r(t) = (b, d) + t * (a, c) misses the origin and gives exactly this conversion.
+  \item For Problem 5, the identity is f(t) = (1 * t + 0) / (0 * t + 1), which has ad - bc = 1, so it is a projective transformation.
+  \item For Problem 6, solving u * (c * t + d) = a * t + b for t gives f\textasciicircum{}(-1)(u) = (d * u - b) / (-c * u + a), whose determinant is again ad - bc. It also matches at infinity, since f(infinity) = a / c and f\textasciicircum{}(-1)(a / c) = infinity, while f(-d / c) = infinity and f\textasciicircum{}(-1)(infinity) = -d / c.
+  \item For Problem 7, if f has matrix [[a, b], [c, d]] and g has matrix [[a', b'], [c', d']], then f(g(t)) = ((aa' + bc') * t + (ab' + bd')) / ((ca' + dc') * t + (cb' + dd')). The coefficients are the matrix product, and its determinant is (ad - bc) * (a'd' - b'c'), which is not 0.
+  \item For Problem 8, projective transformations form a group because they are closed (Problem 7), have an identity (Problem 5), have inverses (Problem 6), and composition is associative. The group comes from GL\_2(R) and turns out to be PGL\_2(R), as shown in Section 10.6.
+  \item For Problem 9, to go from any line l to any line l', go through y = 1 in the middle. If w = f\_1(t) from l and w = f\_2(u) from l', then u = f\_2\textasciicircum{}(-1)(f\_1(t)), which is projective by Problems 6 and 7.
+\end{itemize}
+
+\subsection*{10.5 Cross Ratio (Section 5.5)}
+
+With A, B, C, D at positions a, b, c, d, the cross ratio is (A, B; C, D) = r\_AB(C) / r\_AB(D) = (AC * DB) / (CB * AD) = ((c - a) * (b - d)) / ((b - c) * (d - a)), with all lengths directed. For the order questions I put A = 0 and B = 1, so r(x) = x / (1 - x), which increases on (-infinity, 1) and on (1, infinity). It takes values in (-1, 0) left of A, in (0, infinity) between A and B, and in (-infinity, -1) right of B.
+
+\begin{itemize}
+  \item For Problem 1, if C and D are both inside AB or both outside, their cut ratios have the same sign, so the cross ratio is positive.
+  \item For Problem 2, if one is inside and one is outside, the signs differ, so the cross ratio is negative.
+  \item For Problem 3, the cross ratio is 1 exactly when r\_AB(C) = r\_AB(D), which happens exactly when C = D because a cut ratio decides its point.
+  \item For Problem 4, if C and D are both inside, both ratios are positive and r increases, so the cross ratio is greater than 1 exactly when c > d, which is the order A, D, C, B.
+  \item For Problem 5, if both are outside, both ratios are negative, so the cross ratio is greater than 1 exactly when r(c) < r(d). If c, d > 1, this means c < d, giving the order A, B, C, D. If c, d < 0, this means c < d, giving C, D, A, B. If c > 1 and d < 0, then r(c) < -1 < r(d) always, giving D, A, B, C, and if c < 0 and d > 1, it is always less than 1. So the worksheet's statement needs a third case, D, A, B, C, which is the one I met in Section 5.3, Problem 7. Problems 4 and 5 together say that the cross ratio is greater than 1 exactly when A, B, C, D are in cyclic order around the circle P\textasciicircum{}1, since the inside order A, D, C, B is just the rotation B, C, D, A read backwards.
+  \item For Problem 6, let lambda = (A, B; C, D). In (a), (B, A; C, D) = 1 / lambda by the flip rule. In (b), (A, B; D, C) = 1 / lambda. In (c), the numerator of 1 - lambda is (b - c) * (d - a) - (c - a) * (b - d) = (b - a) * (d - c), and (A, C; B, D) = ((b - a) * (d - c)) / ((b - c) * (d - a)), so (A, C; B, D) = 1 - lambda.
+  \item For Problem 7, swapping both pairs at once changes nothing, since (C, D; A, B) = lambda and (B, A; D, C) = lambda, so the 24 orders fall into 6 groups of 4. The value lambda goes with ABCD, BADC, CDAB, DCBA. The value 1 / lambda goes with BACD, ABDC, CDBA, DCAB. The value 1 - lambda goes with ACBD, CADB, BDAC, DBCA. The value 1 / (1 - lambda) goes with ACDB, CABD, DBAC, BDCA. The value (lambda - 1) / lambda goes with ADBC, DACB, BCAD, CBDA. The value lambda / (lambda - 1) goes with ADCB, DABC, CBAD, BCDA. All of these come from using the two moves in Problem 6 over and over.
+  \item For Problem 8, any change u = k * t + c is allowed and does not change cut ratios, so it does not change cross ratios either. That means I can choose coordinates with A at 0 and B at 1, assuming none of the four points is at infinity on l (Problem 16 handles that).
+  \item For Problem 9, with C at t\_0 and D at t\_1, plugging in gives (A, B; C, D) = (t\_0 * (1 - t\_1)) / (t\_1 * (1 - t\_0)).
+  \item For Problem 10, on the other line l' every coordinate goes through f, so A' is at f(0) = b / d, B' is at f(1) = (a + b) / (c + d), and C' and D' are at f(t\_0) and f(t\_1). So (A', B'; C', D') = ((f(t\_0) - f(0)) * (f(1) - f(t\_1))) / ((f(1) - f(t\_0)) * (f(t\_1) - f(0))).
+  \item For Problem 11, the cross ratio does not change. One difference in general is f(x) - f(y) = ((ad - bc) * (x - y)) / ((c * x + d) * (c * y + d)). In the formula from Problem 10, the top and bottom both pick up (ad - bc)\textasciicircum{}2 and the same four denominators, one for each of 0, 1, t\_0, and t\_1. All of that cancels, leaving (t\_0 * (1 - t\_1)) / ((1 - t\_0) * t\_1) = (A, B; C, D).
+  \item For Problem 12, the geometric approach uses the trig form of the cut ratio with O as the outside point, so r\_AB(C) = (|OA| * sin(angle AOC)) / (|OB| * sin(angle COB)) and r\_AB(D) = (|OA| * sin(angle AOD)) / (|OB| * sin(angle DOB)).
+  \item For Problem 13, dividing cancels the lengths, so (A, B; C, D) = (sin(angle AOC) * sin(angle DOB)) / (sin(angle COB) * sin(angle AOD)).
+  \item For Problem 14, the other line gives the same formula with primes, so (A', B'; C', D') = (sin(angle A'OC') * sin(angle D'OB')) / (sin(angle C'OB') * sin(angle A'OD')).
+  \item For Problem 15, A' may be on the opposite ray from A, so write A' = mu\_A * A and the same for the others, with each mu not equal to 0. Flipping one ray changes an angle by pi, so sin(angle X'OY') equals sin(angle XOY) times the sign of mu\_X * mu\_Y. Each mu shows up once on top and once on the bottom, so the signs cancel and the two cross ratios are equal. The cross ratio depends only on the four lines through O, which is what "projective invariant" means.
+  \item For Problem 16, when A goes to infinity, AC / AD = (c - a) / (d - a) goes to 1, so we define (infinity, B; C, D) = DB / CB. This is the right value because it agrees with any other screen where all four points are finite.
+  \item For Problem 17, the other three come from the same kind of limit, but sometimes the leftover factor is -1. The results are (A, infinity; C, D) = AC / AD, (A, B; infinity, D) = -DB / AD, and (A, B; C, infinity) = -AC / CB = -r\_AB(C). The last one matches Worksheet 3, Problem 11, where the point at infinity has cut ratio -1.
+  \item For Problem 18, plugging in gives (a) (0, infinity; t, 1) = t, (b) (0, 1; t, infinity) = -t / (1 - t) = t / (t - 1), and (c) (t, 0; 1, infinity) = 1 - t. These agree with the groups in Problem 7 when lambda = t.
+  \item For Problem 19, the cross ratio can be read from vectors. In (a), pick spanning vectors a\_0, b\_0, c\_0 for alpha, beta, gamma. Since a\_0 and b\_0 are a basis, c\_0 = x * a\_0 + y * b\_0 with x and y not 0, so setting a = x * a\_0, b = y * b\_0, and c = c\_0 gives c = a + b. In (b), write d\_0 = p * a + q * b. If delta is not beta, then p is not 0, so d = d\_0 / p = a + k * b with k = q / p (and if delta = beta, think of k as infinity). In (c), on the line r(t) = a + t * b, alpha is at t = 0, beta is at t = infinity, gamma is at t = 1, and delta is at t = k. In (d), (alpha, beta; gamma, delta) = (0, infinity; 1, k) = 1 / k. The worksheet's boxed theorem says k, but with our definition it is 1 / k, and it is only right as written if d = k * a + b instead. So the version I use is that c = a + b and d = a + k * b give a cross ratio of 1 / k.
+  \item For Problem 20, the points are [-2:5], [1:-2], [1:-1], and [7:-8]. Solving (1, -1) = x * (-2, 5) + y * (1, -2) gives x = 1 and y = 3, so a = (-2, 5), b = (3, -6), and c = (1, -1). Then (7, -8) = p * a + q * b gives p = 6 and q = 19 / 3, so k = 19 / 18 and the cross ratio is 1 / k = 18 / 19. On the screen y = 1, the images -2 / 5, -1 / 2, -1, and -7 / 8 also give 18 / 19, which confirms that it is 1 / k and not k.
+  \item For Problem 21, to get cross ratio -5 with the same alpha, beta, and gamma, we need 1 / k = -5, so k = -1 / 5. Then d' = a - (1 / 5) * b = (-13 / 5, 31 / 5), so delta' = [-13:31]. Using "= k" literally would give [-17:35], whose cross ratio is actually -1 / 5.
+\end{itemize}
+
+\subsection*{10.6 Active and Passive Transformations (Section 5.6)}
+
+Here f(t) = (6t + 10) / (3t - 4), with determinant -24 - 30 = -54, on the line y = 1 with r(t) = (t, 1). By Section 5.4, Problem 6, the inverse is f\textasciicircum{}(-1)(u) = (4u + 10) / (3u - 6).
+
+\begin{itemize}
+  \item For Problem 1, the line through (3, 1) hits y = 1 at t = 3. Then f(3) = 28 / 5, so beta = [28:5], and f\textasciicircum{}(-1)(3) = 22 / 3, so gamma = [22:3].
+  \item For Problem 2, the line through (1, 0) is horizontal, so t = infinity. Then f(infinity) = 6 / 3 = 2, so beta = [2:1], and f\textasciicircum{}(-1)(infinity) = 4 / 3, so gamma = [4:3].
+  \item For Problem 3, putting t = u / v and clearing fractions gives f(t) = (a * u + b * v) / (c * u + d * v), which is the coordinate of [a * u + b * v : c * u + d * v]. If v = 0, then t = infinity and f(infinity) = a / c, which matches. If c * u + d * v = 0, the vector is horizontal and not zero because the determinant is not 0, which matches f(t) = infinity.
+  \item For Problem 4, this is matrix multiplication, since M = [[a, b], [c, d]] times (u, v) is (a * u + b * v, c * u + d * v), which spans f(alpha) by Problem 3.
+  \item For Problem 5, two matrices give the same map exactly when M' = k * M with k not equal to 0. If M' = k * M, then M'v = k * (Mv) spans the same line. For the other direction, let N = M\textasciicircum{}(-1) * M', so Nv is parallel to v for every v. Then N * e\_1 = lambda\_1 * e\_1, N * e\_2 = lambda\_2 * e\_2, and N * (e\_1 + e\_2) = mu * (e\_1 + e\_2), which forces lambda\_1 = lambda\_2 = mu. So N = mu * I and M' = mu * M. This means projective transformations of P\textasciicircum{}1 match up one to one with PGL\_2(R), which is GL\_2(R) with nonzero scalar multiples counted as the same.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,144 @@
+\RequirePackage{fix-cm}
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\microtypesetup{protrusion=false,expansion=false}
+\DisableLigatures{encoding=*,family=*}
+
+\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
+\usepackage[document]{ragged2e}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\setlength{\RaggedRightParindent}{0pt}
+\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
+\hyphenpenalty=10000
+\exhyphenpenalty=0
+\frenchspacing
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\topskip}{11bp}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9bp}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=$\bullet$,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
+
+\RenewDocumentCommand{\section}{s m}{\par #2\par}
+\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
+
+\pagestyle{empty}
+
+\AtBeginDocument{\catcode`\'=\active}
+{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
+
+\begin{document}
+
+\section*{Section 11. Worksheet 6: The Projective Plane}
+
+\subsection*{Important Concepts}
+
+\begin{itemize}
+  \item The projective plane P\textasciicircum{}2 is the same story as Worksheet 5, one dimension up. Its points are lines through O in R\textasciicircum{}3, and its lines are planes through O in R\textasciicircum{}3. Screens are planes that miss O.
+  \item A point [a:b:c] is the line through O and (a, b, c), and scaling does not matter.
+  \item A line [[a:b:c]] is the plane ax + by + cz = 0, and the three numbers are its normal vector.
+  \item The "on" test says point [v] is on line [[w]] exactly when v dot w = 0.
+  \item The line through two points is [v].[w] = [[v cross w]], and the meeting point of two lines is [[v]].[[w]] = [v cross w]. In this dot notation, alpha.beta is the line through two points and Lambda.Gamma is the point where two lines meet.
+  \item Three points are collinear, or three lines are concurrent, exactly when the 3 x 3 determinant of their three vectors is 0.
+  \item The line at infinity of a screen is the plane through O parallel to it. For z = 1 it is [[0:0:1]].
+  \item A projective transformation in the passive view is the change of coordinates between two screens, where x = (a\_1 * s + b\_1 * t + c\_1) / (a\_3 * s + b\_3 * t + c\_3) and y = (a\_2 * s + b\_2 * t + c\_2) / (a\_3 * s + b\_3 * t + c\_3).
+  \item A projective transformation in the active view is [M][v] = [Mv] for an invertible 3 x 3 matrix M.
+  \item The four-point theorem says that if no three points are collinear in either set, there is exactly one projective transformation sending four given points to four given points.
+  \item Finally, PGL\_3(R) is the group of invertible 3 x 3 matrices up to scaling.
+\end{itemize}
+
+\subsection*{11.1 Basic Definitions (Section 6.1)}
+
+\begin{itemize}
+  \item For Problem 1, I replaced "point" with "line through O" and "line" with "plane through O," so each statement becomes ordinary linear algebra, and all six are true. In (a), every line through O is in infinitely many planes through O, because the normals perpendicular to its direction v fill a 2D space. In (b), for every plane through O there is a line through O not in it, namely the normal line. In (c), two different lines through O are in exactly one plane through O, because two independent vectors span one 2D subspace. In (d), every plane through O contains infinitely many lines through O, one for each direction in it. In (e), for every line through O there is a plane through O that does not contain it, namely the perpendicular plane. In (f), two different planes through O meet in exactly one line through O, since the dimension is 2 + 2 - 3 = 1. Statement (f) says two projective lines always meet, so there are no parallel lines in P\textasciicircum{}2.
+  \item For Problem 2, swapping point and line pairs (a) with (d), (b) with (e), and (c) with (f), so the list is closed under duality.
+  \item For Problem 3, in symbols, (a) says that for every alpha there are infinitely many Lambda with alpha in Lambda, and (d) says that for every Lambda there are infinitely many alpha in Lambda. Next, (b) says that for every Lambda there is an alpha not in Lambda, and (e) says that for every alpha there is a Lambda not containing alpha. Then (c) says that for all alpha not equal to beta there is a unique Lambda containing both, and (f) says that for all Lambda not equal to Gamma there is a unique alpha in both. The dot notation is self-dual too, since Lambda = alpha.beta and alpha = Lambda.Gamma.
+\end{itemize}
+
+\subsection*{11.2 Image Planes (Section 6.2)}
+
+\begin{itemize}
+  \item For Problem 1, let P be a plane that misses O. In (a), a line through O meets P in at most one point, because two points would put the whole line, including O, in P. In (b), a plane through O meets P in a line, or not at all if it is parallel. In (c), exactly one projective line has no image, which is the plane Lambda\_infinity through O parallel to P, called the line at infinity. In (d), the projective points with no image are the lines through O inside Lambda\_infinity, and there are infinitely many, a whole projective line of them.
+  \item For Problem 2, if Lambda is n dot x = 0, then the screen n dot x = 1 is parallel to it, so Lambda is at infinity for that screen. It is not unique, since n dot x = d works for every d not equal to 0.
+  \item For Problem 3, if alpha is spanned by v, take any nonzero n perpendicular to v and use the screen n dot x = 1. The screen is parallel to alpha, so alpha is at infinity. It is not unique, because there are many choices of n and d.
+  \item For Problem 4, a point being at infinity does not force every line through it to be at infinity. If alpha is in Lambda\_infinity, other lines through alpha still have images, which are the lines in P with direction alpha. They are all parallel and "meet at" alpha, and only Lambda\_infinity itself is at infinity.
+  \item For Problem 5, if two different points alpha and beta are both at infinity, then the line through them is at infinity, because the one plane containing both is Lambda\_infinity.
+  \item For Problem 6, to parametrize 3x - 2y + 12z = 6, I need a point on the plane and two directions whose dot product with (3, -2, 12) is 0. Three ways are (2, 0, 0) + s * (2, 3, 0) + t * (4, 0, -1), then (0, -3, 0) + s * (0, 6, 1) + t * (2, 3, 0), and (0, 0, 1 / 2) + s * (4, 0, -1) + t * (0, 6, 1).
+  \item For Problem 7, to go from (2, -5, 1) + s * (1, 0, 3) + t * (4, 5, -7) back to an equation, cross the two directions to get the normal n = (-15, 19, 5). Then -15 * (x - 2) + 19 * (y + 5) + 5 * (z - 1) = 0, which is 15x - 19y - 5z = 120.
+  \item For Problem 8, to find the image of [1:-2:3] in that plane, slide along lambda * (1, -2, 3), which gives 38 * lambda = 120, so lambda = 60 / 19 and A = (60 / 19, -120 / 19, 180 / 19). The y-equation -5 + 5t = -120 / 19 gives t = -5 / 19, and the x-equation gives s = 42 / 19, so (s, t) = (42 / 19, -5 / 19), and the z-equation agrees.
+  \item For Problem 9, the image of the same point in z = 1 comes from scaling by 1 / 3, so A = (1 / 3, -2 / 3, 1) and (s, t) = (1 / 3, -2 / 3).
+  \item For Problem 10, in y = 1 scale by -1 / 2 to get A = (-1 / 2, 1, -3 / 2), so (s, t) = (-1 / 2, -3 / 2) using r(s, t) = (s, 1, t).
+  \item For Problem 11, in x = 1 the first coordinate is already 1, so A = (1, -2, 3) and (s, t) = (-2, 3) using r(s, t) = (1, s, t).
+  \item For Problem 12, to find the image of the line x - 2y + 3z = 0 in the plane of Problem 7, put in x = 2 + s + 4t, y = -5 + 5t, and z = 1 + 3s - 7t, which gives 15 + 10s - 27t = 0. So in (a) the image is 10s - 27t = -15. In (b), the direction is (1, -2, 3) cross (-15, 19, 5) = (-67, -50, -11), and t = 0, s = -3 / 2 gives the point (1 / 2, -5, -7 / 2), so r(u) = (1 / 2, -5, -7 / 2) + u * (67, 50, 11).
+  \item For Problem 13, in z = 1 the same line becomes s - 2t = -3, with r(u) = (-3, 0, 1) + u * (2, 1, 0).
+  \item For Problem 14, in y = 1 it becomes s + 3t = 2, with r(u) = (2, 1, 0) + u * (-3, 0, 1).
+\end{itemize}
+
+\subsection*{11.3 Homogeneous Coordinates for Points and Lines (Section 6.3)}
+
+\begin{itemize}
+  \item For Problem 1, scaling is an equivalence relation by the same three checks as in P\textasciicircum{}1. It is reflexive with k = 1, symmetric with 1 / k, and transitive with k * k'.
+  \item For Problem 2, span(a, b, c) = span(a', b', c') exactly when one is a nonzero multiple of the other, so sending [a:b:c] to its span is well defined and one-to-one. It is onto because every line through O is spanned by any of its nonzero vectors.
+  \item For Problem 3, ax + by + cz = 0 is the plane with normal n = (a, b, c). If n' = k * n, the solutions are the same, and if two planes are equal, both normals span the same 1D perpendicular space, so n' = k * n. So lines of P\textasciicircum{}2 match normals up to scale.
+  \item For Problem 4, the point [a:b:c] is never on the line [[a:b:c]], because that would need a\textasciicircum{}2 + b\textasciicircum{}2 + c\textasciicircum{}2 = 0, so a = b = c = 0, which is not allowed.
+  \item For Problem 5, [[v]] is the set of x with v dot x = 0, which is the plane through O with normal v. Using k * v only multiplies the equation by k.
+  \item For Problem 6, the "on" test holds because the line [v] is inside the plane [[w]] exactly when w dot (lambda * v) = 0 for every lambda, which means v dot w = 0.
+  \item For Problem 7, if alpha = [v] and beta = [w] are different, then v and w are independent, so v cross w is not zero. It is perpendicular to both, so by Problem 6 both points are on [[v cross w]]. The line through two points is unique, so alpha.beta = [[v cross w]].
+  \item For Problem 8, for two different lines [[v]] and [[w]], v cross w is perpendicular to both normals, so the point [v cross w] is on both lines. The meeting point is unique, so Lambda.Gamma = [v cross w]. This is literally the dual of Problem 7.
+  \item For Problem 9, three points [u], [v], [w] are collinear exactly when the three lines through O are in one plane, which means u, v, w are dependent, which means the determinant with rows u, v, w is 0.
+  \item For Problem 10, three lines [[u]], [[v]], [[w]] are concurrent exactly when some nonzero x is perpendicular to all three normals. That means the matrix with rows u, v, w has a nontrivial kernel, so its determinant is 0. It is the same determinant as Problem 9, which is duality again.
+  \item For Problem 11, let S\_1 be the points with c not equal to 0. Then [a:b:c] = [a / c : b / c : 1], and if [s:t:1] = [s':t':1], the last coordinate forces k = 1, so (s, t) = (s', t'). So sending [s:t:1] to (s, t) is a bijection from S\_1 to R\textasciicircum{}2.
+  \item For Problem 12, [s:t:1] meets z = 1 at (s, t, 1), so S\_1 is exactly the set of points with an image in z = 1, and the bijection just reads off the (x, y) of the image.
+  \item For Problem 13, let S\_2 be the points with c = 0. These are [s:t:0] with s and t not both 0, and this form is not unique, since [s:t:0] = [2s:2t:0]. Two of them are equal exactly when [s:t] = [s':t'] in P\textasciicircum{}1, so S\_2 is a copy of P\textasciicircum{}1.
+  \item For Problem 14, S\_2 is the line at infinity [[0:0:1]] for the screen z = 1, because these points lie in the plane z = 0, which is parallel to the screen. The point [s:t:0] is where all lines of the screen with direction (s, t) "meet."
+  \item For Problem 15, every point has c not equal to 0 or c = 0, so P\textasciicircum{}2 splits into S\_1 and S\_2, which is R\textasciicircum{}2 together with P\textasciicircum{}1. That is the ordinary plane plus a line at infinity with one point for each direction. Since P\textasciicircum{}1 is R plus one point, P\textasciicircum{}2 is R\textasciicircum{}2 plus R plus one point.
+  \item For Problem 16, the same works with y = 1. The points [s:1:t] match R\textasciicircum{}2 with image (s, 1, t), and the points [s:0:t] form the line at infinity [[0:1:0]], which is the xz-plane.
+  \item For Problem 17, with x = 1 the points [1:s:t] match R\textasciicircum{}2, and the line at infinity is [[1:0:0]], the yz-plane, with points [0:s:t].
+  \item For Problem 18, take the screen 3x - 2y + z = 4. In (a), the line at infinity is [[3:-2:1]]. In (b), points at infinity satisfy 3v\_1 - 2v\_2 + v\_3 = 0, like [1:0:-3], [0:1:2], and [2:3:0]. In (c), alpha = [1:5:6] gives 3 - 10 + 6 = -1, which is not 0, so it is not at infinity, and scaling by lambda = -4 gives A = (-4, -20, -24). In (d), the parametrization (0, 0, 4) + s * (1, 0, -3) + t * (0, 1, 2) gives (s, t) = (-4, -20), while (0, -2, 0) + s * (1, 0, -3) + t * (2, 3, 0) gives (s, t) = (8, -6). The coordinates are different, but it is the same point.
+  \item For Problem 19, take the general screen ax + by + cz = d. In (a), a screen misses O, so d is not 0, and dividing by d lets us assume d = 1. In (b), the line at infinity is [[a:b:c]]. In (c), with D = a * s + b * t + c * u, the image of [s:t:u] is A = (s, t, u) / D, which needs D not equal to 0. In (d), if c is not 0, use r(sigma, tau) = (0, 0, 1 / c) + sigma * (c, 0, -a) + tau * (0, c, -b), and matching x and y gives sigma = s / (c * D) and tau = t / (c * D), with z agreeing. If c = 0, do the same with a or b.
+\end{itemize}
+
+\subsection*{11.4 Projective Transformations, Passive View (Section 6.4)}
+
+To avoid clashing with a\_i, b\_i, and c\_i, I write the screen as r(s, t) = p + s * u + t * v, where p is a point on the screen and u and v are its two directions.
+
+\begin{itemize}
+  \item For Problem 1, take a point on the screen and divide by its z-coordinate to land on z = 1. This gives x = (u\_1 * s + v\_1 * t + p\_1) / (u\_3 * s + v\_3 * t + p\_3) and y = (u\_2 * s + v\_2 * t + p\_2) / (u\_3 * s + v\_3 * t + p\_3), which has the required form with a\_i = u\_i, b\_i = v\_i, and c\_i = p\_i.
+  \item For Problem 2, look at the horizontal lines t = k. In (a), the line is (p + k * v) + s * u, so it is the image of Lambda\_k = [[(p + k * v) cross u]]. In (b), u is perpendicular to that cross product, so [u] is on Lambda\_k for every k. In (c), u is parallel to the screen, so [u] is at infinity for it. In (d), [u] shows up in z = 1 at (u\_1 / u\_3, u\_2 / u\_3) if u\_3 is not 0. In (e), letting s go to infinity in the formula gives a\_1 / a\_3 = u\_1 / u\_3, and the same for y, so the limit agrees.
+  \item For Problem 3, the vertical lines s = k work the same way with u and v swapped. The line (p + k * u) + t * v is the image of Gamma\_k = [[(p + k * u) cross v]], the point [v] is on every Gamma\_k, it is at infinity for the screen, and it shows up in z = 1 at (v\_1 / v\_3, v\_2 / v\_3). The limit as t goes to infinity is (b\_1 / b\_3, b\_2 / b\_3), which is the same point.
+  \item For Problem 4, the lines t = m * s + k have direction u + m * v. In (a), the line is (p + k * v) + s * (u + m * v), the image of Pi\_(m,k) = [[(p + k * v) cross (u + m * v)]]. In (b), gamma\_m = [u + m * v] is on Pi\_(m,k) for every k. In (c), gamma\_m is at infinity, and all lines of slope m meet there. In (d), it shows up in z = 1 at ((u\_1 + m * v\_1) / (u\_3 + m * v\_3), (u\_2 + m * v\_2) / (u\_3 + m * v\_3)). In (e), putting t = m * s + k and letting s go to infinity gives (a\_1 + m * b\_1) / (a\_3 + m * b\_3), and the same for y, so it agrees. The worksheet says beta here, but it means gamma\_m.
+  \item For Problem 5, these transformations form a group. The key is that F multiplies (s, t, 1) by the matrix M with rows (a\_1, b\_1, c\_1), (a\_2, b\_2, c\_2), (a\_3, b\_3, c\_3) and then divides by the last coordinate. In (a), M = I gives the identity. In (b), if F goes with M and G goes with N, then F(G(s, t)) goes with M * N, because scalars do not matter. In (c), if det M is not 0, the map for M\textasciicircum{}(-1) undoes F, and if det M = 0, M sends all of R\textasciicircum{}3 into a plane through O, so all image points are on one line and F is not onto. The worksheet's determinant has rows and columns swapped, but det M\textasciicircum{}T = det M, so it is the same condition.
+  \item For Problem 6, to go from any screen to any other screen, go through z = 1 in the middle. If (x, y) = F\_1(s, t) from the first screen and (x, y) = F\_2(s', t') from the second, the matrix of F\_2 has columns u', v', p', which are independent because the second screen misses O. So F\_2 is invertible, and (s', t') = F\_2\textasciicircum{}(-1)(F\_1(s, t)) is a projective transformation by Problem 5.
+\end{itemize}
+
+\subsection*{11.5 Projective Transformations, Active View (Section 6.5)}
+
+\begin{itemize}
+  \item For Problem 1, [M] is well defined because if v' = k * v, then Mv' = k * Mv, so [Mv'] = [Mv]. Also, Mv is not zero because M is invertible, so it is a real projective point.
+  \item For Problem 2, let M have rows (a\_1, a\_2, a\_3), (b\_1, b\_2, b\_3), and (c\_1, c\_2, c\_3). In (a), M(s, t, u) = (a\_1 * s + a\_2 * t + a\_3 * u, b\_1 * s + b\_2 * t + b\_3 * u, c\_1 * s + c\_2 * t + c\_3 * u), where the worksheet's "b\_2 u" should be "b\_3 u." In (b), if alpha has image (x, y) in z = 1, then alpha = [x:y:1], so put in (s, t, u) = (x, y, 1). In (c), dividing the first two coordinates by the third gives F(x, y) = ((a\_1 * x + a\_2 * y + a\_3) / (c\_1 * x + c\_2 * y + c\_3), (b\_1 * x + b\_2 * y + b\_3) / (c\_1 * x + c\_2 * y + c\_3)).
+  \item For Problem 3, if [M] sends the line at infinity [[0:0:1]] to itself, then c\_1 * s + c\_2 * t = 0 for all s and t, so c\_1 = c\_2 = 0 and c\_3 is not 0. Then F(x, y) = ((a\_1 * x + a\_2 * y + a\_3) / c\_3, (b\_1 * x + b\_2 * y + b\_3) / c\_3), which is an affine map. In general, the line c\_1 * x + c\_2 * y + c\_3 = 0 is the one that gets sent to infinity.
+  \item For Problem 4, the identity is [I][v] = [v].
+  \item For Problem 5, composition is [M][N][v] = [M][Nv] = [MNv] = [MN][v].
+  \item For Problem 6, by Problems 4 and 5, [M][M\textasciicircum{}(-1)] = [I] and [M\textasciicircum{}(-1)][M] = [I], so [M]\textasciicircum{}(-1) = [M\textasciicircum{}(-1)].
+  \item For Problem 7, the set is closed, has an identity, has inverses, and is associative, so it is a group called PGL\_3(R). Sending M to [M] is a homomorphism from GL\_3(R), and its kernel is the nonzero scalar matrices (once we know the converse of Problem 8), so PGL\_3(R) is GL\_3(R) with nonzero scalar multiples counted as the same.
+  \item For Problem 8, scaling the matrix does nothing, because [kM][v] = [kMv] = [Mv] = [M][v].
+  \item For Problem 9, three points are not enough to decide the map. Let omega\_i = [e\_i], let M have columns u, v, w, and let M' have columns a * u, b * v, c * w with a, b, c not 0 and not all equal. In (a) through (c), [M] and [M'] agree on omega\_1, omega\_2, and omega\_3, since [u] = [a * u] and so on. In (d), M(1, 1, 1) = u + v + w while M'(1, 1, 1) = a * u + b * v + c * w, and if these were proportional, independence would force a = b = c. So the maps are different, and we need a fourth point.
+  \item For Problem 10, let omega\_4 = [1:1:1] and let alpha = [a], beta = [b], gamma = [c], and delta = [d] with no three collinear. Then a, b, c are independent, so d = x * a + y * b + z * c, and none of x, y, z is 0, because if z = 0 then alpha, beta, and delta would be collinear, and the others work the same way. Let M have columns x * a, y * b, z * c. Then [M] sends omega\_1, omega\_2, omega\_3, omega\_4 to alpha, beta, gamma, delta, and det M = x * y * z * det(a, b, c), which is not 0. For uniqueness, if [N] does the same, then N * e\_1 = lambda\_1 * a, N * e\_2 = lambda\_2 * b, N * e\_3 = lambda\_3 * c, and N(1, 1, 1) = mu * d. Adding the first three and comparing gives lambda\_1 = mu * x, lambda\_2 = mu * y, and lambda\_3 = mu * z, so N = mu * M.
+  \item For Problem 11, to send any four points to any four points, go through the standard four. Let M\_1 send the omegas to alpha, beta, gamma, delta, and let M\_2 send them to alpha', beta', gamma', delta'. Then M = M\_2 * M\_1\textasciicircum{}(-1) works. If [N] also works, then [N * M\_1] sends the omegas to the primed points, so N * M\_1 = mu * M\_2 and N = mu * M.
+  \item For Problem 12, use the screen x + y + z = 1 with r(s, t) = (1 - s - t, s, t), so [x:y:z] has (s, t) = (y / (x + y + z), z / (x + y + z)). In (a), the unit square corners (0, 0), (1, 0), (0, 1), (1, 1) are A = (1, 0, 0), B = (0, 1, 0), C = (0, 0, 1), and D = (-1, 1, 1). In (b), the targets are A' = (3, -2, 0), B' = (-1, 2, 0), C' = (0, -1, 2), and D' = (0, 1 / 2, 1 / 2), which is proportional to (0, 1, 1). Let M have columns x * A', y * B', z * C' with -x * A' + y * B' + z * C' = mu * (0, 1, 1). This gives -3x - y = 0, 2x + 2y - z = mu, and 2z = mu, and x = -3, y = 9, z = 4, mu = 8 works. So M has rows (-9, -9, 0), (6, 18, -4), (0, 0, 8), with det M = -864. Then M(1 - s - t, s, t) = (-9 + 9t, 6 + 12s - 10t, 8t), whose entries add to 12s + 7t - 3, so F(s, t) = ((6 + 12s - 10t) / (12s + 7t - 3), 8t / (12s + 7t - 3)). This sends the four corners to (-2, 0), (2, 0), (-1, 2), and (1 / 2, 1 / 2), as it should.
+  \item For the rest of Problem 12, in (c) the horizontal line t = 0 goes to t' = 0 and t = 1 goes to s' + t' = 1. These are not parallel, and they meet at (1, 0), the image of [-1:1:0]. In (d), the vertical line s = 0 goes to 2s' - t' = -4 and s = 1 goes to s' + 3t' = 2, and they meet at (-10 / 7, 8 / 7). In (e), [-1:1:0] and [-1:0:1] are at infinity because their entries add to 0, and M sends them to (0, 12, 0) and (9, -10, 8), which are the points (1, 0) and (-10 / 7, 8 / 7). In (f), the line through those two points is 8s + 17t = 8. It is the image of the line at infinity, so parallel lines, which meet at infinity, have images that meet on this ordinary line.
+\end{itemize}
+
+\end{document}
