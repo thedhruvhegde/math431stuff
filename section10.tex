@@ -88,7 +88,7 @@ Here $\alpha=[1:1]$, $\beta=[1:2]$, $\gamma=[1:3]$, $\delta=[1:4]$ are the lines
 (a) $A=(1,1)$, $B=(1,2)$, $C=(1,3)$, $D=(1,4)$. (b) See the figure (blue).
 (c) Orient upward: $\overline{AC}=2$, $\overline{CB}=-1$, $\overline{AD}=3$, $\overline{DB}=-2$.
 (d) $r_{AB}(C)=\frac{2}{-1}=-2$, $r_{AB}(D)=\frac{3}{-2}=-\frac32$.
-(e) Both negative: $C$ and D are outside segment $AB$ (above $B$), as the picture shows.
+(e) Both negative: $C$ and $D$ are outside segment $AB$ (above $B$), as the picture shows.
 
 \item \textbf{Image line $\ell_2: y=1$.} The line $y=kx$ meets it at $(\tfrac1k,1)$: $A=(1,1)$, $B=(\tfrac12,1)$, $C=(\tfrac13,1)$, $D=(\tfrac14,1)$. Orient to the right: $\overline{AC}=-\tfrac23$, $\overline{CB}=\tfrac16$, $\overline{AD}=-\tfrac34$, $\overline{DB}=\tfrac14$. So
 \[
@@ -128,43 +128,156 @@ so the order (reading right to left) is $D,A,B,C$. Check: $r_{AB}(C)=\frac{-1.6}
 \subsection{More on $\mathbb P^1$ and projective transformations (Section 5.4)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item Two parametrizations of the same line have $v_{1}$ = k $\cdot$ $v_{2}$ with k not equal to 0 and $b_{1}$ = $b_{2}$ + c $\cdot$ $v_{2}$. Then $r_{1}$(t) = $b_{2}$ + (c + k $\cdot$ t) $\cdot$ $v_{2}$ = $r_{2}$(k $\cdot$ t + c), so u = k $\cdot$ t + c.
-\item The point at infinity depends only on the line, so it is the same for both parametrizations, and u = k $\cdot$ infinity + c = infinity agrees with that.
-\item Let l be $r_{1}$(t) = ($b_{x}$, $b_{y}$) + t $\cdot$ ($v_{x}$, $v_{y}$) and let the screen y = 1 be $r_{2}$(u) = (u, 1). In (a), the projective point through (x, y) meets y = 1 at (x / y, 1), so u = ($b_{x}$ + t $\cdot$ $v_{x}$) / ($b_{y}$ + t $\cdot$ $v_{y}$). In (b), this is (a $\cdot$ t + b) / (c $\cdot$ t + d) with a = $v_{x}$, b = $b_{x}$, c = $v_{y}$, and d = $b_{y}$. In (c), ad - bc = $v_{x}$ $\cdot$ $b_{y}$ - $b_{x}$ $\cdot$ $v_{y}$, which is 0 exactly when the base point is parallel to v or is the origin, and that means l goes through the origin.
-\item In (a) being at infinity for l means the point is spanned by v, so u = $v_{x}$ / $v_{y}$ = a / c, or infinity if c = 0. In (b), being at infinity for the screen y = 1 means $b_{y}$ + t $\cdot$ $v_{y}$ = 0, so t = -d / c. In (c), the limits agree, since (a $\cdot$ t + b) / (c $\cdot$ t + d) goes to a / c as t goes to infinity, and near t = -d / c the bottom goes to 0 while the top goes to (bc - ad) / c, which is not 0. In (d), +infinity and -infinity should not be told apart, because both are the same horizontal line, so $\mathbb P^1$ is a circle with one point at infinity. In (e), given a, b, c, d with ad - bc not equal to 0, the line r(t) = (b, d) + t $\cdot$ (a, c) misses the origin and gives exactly this conversion.
-\item The identity is f(t) = (1 $\cdot$ t + 0) / (0 $\cdot$ t + 1), which has ad - bc = 1, so it is a projective transformation.
-\item Solving u $\cdot$ (c $\cdot$ t + d) = a $\cdot$ t + b for t gives $f^{-1}$(u) = (d $\cdot$ u - b) / (-c $\cdot$ u + a), whose determinant is again ad - bc. It also matches at infinity, since f(infinity) = a / c and $f^{-1}$(a / c) = infinity, while f(-d / c) = infinity and $f^{-1}$(infinity) = -d / c.
-\item If f has matrix [[a, b], [c, d]] and g has matrix [[a', b'], [c', d']], then f(g(t)) = ((aa' + bc') $\cdot$ t + (ab' + bd')) / ((ca' + dc') $\cdot$ t + (cb' + dd')). The coefficients are the matrix product, and its determinant is (ad - bc) $\cdot$ (a'd' - b'c'), which is not 0.
-\item Projective transformations form a group because they are closed (Problem 7), have an identity (Problem 5), have inverses (Problem 6), and composition is associative. The group comes from $GL_2(\mathbb R)$ and turns out to be $PGL_2(\mathbb R)$, as shown in Section 10.6.
-\item To go from any line l to any line l', go through y = 1 in the middle. If w = $f_{1}$(t) from l and w = $f_{2}$(u) from l', then u = $f_{2}^{-1}$($f_{1}$(t)), which is projective by Problems 6 and 7.
+\item Two parametrizations of the same line have parallel directions, $\vec v_1=k\vec v_2$ with $k\ne0$, and $\vec b_1$ is on the second line, so $\vec b_1=\vec b_2+c\vec v_2$. Then
+\[
+\vec r_1(t)=\vec b_2+(c+kt)\vec v_2=\vec r_2(kt+c),
+\]
+so (since $\vec v_2\ne\vec0$ makes the parameter unique) $u=kt+c$.
+\item The point at infinity is the same for both parametrizations (it only depends on the line). Naively, $u=k\cdot\infty+c=\infty$, which is the right answer. So the formula is compatible.
+\item Line $\ell$: $\vec r_1(t)=\langle b_x,b_y\rangle+t\langle v_x,v_y\rangle$; line $m: y=1$ with $\vec r_2(u)=\langle u,1\rangle$.
+\begin{enumerate}[label=(\alph*)]
+\item The projective point through $\vec r_1(t)=(x,y)$ meets $y=1$ at $(x/y,1)$, so
+\[
+u=\frac{b_x+t\,v_x}{b_y+t\,v_y}=\frac{at+b}{ct+d}.
+\]
+\item $a=v_x$, $b=b_x$, $c=v_y$, $d=b_y$.
+\item $ad-bc=v_xb_y-b_xv_y=\det\begin{pmatrix}v_x&b_x\\v_y&b_y\end{pmatrix}$, which is $0$ exactly when $\langle b_x,b_y\rangle\parallel\langle v_x,v_y\rangle$ (or is $\vec0$), i.e.\ when the line through $\vec b$ in direction $\vec v$ passes through the origin.
+\end{enumerate}
+\item
+\begin{enumerate}[label=(\alph*)]
+\item At infinity relative to $\ell$ means $\alpha$ is spanned by $\vec v$, so $u=\frac{v_x}{v_y}=\frac ac$ (and $u=\infty$ if $c=0$).
+\item At infinity relative to $m$ means $\alpha$ is horizontal: $b_y+tv_y=0$, i.e.\ $t=-\frac dc$.
+\item (i) $\lim_{t\to\infty}\frac{at+b}{ct+d}=\frac ac$. \checkmark\quad (ii) As $t\to-\frac dc$, the denominator $\to0$ while the numerator $\to\frac{bc-ad}{c}\neq0$, so the limit is $\infty$. \checkmark
+\item No. Approaching $t=-d/c$ from the two sides gives $+\infty$ and $-\infty$, but both describe the same projective point (the horizontal line). $\mathbb P^1$ is a circle, with one point at infinity, so we should \emph{not} distinguish $\pm\infty$.
+\item Given $a,b,c,d$ with $ad-bc\ne0$, let $\ell$ be $\vec r(t)=\langle b,d\rangle+t\langle a,c\rangle$. Then by (b) the conversion is $u=\frac{at+b}{ct+d}$, and by (c) $\ell$ misses the origin. ($\langle a,c\rangle\ne\vec0$ since $ad-bc\ne0$.)
+\end{enumerate}
+\item $f(t)=t$ is $a=d=1$, $b=c=0$, with $ad-bc=1\ne0$.
+\item Solving $u=\frac{at+b}{ct+d}$ for $t$: $u(ct+d)=at+b\Rightarrow t(cu-a)=b-du$, so
+\[
+f^{-1}(u)=\frac{du-b}{-cu+a},\qquad\text{with }da-(-b)(-c)=ad-bc\ne0.
+\]
+It also matches at infinity: $f(\infty)=\frac ac$ and $f^{-1}\left(\frac ac\right)=\infty$; $f\left(-\frac dc\right)=\infty$ and $f^{-1}(\infty)=-\frac dc$.
+\item If $f\leftrightarrow\begin{pmatrix}a&b\\c&d\end{pmatrix}$ and $g\leftrightarrow\begin{pmatrix}a'&b'\\c'&d'\end{pmatrix}$, then
+\[
+f(g(t))=\frac{a\frac{a't+b'}{c't+d'}+b}{c\frac{a't+b'}{c't+d'}+d}=\frac{(aa'+bc')t+(ab'+bd')}{(ca'+dc')t+(cb'+dd')},
+\]
+whose coefficients are the matrix product, with determinant $(ad-bc)(a'd'-b'c')\ne0$.
+\item A \textbf{group} (Problems 5--7, and composition is associative). Problem~7 shows it is the image of $GL_2(\mathbb R)$, and it turns out to be $PGL_2(\mathbb R)$ (Section 5.6).
+\item \textbf{Two steps.} By Problem~3, if $t$ is the coordinate on $\ell$ and $w$ on the line $y=1$, then $w=f_1(t)$ for a projective $f_1$; similarly $w=f_2(u)$ for $\ell'$. So $u=f_2^{-1}(f_1(t))$, which is projective by Problems 6 and 7.
 \end{enumerate}
 
 \subsection{Cross ratio (Section 5.5)}
 
-With A, B, C, D at positions a, b, c, d, the cross ratio is (A, B; C, D) = $r_{AB}$(C) / $r_{AB}$(D) = (AC $\cdot$ DB) / (CB $\cdot$ AD) = ((c - a) $\cdot$ (b - d)) / ((b - c) $\cdot$ (d - a)), with all lengths directed. For the order questions I put A = 0 and B = 1, so r(x) = x / (1 - x), which increases on (-infinity, 1) and on (1, infinity). It takes values in (-1, 0) left of A, in (0, infinity) between A and B, and in (-infinity, -1) right of B.
+Definition: $(A,B;C,D)=\dfrac{r_{AB}(C)}{r_{AB}(D)}=\dfrac{\overline{AC}\cdot\overline{DB}}{\overline{CB}\cdot\overline{AD}}$. In coordinates (Worksheet~3, Problem~18) with $A,B,C,D$ at $a,b,c,d$:
+\[
+(A,B;C,D)=\frac{(c-a)(b-d)}{(b-c)(d-a)}.
+\]
+For the order questions I put $A=0$, $B=1$, so $r(x)=\frac{x}{1-x}$, which is increasing on each of $(-\infty,1)$ and $(1,\infty)$, with values in $(-1,0)$ on $(-\infty,0)$, $(0,\infty)$ on $(0,1)$, and $(-\infty,-1)$ on $(1,\infty)$.
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item If C and D are both inside AB or both outside, their cut ratios have the same sign, so the cross ratio is positive.
-\item If one is inside and one is outside, the signs differ, so the cross ratio is negative.
-\item The cross ratio is 1 exactly when $r_{AB}$(C) = $r_{AB}$(D), which happens exactly when C = D because a cut ratio decides its point.
-\item If C and D are both inside, both ratios are positive and r increases, so the cross ratio is greater than 1 exactly when c $>$ d, which is the order A, D, C, B.
-\item If both are outside, both ratios are negative, so the cross ratio is greater than 1 exactly when r(c) $<$ r(d). If c, d $>$ 1, this means c $<$ d, giving the order A, B, C, D. If c, d $<$ 0, this means c $<$ d, giving C, D, A, B. If c $>$ 1 and d $<$ 0, then r(c) $<$ -1 $<$ r(d) always, giving D, A, B, C, and if c $<$ 0 and d $>$ 1, it is always less than 1. So the worksheet's statement needs a third case, D, A, B, C, which is the one I met in Section 5.3, Problem 7. Problems 4 and 5 together say that the cross ratio is greater than 1 exactly when A, B, C, D are in cyclic order around the circle $\mathbb P^1$, since the inside order A, D, C, B is just the rotation B, C, D, A read backwards.
-\item Let $\lambda$ = (A, B; C, D). In (a), (B, A; C, D) = 1 / $\lambda$ by the flip rule. In (b), (A, B; D, C) = 1 / $\lambda$. In (c), the numerator of 1 - $\lambda$ is (b - c) $\cdot$ (d - a) - (c - a) $\cdot$ (b - d) = (b - a) $\cdot$ (d - c), and (A, C; B, D) = ((b - a) $\cdot$ (d - c)) / ((b - c) $\cdot$ (d - a)), so (A, C; B, D) = 1 - $\lambda$.
-\item Swapping both pairs at once changes nothing, since (C, D; A, B) = $\lambda$ and (B, A; D, C) = $\lambda$, so the 24 orders fall into 6 groups of 4. The value $\lambda$ goes with ABCD, BADC, CDAB, DCBA. The value 1 / $\lambda$ goes with BACD, ABDC, CDBA, DCAB. The value 1 - $\lambda$ goes with ACBD, CADB, BDAC, DBCA. The value 1 / (1 - $\lambda$) goes with ACDB, CABD, DBAC, BDCA. The value ($\lambda$ - 1) / $\lambda$ goes with ADBC, DACB, BCAD, CBDA. The value $\lambda$ / ($\lambda$ - 1) goes with ADCB, DABC, CBAD, BCDA. All of these come from using the two moves in Problem 6 over and over.
-\item Any change u = k $\cdot$ t + c is allowed and does not change cut ratios, so it does not change cross ratios either. That means I can choose coordinates with A at 0 and B at 1, assuming none of the four points is at infinity on l (Problem 16 handles that).
-\item With C at $t_{0}$ and D at $t_{1}$, plugging in gives (A, B; C, D) = ($t_{0}$ $\cdot$ (1 - $t_{1}$)) / ($t_{1}$ $\cdot$ (1 - $t_{0}$)).
-\item On the other line l' every coordinate goes through f, so A' is at f(0) = b / d, B' is at f(1) = (a + b) / (c + d), and C' and D' are at f($t_{0}$) and f($t_{1}$). So (A', B'; C', D') = ((f($t_{0}$) - f(0)) $\cdot$ (f(1) - f($t_{1}$))) / ((f(1) - f($t_{0}$)) $\cdot$ (f($t_{1}$) - f(0))).
-\item The cross ratio does not change. One difference in general is f(x) - f(y) = ((ad - bc) $\cdot$ (x - y)) / ((c $\cdot$ x + d) $\cdot$ (c $\cdot$ y + d)). In the formula from Problem 10, the top and bottom both pick up (ad - bc)$^{2}$ and the same four denominators, one for each of 0, 1, $t_{0}$, and $t_{1}$. All of that cancels, leaving ($t_{0}$ $\cdot$ (1 - $t_{1}$)) / ((1 - $t_{0}$) $\cdot$ $t_{1}$) = (A, B; C, D).
-\item The geometric approach uses the trig form of the cut ratio with O as the outside point, so $r_{AB}$(C) = ($|$OA$|$ $\cdot$ sin(angle AOC)) / ($|$OB$|$ $\cdot$ sin(angle COB)) and $r_{AB}$(D) = ($|$OA$|$ $\cdot$ sin(angle AOD)) / ($|$OB$|$ $\cdot$ sin(angle DOB)).
-\item Dividing cancels the lengths, so (A, B; C, D) = (sin(angle AOC) $\cdot$ sin(angle DOB)) / (sin(angle COB) $\cdot$ sin(angle AOD)).
-\item The other line gives the same formula with primes, so (A', B'; C', D') = (sin(angle A'OC') $\cdot$ sin(angle D'OB')) / (sin(angle C'OB') $\cdot$ sin(angle A'OD')).
-\item A' may be on the opposite ray from A, so write A' = $\mu_{A}$ $\cdot$ A and the same for the others, with each $\mu$ not equal to 0. Flipping one ray changes an angle by $\pi$, so sin(angle X'OY') equals sin(angle XOY) times the sign of $\mu_{X}$ $\cdot$ $\mu_{Y}$. Each $\mu$ shows up once on top and once on the bottom, so the signs cancel and the two cross ratios are equal. The cross ratio depends only on the four lines through O, which is what ``projective invariant'' means.
-\item When A goes to infinity, AC / AD = (c - a) / (d - a) goes to 1, so we define (infinity, B; C, D) = DB / CB. This is the right value because it agrees with any other screen where all four points are finite.
-\item The other three come from the same kind of limit, but sometimes the leftover factor is -1. The results are (A, infinity; C, D) = AC / AD, (A, B; infinity, D) = -DB / AD, and (A, B; C, infinity) = -AC / CB = -$r_{AB}$(C). The last one matches Worksheet 3, Problem 11, where the point at infinity has cut ratio -1.
-\item Plugging in gives (a) (0, infinity; t, 1) = t, (b) (0, 1; t, infinity) = -t / (1 - t) = t / (t - 1), and (c) (t, 0; 1, infinity) = 1 - t. These agree with the groups in Problem 7 when $\lambda$ = t.
-\item The cross ratio can be read from vectors. In (a), pick spanning vectors $a_{0}$, $b_{0}$, $c_{0}$ for $\alpha$, $\beta$, $\gamma$. Since $a_{0}$ and $b_{0}$ are a basis, $c_{0}$ = x $\cdot$ $a_{0}$ + y $\cdot$ $b_{0}$ with x and y not 0, so setting a = x $\cdot$ $a_{0}$, b = y $\cdot$ $b_{0}$, and c = $c_{0}$ gives c = a + b. In (b), write $d_{0}$ = p $\cdot$ a + q $\cdot$ b. If $\delta$ is not $\beta$, then p is not 0, so d = $d_{0}$ / p = a + k $\cdot$ b with k = q / p (and if $\delta$ = $\beta$, think of k as infinity). In (c), on the line r(t) = a + t $\cdot$ b, $\alpha$ is at t = 0, $\beta$ is at t = infinity, $\gamma$ is at t = 1, and $\delta$ is at t = k. In (d), ($\alpha$, $\beta$; $\gamma$, $\delta$) = (0, infinity; 1, k) = 1 / k. The worksheet's boxed theorem says k, but with our definition it is 1 / k, and it is only right as written if d = k $\cdot$ a + b instead. So the version I use is that c = a + b and d = a + k $\cdot$ b give a cross ratio of 1 / k.
-\item The points are [-2:5], [1:-2], [1:-1], and [7:-8]. Solving (1, -1) = x $\cdot$ (-2, 5) + y $\cdot$ (1, -2) gives x = 1 and y = 3, so a = (-2, 5), b = (3, -6), and c = (1, -1). Then (7, -8) = p $\cdot$ a + q $\cdot$ b gives p = 6 and q = 19 / 3, so k = 19 / 18 and the cross ratio is 1 / k = 18 / 19. On the screen y = 1, the images -2 / 5, -1 / 2, -1, and -7 / 8 also give 18 / 19, which confirms that it is 1 / k and not k.
-\item To get cross ratio -5 with the same $\alpha$, $\beta$, and $\gamma$, we need 1 / k = -5, so k = -1 / 5. Then d' = a - (1 / 5) $\cdot$ b = (-13 / 5, 31 / 5), so $\delta$' = [-13:31]. Using ``= k'' literally would give [-17:35], whose cross ratio is actually -1 / 5.
+\item Internal points have positive cut ratio and external ones negative (WS3 Problem~6). If both are internal or both external, the two cut ratios have the same sign, so the quotient is positive.
+\item If one is internal and one external, the signs differ and the quotient is negative.
+\item $(A,B;C,D)=1\iff r_{AB}(C)=r_{AB}(D)\iff C=D$, because a cut ratio determines its point (WS3 Problem~12).
+\item Both internal: $c,d\in(0,1)$, both ratios positive, and $\frac{r(c)}{r(d)}>1\iff r(c)>r(d)\iff c>d$ ($r$ increasing). That is the order $A,D,C,B$.
+\item Both external: both ratios negative, so $\frac{r(c)}{r(d)}>1\iff|r(c)|>|r(d)|\iff r(c)<r(d)$. Cases:
+\begin{itemize}[leftmargin=1.3em]
+\item $c,d>1$: $r(c)<r(d)\iff c<d$: order $A,B,C,D$. \checkmark
+\item $c,d<0$: $r(c)<r(d)\iff c<d$: order $C,D,A,B$. \checkmark
+\item $c>1$, $d<0$: $r(c)<-1<r(d)$ always, so the cross ratio is always $>1$: order $D,A,B,C$.
+\item $c<0$, $d>1$: $r(c)>-1>r(d)$, so the cross ratio is always $<1$.
+\end{itemize}
+\emph{So the worksheet's statement needs a third case:} $(A,B;C,D)>1$ iff the order is $A,B,C,D$ or $C,D,A,B$ \emph{or $D,A,B,C$}. I found this example in Problem~7 of Section 5.3, where the order was $D,A,B,C$ and the cross ratio was $\tfrac43>1$. A nice way to say it: these three orders are exactly the cyclic rotations of $A,B,C,D$. That makes sense, since $\mathbb P^1$ is a circle.
+\item Let $\lambda=(A,B;C,D)$.
+\begin{enumerate}[label=(\alph*)]
+\item $(B,A;C,D)=\frac{r_{BA}(C)}{r_{BA}(D)}=\frac{1/r_{AB}(C)}{1/r_{AB}(D)}=\frac1\lambda$.
+\item $(A,B;D,C)=\frac{r_{AB}(D)}{r_{AB}(C)}=\frac1\lambda$.
+\item $1-\lambda=\frac{(b-c)(d-a)-(c-a)(b-d)}{(b-c)(d-a)}$. The numerator expands to $bd-ab-cd+ac-bc+cd+ab-ad=(b-a)(d-c)$. Meanwhile
+\[
+(A,C;B,D)=\frac{(b-a)(c-d)}{(c-b)(d-a)}=\frac{(b-a)(d-c)}{(b-c)(d-a)}=1-\lambda.\ \checkmark
+\]
+\end{enumerate}
+\item \textbf{All 24 orders.} First, swapping both pairs at once does not change the cross ratio: e.g.\ $(C,D;A,B)=\frac{\overline{CA}\cdot\overline{BD}}{\overline{AD}\cdot\overline{CB}}=\frac{\overline{AC}\cdot\overline{DB}}{\overline{CB}\cdot\overline{AD}}=\lambda$ (two sign flips cancel), and $(B,A;D,C)=\frac1{1/\lambda}=\lambda$ by (a),(b). So the 24 orders fall into 6 groups of 4. Using (a)--(c) repeatedly:
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|l}
+\text{value}&\text{orders}\\\hline
+\lambda&ABCD,\ BADC,\ CDAB,\ DCBA\\
+\dfrac1\lambda&BACD,\ ABDC,\ CDBA,\ DCAB\\
+1-\lambda&ACBD,\ CADB,\ BDAC,\ DBCA\\
+\dfrac1{1-\lambda}&ACDB,\ CABD,\ DBAC,\ BDCA\\
+\dfrac{\lambda-1}{\lambda}&ADBC,\ DACB,\ BCAD,\ CBDA\\
+\dfrac{\lambda}{\lambda-1}&ADCB,\ DABC,\ CBAD,\ BCDA
+\end{array}
+\]
+For example $(A,C;D,B)$ is $(A,C;B,D)$ with the last pair swapped, so it is $\frac1{1-\lambda}$; and $(A,D;B,C)$ comes from $(A,B;D,C)=\frac1\lambda$ by swapping the middle pair, giving $1-\frac1\lambda=\frac{\lambda-1}{\lambda}$.
+
+\item By Section 5.4 Problem~1 any affine reparametrization $u=kt+c$ is allowed, and cut ratios (hence cross ratios) do not depend on scale or direction. Choose $k,c$ with $A\mapsto0$, $B\mapsto1$. (We also assume none of the four points is at infinity on $\ell$; that case is handled in Problem~16.)
+\item $(A,B;C,D)=\dfrac{(t_0-0)(1-t_1)}{(1-t_0)(t_1-0)}=\dfrac{t_0(1-t_1)}{t_1(1-t_0)}$.
+\item The coordinates on $\ell'$ are $f(0)=\frac bd$, $f(1)=\frac{a+b}{c+d}$, $f(t_0)$, $f(t_1)$, so
+\[
+(A',B';C',D')=\frac{\big(f(t_0)-f(0)\big)\big(f(1)-f(t_1)\big)}{\big(f(1)-f(t_0)\big)\big(f(t_1)-f(0)\big)}.
+\]
+\item The key identity is
+\[
+f(x)-f(y)=\frac{(ax+b)(cy+d)-(ay+b)(cx+d)}{(cx+d)(cy+d)}=\frac{(ad-bc)(x-y)}{(cx+d)(cy+d)}.
+\]
+Write $q(x)=cx+d$ and $\Delta=ad-bc$. Then the numerator in Problem~10 is $\frac{\Delta^2\,(t_0-0)(1-t_1)}{q(t_0)q(0)q(1)q(t_1)}$ and the denominator is $\frac{\Delta^2\,(1-t_0)(t_1-0)}{q(1)q(t_0)q(t_1)q(0)}$. The same four $q$'s and $\Delta^2$ appear in both and cancel, leaving $\frac{t_0(1-t_1)}{(1-t_0)t_1}=(A,B;C,D)$. \qed
+\item \textbf{Geometric approach.} With $O$ the origin and oriented angles, the trigonometric form of the cut ratio (WS3 Problem~24, with $O$ in the role of the third vertex) gives
+\[
+r_{AB}(C)=\frac{|OA|\sin\angle AOC}{|OB|\sin\angle COB},\qquad r_{AB}(D)=\frac{|OA|\sin\angle AOD}{|OB|\sin\angle DOB}.
+\]
+\item Dividing, the lengths cancel:
+\[
+(A,B;C,D)=\frac{\sin\angle AOC\cdot\sin\angle DOB}{\sin\angle COB\cdot\sin\angle AOD}.
+\]
+\item Similarly $(A',B';C',D')=\dfrac{\sin\angle A'OC'\cdot\sin\angle D'OB'}{\sin\angle C'OB'\cdot\sin\angle A'OD'}$.
+\item $A'$ lies on the same line through $O$ as $A$, but possibly on the opposite ray; write $A'=\mu_AA$ etc.\ with $\mu\ne0$. Flipping one ray changes an angle by $\pi$, so $\sin\angle X'OY'=\operatorname{sgn}(\mu_X\mu_Y)\sin\angle XOY$. In the formula the total sign change is
+\[
+\frac{\operatorname{sgn}(\mu_A\mu_C)\operatorname{sgn}(\mu_D\mu_B)}{\operatorname{sgn}(\mu_C\mu_B)\operatorname{sgn}(\mu_A\mu_D)}=1,
+\]
+because each $\mu$ appears once on top and once on the bottom. So the two cross ratios are equal. The cross ratio only depends on the four \emph{lines} $\alpha,\beta,\gamma,\delta$, which is what ``projective invariant'' means. \qed
+\item If $A$ goes to infinity along $\ell$ (coordinate $a\to\pm\infty$), then $\frac{\overline{AC}}{\overline{AD}}=\frac{c-a}{d-a}\to1$, so we should define
+\[
+(\infty,B;C,D)=\frac{\overline{DB}}{\overline{CB}}.
+\]
+In words: the two factors containing the infinite point cancel each other. This is the ``correct'' value because it agrees with the value computed on any other image line where all four points are finite (the cross ratio is invariant and depends continuously on the points).
+\item The same limit idea, but I had to be careful with signs. When $B\to\infty$, $\frac{\overline{DB}}{\overline{CB}}=\frac{b-d}{b-c}\to1$. But when $C\to\infty$, $\frac{\overline{AC}}{\overline{CB}}=\frac{c-a}{b-c}\to-1$, and when $D\to\infty$, $\frac{\overline{DB}}{\overline{AD}}=\frac{b-d}{d-a}\to-1$. So
+\[
+(A,\infty;C,D)=\frac{\overline{AC}}{\overline{AD}},\qquad
+(A,B;\infty,D)=-\frac{\overline{DB}}{\overline{AD}},\qquad
+(A,B;C,\infty)=-\frac{\overline{AC}}{\overline{CB}}=-r_{AB}(C).
+\]
+The last one matches WS3 Problem~11: the point at infinity has cut ratio $-1$, so $\frac{r_{AB}(C)}{r_{AB}(\infty)}=-r_{AB}(C)$.
+\item In coordinates:
+\begin{enumerate}[label=(\alph*)]
+\item $(0,\infty;t,1)=\dfrac{t-0}{1-0}=t$.
+\item $(0,1;t,\infty)=-\dfrac{t-0}{1-t}=\dfrac t{t-1}$.
+\item $(t,0;1,\infty)=-\dfrac{1-t}{0-1}=1-t$.
+\end{enumerate}
+\emph{Check with the table in Problem~7:} if $\lambda=(0,\infty;t,1)=t$, then $(0,1;t,\infty)$ is the order $ADCB$, so it should be $\frac\lambda{\lambda-1}=\frac t{t-1}$ \checkmark, and $(t,0;1,\infty)$ is the order $CADB$, so it should be $1-\lambda=1-t$ \checkmark.
+\item
+\begin{enumerate}[label=(\alph*)]
+\item Pick spanning vectors $\vec a_0,\vec b_0,\vec c_0$. Since $\alpha\ne\beta$, $\vec a_0,\vec b_0$ are a basis, so $\vec c_0=x\vec a_0+y\vec b_0$, and $x,y\neq0$ because $\gamma\neq\beta,\alpha$. Put $\vec a=x\vec a_0$, $\vec b=y\vec b_0$, $\vec c=\vec c_0$. Then $\vec a+\vec b=\vec c$.
+\item Write a spanning vector of $\delta$ as $\vec d_0=p\vec a+q\vec b$. If $\delta\neq\beta$ then $p\neq0$; put $\vec d=\vec d_0/p=\vec a+k\vec b$ with $k=q/p$. (If $\delta=\beta$ we can think of $k=\infty$.)
+\item On the line $\vec r(t)=\vec a+t\vec b$: $\alpha$ is at $t=0$; $\beta$ is parallel to the line, so $t=\infty$; $\gamma$ is at $t=1$; and $\vec d=\vec a+k\vec b$ is at $t=k$.
+\item $(\alpha,\beta;\gamma,\delta)=(0,\infty;1,k)=\dfrac{1-0}{k-0}=\dfrac1k$ by Problem~18(a).
+\end{enumerate}
+
+\emph{A careful-student note.} With our definition of cross ratio, this computation gives $\frac1k$, not $k$ as the boxed theorem states. I double-checked with the numbers in Problem~20 below by computing directly on the line $y=1$, and got $\frac1k$ again. The theorem is correct as written if we instead normalize $\vec d=k\vec a+\vec b$ (then $\delta$ is at $t=\frac1k$ and the cross ratio is $k$). I'll use the corrected version:
+\[
+\vec c=\vec a+\vec b,\ \ \vec d=\vec a+k\vec b\quad\Longrightarrow\quad(\alpha,\beta;\gamma,\delta)=\frac1k;\qquad
+\vec d=k\vec a+\vec b\quad\Longrightarrow\quad(\alpha,\beta;\gamma,\delta)=k.
+\]
+\item $\langle1,-1\rangle=x\langle-2,5\rangle+y\langle1,-2\rangle$ gives $-2x+y=1$, $5x-2y=-1$, so $x=1$, $y=3$: $\vec a=\langle-2,5\rangle$, $\vec b=\langle3,-6\rangle$, $\vec c=\langle1,-1\rangle$. Then $\langle7,-8\rangle=p\vec a+q\vec b$ gives $-2p+3q=7$, $5p-6q=-8$, so $p=6$, $q=\tfrac{19}3$ and $k=\tfrac{19}{18}$. Hence
+\[
+(\alpha,\beta;\gamma,\delta)=\frac1k=\frac{18}{19}.
+\]
+\emph{Check on the line $y=1$:} the images have $x$-coordinates $A=-\tfrac25$, $B=-\tfrac12$, $C=-1$, $D=-\tfrac78$, and $\frac{(C-A)(B-D)}{(B-C)(D-A)}=\frac{(-0.6)(0.375)}{(0.5)(-0.475)}=\frac{18}{19}$. \checkmark
+\item We need $\frac1k=-5$, so $k=-\frac15$ and
+\[
+\vec d'=\vec a-\tfrac15\vec b=\left\langle-\tfrac{13}5,\tfrac{31}5\right\rangle\ \propto\ \langle-13,31\rangle,\qquad \delta'=[-13:31].
+\]
+\emph{Check:} on $y=1$, $D'$ is at $x=-\tfrac{13}{31}$ and $\frac{(-0.6)(-0.5+13/31)}{(0.5)(-13/31+0.4)}=-5$. \checkmark\ (If one used the theorem's ``$=k$'' literally, one would get $\vec a-5\vec b\propto\langle-17,35\rangle$, whose cross ratio is actually $-\tfrac15$.)
 \end{enumerate}
 
 \subsection{Active and passive transformations (Section 5.6)}
