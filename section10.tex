@@ -83,6 +83,22 @@ The image is at infinity when $2a+b=0$, i.e.\ at $t=23$ (object at $(-\tfrac32,3
 
 Here $\alpha=[1:1]$, $\beta=[1:2]$, $\gamma=[1:3]$, $\delta=[1:4]$ are the lines $y=x$, $y=2x$, $y=3x$, $y=4x$.
 
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[->] (-1,0)--(7,0) node[right]{$x$};
+  \draw[->] (0,-1)--(0,8.5) node[above]{$y$};
+  \foreach \k/\n in {1/\alpha,2/\beta,3/\gamma,4/\delta}{
+    \draw[gray] (0,0)--({8/\k/1.05},{8/1.05}) node[above]{$\n$};
+  }
+  \draw[blue,thick] (1,-0.5)--(1,8.2) node[above right]{$\ell_1$};
+  \draw[red,thick] (-0.5,1)--(6.5,1) node[right]{$\ell_2$};
+  \foreach \k in {1,2,3,4}{
+    \node[pt,blue] at (1,\k) {};
+    \node[pt,red] at ({1/\k},1) {};
+  }
+\end{tikzpicture}
+\end{center}
+
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
 \item \textbf{Image line $\ell_1: x=1$.}
 (a) $A=(1,1)$, $B=(1,2)$, $C=(1,3)$, $D=(1,4)$. (b) See the figure (blue).
@@ -282,12 +298,30 @@ The last one matches WS3 Problem~11: the point at infinity has cut ratio $-1$, s
 
 \subsection{Active and passive transformations (Section 5.6)}
 
-Here f(t) = (6t + 10) / (3t - 4), with determinant -24 - 30 = -54, on the line y = 1 with r(t) = (t, 1). By Section 5.4, Problem 6, the inverse is $f^{-1}$(u) = (4u + 10) / (3u - 6).
+$f(t)=\dfrac{6t+10}{3t-4}$ (determinant $6(-4)-10\cdot3=-54\ne0$), on the line $y=1$ with $\vec r(t)=\langle t,1\rangle$. Inverse (Section 5.4, Problem~6): $f^{-1}(u)=\dfrac{-4u-10}{-3u+6}=\dfrac{4u+10}{3u-6}$.
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item The line through (3, 1) hits y = 1 at t = 3. Then f(3) = 28 / 5, so $\beta$ = [28:5], and $f^{-1}$(3) = 22 / 3, so $\gamma$ = [22:3].
-\item The line through (1, 0) is horizontal, so t = infinity. Then f(infinity) = 6 / 3 = 2, so $\beta$ = [2:1], and $f^{-1}$(infinity) = 4 / 3, so $\gamma$ = [4:3].
-\item Putting t = u / v and clearing fractions gives f(t) = (a $\cdot$ u + b $\cdot$ v) / (c $\cdot$ u + d $\cdot$ v), which is the coordinate of [a $\cdot$ u + b $\cdot$ v : c $\cdot$ u + d $\cdot$ v]. If v = 0, then t = infinity and f(infinity) = a / c, which matches. If c $\cdot$ u + d $\cdot$ v = 0, the vector is horizontal and not zero because the determinant is not 0, which matches f(t) = infinity.
-\item This is matrix multiplication, since M = [[a, b], [c, d]] times (u, v) is (a $\cdot$ u + b $\cdot$ v, c $\cdot$ u + d $\cdot$ v), which spans f($\alpha$) by Problem 3.
-\item Two matrices give the same map exactly when M' = k $\cdot$ M with k not equal to 0. If M' = k $\cdot$ M, then M'v = k $\cdot$ (Mv) spans the same line. For the other direction, let N = $M^{-1}$ $\cdot$ M', so Nv is parallel to v for every v. Then N $\cdot$ $e_{1}$ = $\lambda_{1}$ $\cdot$ $e_{1}$, N $\cdot$ $e_{2}$ = $\lambda_{2}$ $\cdot$ $e_{2}$, and N $\cdot$ ($e_{1}$ + $e_{2}$) = $\mu$ $\cdot$ ($e_{1}$ + $e_{2}$), which forces $\lambda_{1}$ = $\lambda_{2}$ = $\mu$. So N = $\mu$ $\cdot$ I and M' = $\mu$ $\cdot$ M. This means projective transformations of $\mathbb P^1$ match up one to one with $PGL_2(\mathbb R)$, which is $GL_2(\mathbb R)$ with nonzero scalar multiples counted as the same.
+\item
+(a) $\langle3,1\rangle$ hits $y=1$ at $(3,1)$: $t=3$.
+(b) $f(3)=\frac{28}{5}$.
+(c) $\beta=\left[\tfrac{28}5:1\right]=[28:5]$, the line through the origin and $\left(\tfrac{28}5,1\right)$.
+(d) $f^{-1}(3)=\frac{22}{3}$.
+(e) $\gamma=[22:3]$. (Check: $f\!\left(\tfrac{22}3\right)=\frac{54}{18}=3$.)
+\item
+(a) $\langle1,0\rangle$ is horizontal, parallel to $y=1$: $t=\infty$.
+(b) $f(\infty)=\frac63=2$.
+(c) $\beta=[2:1]$.
+(d) $f^{-1}(\infty)=\frac43$ (the zero of the denominator $3t-4$).
+(e) $\gamma=[4:3]$.
+\item If $v\ne0$, $\alpha=[u:v]$ has coordinate $t=\frac uv$ and
+\[
+f(t)=\frac{a\frac uv+b}{c\frac uv+d}=\frac{au+bv}{cu+dv},
+\]
+which is the coordinate of $[au+bv:cu+dv]$. If $v=0$, then $t=\infty$, $f(\infty)=\frac ac$, and $\langle a\cdot u+0,\ c\cdot u+0\rangle\propto\langle a,c\rangle$ \checkmark. If $cu+dv=0$ the vector $\langle au+bv,0\rangle$ is horizontal (nonzero since $\det\neq0$), matching $f(t)=\infty$ \checkmark.
+\item $M\vec v=\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}=\begin{pmatrix}au+bv\\cu+dv\end{pmatrix}$, which by Problem~3 spans $f(\alpha)$.
+\item \textbf{Exactly when $M'=kM$ for some $k\neq0$.} If $M'=kM$ then $M'\vec v=k(M\vec v)$ spans the same line. Conversely, suppose $M,M'$ give the same map. Let $N=M^{-1}M'$; then $N\vec v\parallel\vec v$ for every $\vec v$, i.e.\ every nonzero vector is an eigenvector. So $N\vec e_1=\lambda_1\vec e_1$, $N\vec e_2=\lambda_2\vec e_2$ and $N(\vec e_1+\vec e_2)=\mu(\vec e_1+\vec e_2)$, which forces $\lambda_1=\lambda_2=\mu$. So $N=\mu I$ and $M'=\mu M$.
 \end{enumerate}
+
+\noindent This is the content of the final theorem: projective transformations of $\mathbb P^1$ correspond one-to-one with $PGL_2(\mathbb R)=GL_2(\mathbb R)/\{\text{nonzero scalars}\}$.
+
+
