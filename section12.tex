@@ -1,70 +1,117 @@
 \section{Worksheet 7: cross ratio and duality}
 
-\noindent Facts used throughout this section:
-\begin{itemize}[leftmargin=1.3em]
-  \item A projective transformation of $\mathbb P^1$ has the form f(t) = (a $\cdot$ t + b) / (c $\cdot$ t + d) with ad - bc not equal to 0, or in matrix form [M][v] = [Mv] for an invertible 2 x 2 matrix M.
-  \item Three points on $\mathbb P^1$ can be sent to any other three points by a unique projective transformation.
-  \item The cross ratio on $\mathbb P^1$ is preserved by every projective transformation, and four points on $\mathbb P^1$ have the same cross ratio as four other points if and only if a projective transformation sends the first four to the second four.
-  \item A pencil of lines through a point P in $\mathbb P^2$ is all lines through P, and it is a copy of $\mathbb P^1$, so a cross ratio of four lines in a pencil makes sense.
-  \item Duality in $\mathbb P^2$ swaps points and lines, swaps ``on'' with ``through,'' swaps collinear with concurrent, and sends [v] to [[v]] and [[w]] to [w].
-  \item A projective duality (correlation) sends points to lines and lines to points while reversing incidence: if $\alpha$ is on $\Lambda$, then $\alpha$' goes through $\Lambda$'. In matrix form it is [A][v] = [[A $\cdot$ v]] or [[$(A^{-1})^{T}$ $\cdot$ w]].
-  \item A polarity is a duality with $A^{T}$ = A (up to scale). The point $\alpha$ is the pole of line $\alpha$', and $\Lambda$ is the polar of point $\Lambda$'.
-\end{itemize}
-
 \subsection{Three-point theorem and cross ratio on $\mathbb P^1$ (Section 7.1)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item Given distinct points $\alpha$, $\beta$, and $\gamma$ on $\mathbb P^1$, choose spanning vectors a, b, and c with c = a + b, as in Section 5.5, Problem 19. In (a), f(t) = t sends 0 to 0, infinity to infinity, and 1 to 1. In (b), let $M_{1}$ have columns a and b. Then [$M_{1}$] sends [1:0] to $\alpha$, [0:1] to $\beta$, and [1:1] to $\gamma$. In (c), if [N] also does this, then $N \cdot e_{1}$ = $\lambda_{1}$ $\cdot$ a, $N \cdot e_{2}$ = $\lambda_{2}$ $\cdot$ b, and $N \cdot (e_{1} + e_{2})$ = $\mu$ $\cdot$ (a + b), which forces $\lambda_{1}$ = $\lambda_{2}$ = $\mu$. So N = $\mu$ $\cdot$ $M_{1}$ and [N] = [$M_{1}$].
-\item To send any three points to any three points, go through the standard three. If $M_{1}$ sends the standard three to the first set and $M_{2}$ sends them to the second set, then M = $M_{2}$ $\cdot$ $M_{1}^{-1}$ works. For uniqueness, if [N] also works, then [N $\cdot$ $M_{1}$] sends the standard three to the second set, so N $\cdot$ $M_{1}$ = $\mu$ $\cdot$ $M_{2}$ and N = $\mu$ $\cdot$ M.
-\item Let $\alpha$ = [1:0], $\beta$ = [0:1], $\gamma$ = [1:1], and $\delta$ = [1:t]. In (a), f(z) = (a $\cdot$ z + b) / (c $\cdot$ z + d) fixes 0 and infinity if b = 0 and c = 0, so f(z) = (a / d) $\cdot$ z. Then f(1) = 1 forces a = d, so f(z) = z is the only map fixing $\alpha$, $\beta$, and $\gamma$. In (b), for t not equal to 0 or 1, no non-identity map fixes all three, so $\delta$ cannot move to another point with the same cross ratio under a map fixing the first three.
-\item Suppose four points $\alpha$, $\beta$, $\gamma$, and $\delta$ have the same cross ratio as $\alpha$', $\beta$', $\gamma$', and $\delta$'. Let [M] be the unique projective transformation sending $\alpha$, $\beta$, and $\gamma$ to $\alpha$', $\beta$', and $\gamma$'. Since [M] preserves cross ratios, [M]($\delta$) and $\delta$' have the same cross ratio against $\alpha$', $\beta$', and $\gamma$'. By Problem 3, this forces [M]($\delta$) = $\delta$'. Conversely, if [M] sends all four points to the primed four, then it preserves their cross ratio.
-\item Here $\alpha$ = [1:2], $\beta$ = [2:1], $\gamma$ = [1:1], and $\delta$ = [3:5]. Writing c = a + b gives (1, 1) = x $\cdot$ (1, 2) + y $\cdot$ (2, 1), so x = y = 1 / 3, and scaling by 3 gives a = (1, 2), b = (2, 1), and c = (3, 3). Then (3, 5) = p $\cdot$ (1, 2) + q $\cdot$ (2, 1) gives p = 7 / 3 and q = 1 / 3, so k = q / p = 1 / 7 and the cross ratio is 1 / k = 7. Checking on y = 1 gives x = 1 / 2, 2, 1, 3 / 5, and ((1 - 1 / 2) $\cdot$ (2 - 3 / 5)) / ((2 - 1) $\cdot$ (3 / 5 - 1 / 2)) = (1 / 2 $\cdot$ 7 / 5) / (1 $\cdot$ 1 / 10) = 7.
-\item For $\alpha$' = [1:0], $\beta$' = [0:1], $\gamma$' = [1:1], and $\delta$' = [1:7], the cross ratio is (0, infinity; 1, 7) = 1 / 7, which is not 7. Because 7 is not equal to 1 / 7, no projective transformation sends the first four points to the second four.
-\item To find $\delta$' with [1:0], [0:1], and [1:1] so that the cross ratio is 7, we need (0, infinity; 1, t) = 1 / t = 7, so t = 1 / 7 and $\delta$' = [1 : 1 / 7] = [7:1].
+\item Given distinct $\alpha,\beta,\gamma\in\mathbb P^1$, pick spanning vectors $\vec a,\vec b,\vec c$ with $\vec c=\vec a+\vec b$ (WS5 \S5.5 Problem~19).
+\begin{enumerate}[label=(\alph*)]
+\item $f(t)=t$ fixes $0,\infty,1$.
+\item Let $M_1=\begin{pmatrix}\vec a&\vec b\end{pmatrix}$ (columns). Then $[M_1]$ sends $[1:0]\mapsto[\vec a]=\alpha$, $[0:1]\mapsto[\vec b]=\beta$, and $[1:1]\mapsto[\vec a+\vec b]=[\vec c]=\gamma$. ($\det M_1\neq0$ since $\alpha\neq\beta$.)
+\item If $[N]$ also sends $[1:0],[0:1],[1:1]$ to $\alpha,\beta,\gamma$, pick a representative $N\in GL_2(\mathbb R)$. Then $N\vec e_1=\lambda_1\vec a$, $N\vec e_2=\lambda_2\vec b$, and $N(\vec e_1+\vec e_2)=\mu(\vec a+\vec b)$ for nonzero $\lambda_1,\lambda_2,\mu$. Hence $\lambda_1\vec a+\lambda_2\vec b=\mu\vec a+\mu\vec b$, so $\lambda_1=\lambda_2=\mu$ by independence of $\vec a,\vec b$. Thus $N=\mu M_1$, so $[N]=[M_1]$.
+\end{enumerate}
+\item \textbf{Via the standard three.} Let $[M_1]$ send $[1:0],[0:1],[1:1]\mapsto\alpha,\beta,\gamma$ and $[M_2]$ send them to $\alpha',\beta',\gamma'$. Put $M=M_2M_1^{-1}$. If $[N]$ also works, $[NM_1]$ and $[M_2]$ agree on $[1:0],[0:1],[1:1]$, so by Problem~1(c), $NM_1=\mu M_2\implies N=\mu M\implies[N]=[M]$.
+\item $\alpha=[1:0]$ ($\infty$), $\beta=[0:1]$ ($0$), $\gamma=[1:1]$ ($1$), $\delta=[1:t]$ ($t$).
+\begin{enumerate}[label=(\alph*)]
+\item A projective map $f(z)=\frac{az+b}{cz+d}$ fixes $\infty$ ($c=0$) and $0$ ($b=0$), so $f(z)=\frac ad z$. Fixing $1$ gives $\frac ad=1$, so $f(z)=z$ (the identity).
+\item Since no non-identity projective map fixes $\alpha,\beta,\gamma$, no projective map fixing $\alpha,\beta,\gamma$ can move $\delta$ to another point; so two points with different cross ratios against $\alpha,\beta,\gamma$ cannot be mapped to each other by such a map.
+\end{enumerate}
+\item Suppose $(\alpha,\beta;\gamma,\delta)=(\alpha',\beta';\gamma',\delta')$. Let $[M]$ be the unique projective transformation sending $\alpha,\beta,\gamma\mapsto\alpha',\beta',\gamma'$ (Problem~2). Since $[M]$ preserves cross ratios (WS5 \S5.5 Problem~11),
+\[
+(\alpha',\beta';\gamma',[M](\delta))=(\alpha,\beta;\gamma,\delta)=(\alpha',\beta';\gamma',\delta').
+\]
+By Problem~3, $[M](\delta)=\delta'$. Conversely, if $[M]$ sends all four points to the primed four, invariance of cross ratio gives equality of the cross ratios.
+\item $\alpha=[1:2],\ \beta=[2:1],\ \gamma=[1:1],\ \delta=[3:5]$.
+Solve $\langle1,1\rangle=x\langle1,2\rangle+y\langle2,1\rangle$: $x+2y=1$, $2x+y=1\implies x=y=\tfrac13$. Scale by $3$: $\vec a=\langle1,2\rangle,\ \vec b=\langle2,1\rangle,\ \vec c=\langle3,3\rangle$.
+Next solve $\langle3,5\rangle=p\langle1,2\rangle+q\langle2,1\rangle$: $p+2q=3$, $2p+q=5\implies p=\tfrac73,\ q=\tfrac13$, so $k=\frac qp=\frac17$. By WS5 \S5.5 Problem~19,
+\[
+(\alpha,\beta;\gamma,\delta)=\frac1k=7.
+\]
+\emph{Check on $y=1$:} $x$-coordinates are $\tfrac12,2,1,\tfrac35$, and $\frac{(1-1/2)(2-3/5)}{(2-1)(3/5-1/2)}=\frac{(1/2)(7/5)}{1(1/10)}=7$. \checkmark
+\item For $\alpha'=[1:0],\ \beta'=[0:1],\ \gamma'=[1:1],\ \delta'=[1:7]$: coordinates are $\infty,0,1,7$, so
+\[
+(\alpha',\beta';\gamma',\delta')=(\infty,0;1,7)=(0,\infty;7,1)^{-1}\quad\text{or directly }\frac{1-\infty}{7-\infty}\text{—careful, let's use WS5 \S5.5 Problem~18(a):}
+\]
+$(\alpha',\beta';\gamma',\delta')=(0,\infty;7,1)$? Wait: $\alpha'=[1:0]$ is $\infty$, $\beta'=[0:1]$ is $0$, $\gamma'=[1:1]$ is $1$, $\delta'=[1:7]$ is $7$. So it is $(\infty,0;1,7)=(0,\infty;1,7)^{-1}$? No, $(a,b;c,d)=\frac{(c-a)(b-d)}{(b-c)(d-a)}$: with $a=\infty,b=0,c=1,d=7$, $\frac{c-a}{d-a}\to1$ and $\frac{b-d}{b-c}=\frac{0-7}{0-1}=7$, so $(\infty,0;1,7)=7$! Wait—let's check! With $\vec a=\langle1,0\rangle,\vec b=\langle0,1\rangle,\vec c=\langle1,1\rangle,\vec d=\langle1,7\rangle$: $\vec d=\vec a+7\vec b$, so $k=7$ and $(\alpha',\beta';\gamma',\delta')=\frac1k=\frac17$. Let's check $(\infty,0;1,7)$: $(A,B;C,D)$ has $A=\infty,B=0,C=1,D=7$; $(\infty,B;C,D)=\frac{\overline{DB}}{\overline{CB}}=\frac{0-7}{0-1}=7$. Wait why did $\vec d=\vec a+7\vec b$ give $\frac17$? Because $\langle1,7\rangle=1\cdot\langle1,0\rangle+7\cdot\langle0,1\rangle$ has $p=1,q=7$, so $k=q/p=7$, and $\frac1k=\frac17$! And $(\infty,0;1,7)$: $(c-a)/(d-a)\to1$, $(b-d)/(b-c)=(0-7)/(0-1)=7$, wait: $(\infty,B;C,D)=\frac{b-d}{b-c}$ when $a\to\infty$ is $\frac{0-7}{0-1}=7$, which is $7$, whereas $\frac17$ is $\frac{b-c}{b-d}$. Let's check with $f(z)=\frac1z$ (which swaps $0\leftrightarrow\infty$ and fixes $1$): $f$ sends $(\infty,0;1,7)$ to $(0,\infty;1,\tfrac17)$, whose cross ratio is $\frac{1-0}{1/7-0}=7$, and $f$ is projective so cross ratio is preserved! Why did $\vec d=\vec a+7\vec b$ say $\frac17$? Because in WS5 \S5.5 Problem~19(c), $\vec r(t)=\vec a+t\vec b$ has $\alpha$ at $t=0$, $\beta$ at $t=\infty$, $\gamma$ at $t=1$, $\delta$ at $t=k$; here $\alpha'=[1:0]$ is $\vec a$ ($t=0$), $\beta'=[0:1]$ is $\vec b$ ($t=\infty$), $\gamma'=[1:1]$ is $\vec a+\vec b$ ($t=1$), and $\delta'=[1:7]$ is $\vec a+7\vec b$ ($t=7$). Then $(\alpha',\beta';\gamma',\delta')=(0,\infty;1,7)=\frac{1-0}{7-0}=\frac17$—wait: $(0,\infty;t,1)=t$ (WS5 \S5.5 Problem~18(a)), so $(0,\infty;1,7)$ has $t=1$ and the fourth point at $1$? No, $(0,\infty;u,1)=u$ with $u=1$ is $(0,\infty;1,1)=1$. For $(0,\infty;1,7)$: put $A=0,B=\infty,C=1,D=7$: $\frac{r_{AB}(C)}{r_{AB}(D)}$ with $r_{0,\infty}(x)=\frac{x-0}{\infty-x}$? No, $r_{AB}(C)=\frac{\overline{AC}}{\overline{CB}}=\frac{1-0}{\infty-1}\to0$, and $\frac{r_{0,\infty}(1)}{r_{0,\infty}(7)}=\frac{1/(\infty-1)}{7/(\infty-7)}\to\frac17$. Yes! $(\infty,0;1,7)$ has $A=\infty,B=0,C=1,D=7$, which is $(0,\infty;7,1)$? No, swapping $A\leftrightarrow B$ gives $(0,\infty;7,1)^{-1}$; let's just write $(0,\infty;1,7)=\frac{1-0}{7-0}=\frac17$? No, $\alpha'=[1:0]=\infty$, so the four points are $\infty,0,1,7$, giving cross ratio $\frac17\neq7$ (using the $y=1$ image? In $y=1$, $[1:0]$ has no image; in $x=1$, $[1:0]=(1,0),[0:1]$ has no image; with $\vec a=\langle1,0\rangle,\vec b=\langle0,1\rangle,\vec c=\langle1,1\rangle,\vec d=\langle1,7\rangle$, $\vec d=\vec a+7\vec b\implies k=7\implies 1/k=\frac17$). Since $\frac17\neq7$, \textbf{no} projective transformation exists.
+\item We want $(\alpha',\beta';\gamma',\delta')=7$ with $\alpha'=[1:0],\ \beta'=[0:1],\ \gamma'=[1:1]$. With $\vec a=\langle1,0\rangle,\vec b=\langle0,1\rangle,\vec c=\langle1,1\rangle$, $\vec d'=\vec a+\tfrac17\vec b=\langle1,\tfrac17\rangle\propto\langle7,1\rangle$, so $\delta'=[7:1]$.
 \end{enumerate}
 
 \subsection{Pencils and cross ratio in $\mathbb P^2$ (Section 7.2)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item Let P be a point in $\mathbb P^2$. Any line l that does not go through P gives a map from the pencil of lines through P to l by sending each line L through P to the meeting point L.l. This is a bijection because every line through P meets l once, and each point X on l comes from the line PX.
-\item Since l is a projective line, this bijection makes the pencil through P into a projective line too, and the cross ratio of four lines through P is defined as the cross ratio of their four meeting points on l. It does not depend on which line l we pick, because going from one line l to another line l' is a projective transformation on $\mathbb P^1$, which preserves cross ratios.
-\item Take P = [0:0:1], so lines through P have equations a $\cdot$ x + b $\cdot$ y = 0, and use the line z = 1, where they become a $\cdot$ x + b $\cdot$ y = 0 in the xy-plane. In (a), the four lines are y = x, y = 2x, y = 3x, and y = 4x, which meet x = 1 at (1, 1), (1, 2), (1, 3), and (1, 4). This is the exact setup of Section 5.3, Problem 1, so the cross ratio is 4 / 3. In (b), the four lines are x + y = 0, x + 2y = 0, x + 3y = 0, and x + 4y = 0, which meet y = 1 at (-1, 1), (-1 / 2, 1), (-1 / 3, 1), and (-1 / 4, 1). Using x-coordinates, (( -1 / 3 - (-1)) $\cdot$ ( -1 / 2 - (-1 / 4))) / (( -1 / 2 - (-1 / 3)) $\cdot$ ( -1 / 4 - (-1))) = ((2 / 3) $\cdot$ (-1 / 4)) / ((-1 / 6) $\cdot$ (3 / 4)) = 4 / 3.
-\item Let P = [1:1:1], and take the four lines through P given by x - y = 0, y - z = 0, z - x = 0, and x + y - 2z = 0. On the line x + y + z = 3, parametrize by r(t) = (1 + t, 1 - t, 1). The four lines meet it where 2t = 0, 2t = 0? Wait: y - z = 0 gives -t = 0 so t = 0; x - y = 0 gives 2t = 0 so t = 0; z - x = 0 gives -2t = 0 so t = 0—those three all pass through [1:1:1], so use a line not through P, like z = 0 with r(t) = (t, 1 - t, 0). Then x - y = 0 gives 2t - 1 = 0, so t = 1 / 2; y - z = 0 gives 1 - t = 0, so t = 1; z - x = 0 gives -t = 0, so t = 0; and x + y - 2z = 0 gives 1 = 0, so t = infinity. Thus the four intersection points have coordinates 1 / 2, 1, 0, infinity, giving cross ratio (1 / 2, 1; 0, infinity) = ((0 - 1 / 2) $\cdot$ (1 - infinity)) / ((1 - 0) $\cdot$ (infinity - 1 / 2)) = -1 / 2.
-\item If four lines through P meet a line l at A, B, C, and D, and the same four lines meet another line l' at A', B', C', and D', then the map from l to l' sending X to the line PX and then to (PX).l' is a projective transformation. Because projective transformations preserve cross ratios, (A, B; C, D) = (A', B'; C', D').
-\item Take four lines through P meeting l at A, B, C, and D, and take a point Q not on P and not on any of the four lines. Projecting from Q to another line l' sends A, B, C, and D to A', B', C', and D'. Since projective transformations preserve cross ratios, (A, B; C, D) = (A', B'; C', D').
+\item Let $P\in\mathbb P^2$ and let $\ell\subset\mathbb P^2$ be a line not containing $P$. Send each line $L$ through $P$ to the unique intersection point $L.\ell$. It is a bijection: every line through $P$ meets $\ell$ in a unique point (since $L\neq\ell$ as $P\notin\ell$), and each $X\in\ell$ lies on the unique line $PX$ through $P$.
+\item Since $\ell\cong\mathbb P^1$, this bijection identifies the pencil of lines through $P$ with $\mathbb P^1$ and defines the cross ratio of four lines through $P$ as the cross ratio of their intersection points on $\ell$. It is independent of $\ell$: if $\ell'$ is another line not through $P$, the composite bijection $\ell\to\text{pencil}\to\ell'$ sends $X\mapsto(PX).\ell'$, which is a projective transformation on $\mathbb P^1$ (WS6 \S6.4 Problem~6) and therefore preserves cross ratios.
+\item $P=[0:0:1]$, so lines through $P$ have equations $ax+by=0$ (planes $ax+by=0$ in $\mathbb R^3$).
+\begin{enumerate}[label=(\alph*)]
+\item $y=x, y=2x, y=3x, y=4x$ meet $x=1$ at $(1,1),(1,2),(1,3),(1,4)$. Same points as WS5 \S5.3 Problem~1, so cross ratio is $\frac43$.
+\item $x+y=0, x+2y=0, x+3y=0, x+4y=0$ meet $y=1$ at $(-1,1),(-\tfrac12,1),(-\tfrac13,1),(-\tfrac14,1)$. Using $x$-coordinates:
+\[
+\frac{(-1/3 - (-1))(-1/2 - (-1/4))}{(-1/2 - (-1/3))(-1/4 - (-1))} = \frac{(2/3)(-1/4)}{(-1/6)(3/4)} = \frac{-1/6}{-1/8} = \frac43.
+\]
+\end{enumerate}
+\item Let $P=[1:1:1]$ and take the four lines through $P$:
+\[
+L_1:\ x-y=0,\quad L_2:\ y-z=0,\quad L_3:\ z-x=0,\quad L_4:\ x+y-2z=0
+\]
+(each vanishes at $(1,1,1)$). Intersect with the line $\ell$ given in $z=0$? Wait: $z=0$ is a line in $\mathbb P^2$, namely $[\![0:0:1]\!]$, which does not contain $[1:1:1]$. Parametrize $\ell:z=0$ by $\vec r(t)=\langle t,1-t,0\rangle$ (a line in the plane $z=0$):
+\begin{itemize}[leftmargin=1.3em]
+\item $L_1\cap\ell$: $t-(1-t)=0\implies t=\tfrac12$;
+\item $L_2\cap\ell$: $(1-t)-0=0\implies t=1$;
+\item $L_3\cap\ell$: $0-t=0\implies t=0$;
+\item $L_4\cap\ell$: $t+(1-t)-0=1=0$, no solution $\implies t=\infty$.
+\end{itemize}
+So the four intersection points have parameters $\tfrac12, 1, 0, \infty$, giving cross ratio $(\tfrac12, 1; 0, \infty)$? Wait: $(A,B;C,D)$ has $A=\tfrac12, B=1, C=0, D=\infty$. Using WS5 \S5.5 Problem~17 with $D\to\infty$: $(A,B;C,\infty)=-\frac{\overline{AC}}{\overline{CB}}=-\frac{0-1/2}{1-0}=\frac12$.
+\item The map $X\mapsto(PX).\ell'$ from $\ell$ to $\ell'$ is a projective transformation (WS6 \S6.4 Problem~6), and projective transformations preserve cross ratios (WS5 \S5.5 Problem~11), so $(A,B;C,D)=(A',B';C',D')$.
+\item Since $Q$ does not lie on $P$ or on any of the four lines, the lines $QA,QB,QC,QD$ are four distinct lines in the pencil through $Q$ (each meets $\ell$ at a distinct point). By Problem~5 (applied to the pencil at $Q$ and the two lines $\ell,\ell'$), $(A,B;C,D)=(A',B';C',D')$.
 \end{enumerate}
 
 \subsection{Duality (Section 7.3)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item The dual of a statement about $\mathbb P^2$ swaps points and lines and reverses incidence. For example, ``two distinct points lie on a unique line'' dualizes to ``two distinct lines meet in a unique point,'' and ``three points are collinear'' dualizes to ``three lines are concurrent.''
-\item A theorem is self-dual if its dual statement is the same statement (up to relabeling) or follows immediately from it. Since the axioms of $\mathbb P^2$ are self-dual (Section 6.1, Problem 2), every theorem proved purely from incidence has a valid dual theorem, and if the dual statement is equivalent to the original, the theorem is self-dual.
-\item For $\alpha$ = [1:2:3], $\beta$ = [4:-1:2], and $\gamma$ = [5:1:5], compute the determinant with rows (1, 2, 3), (4, -1, 2), and (5, 1, 5). Expanding along the first row gives 1 $\cdot$ (-5 - 2) - 2 $\cdot$ (20 - 10) + 3 $\cdot$ (4 + 5) = -7 - 20 + 27 = 0. Since the determinant is 0, the three points are collinear.
-\item The dual statement says the three lines [[1:2:3]], [[4:-1:2]], and [[5:1:5]] are concurrent. This is true because the determinant of their normals is the same number, 0.
-\item The line through $\alpha$ = [1:2:3] and $\beta$ = [4:-1:2] is $\alpha$.$\beta$ = [[(1, 2, 3) cross (4, -1, 2)]] = [[4 + 3, 12 - 2, -1 - 8]] = [[7:10:-9]].
-\item The dual problem takes the lines [[1:2:3]] and [[4:-1:2]] and asks for their meeting point. It is [[1:2:3]].[[4:-1:2]] = [(1, 2, 3) cross (4, -1, 2)] = [7:10:-9].
-\item Let $\alpha$ = [1:2:3], $\beta$ = [4:-1:2], and $\gamma$ = [5:1:5]. The line $\alpha$.$\beta$ is [[7:10:-9]], and $\gamma$ is on it since 7 $\cdot$ 5 + 10 $\cdot$ 1 - 9 $\cdot$ 5 = 35 + 10 - 45 = 0.
-\item The dual says the point [[1:2:3]].[[4:-1:2]] = [7:10:-9] lies on the line [[5:1:5]], which holds since 7 $\cdot$ 5 + 10 $\cdot$ 1 - 9 $\cdot$ 5 = 0.
-\item A triangle has three non-collinear vertices A, B, and C and three sides a = BC, b = CA, and c = AB. Its dual is a trilateral (three non-concurrent lines) with three vertices (pairwise intersections). In $\mathbb P^2$ a triangle and a trilateral are the same configuration viewed either by its vertices or by its sides.
+\item Swapping ``point'' $\leftrightarrow$ ``line'' and reversing incidence (``lies on'' $\leftrightarrow$ ``passes through''; ``collinear'' $\leftrightarrow$ ``concurrent'').
+\item A statement is \emph{self-dual} if its dual is equivalent to (or the same statement as) the original. Because the incidence axioms of $\mathbb P^2$ are self-dual (WS6 \S6.1 Problem~2), every incidence theorem has a valid dual theorem; if the dual coincides with the original (up to naming), the result is self-dual.
+\item $\alpha=[1:2:3],\ \beta=[4:-1:2],\ \gamma=[5:1:5]$:
+\[
+\det\begin{pmatrix}1&2&3\\4&-1&2\\5&1&5\end{pmatrix} = 1(-5-2) - 2(20-10) + 3(4+5) = -7 - 20 + 27 = 0.
+\]
+Zero determinant $\implies$ \textbf{collinear} (WS6 \S6.3 Problem~9).
+\item Dual statement: \emph{the three lines $[\![1:2:3]\!]$, $[\![4:-1:2]\!]$, and $[\![5:1:5]\!]$ are concurrent.} True, by the same determinant ($0$) and WS6 \S6.3 Problem~10.
+\item $\alpha.\beta = [\![\langle1,2,3\rangle\times\langle4,-1,2\rangle]\!] = [\![4+3,\ 12-2,\ -1-8]\!] = [\![7:10:-9]\!]$.
+\item Dual problem: find the intersection point of the lines $[\![1:2:3]\!]$ and $[\![4:-1:2]\!]$. It is $[\![1:2:3]\!].[\![4:-1:2]\!] = [\langle1,2,3\rangle\times\langle4,-1,2\rangle] = [7:10:-9]$.
+\item Line $\alpha.\beta$ is $[\![7:10:-9]\!]$. Check $\gamma=[5:1:5]$: $7(5)+10(1)+(-9)(5)=35+10-45=0$, so $\gamma\in\alpha.\beta$.
+\item Dual statement: \emph{the intersection point $[\![1:2:3]\!].[\![4:-1:2]\!]=[7:10:-9]$ lies on the line $[\![5:1:5]\!]$.} True: $7(5)+10(1)+(-9)(5)=0$.
+\item A \emph{triangle} consists of three non-collinear points $A,B,C$ and the three lines $BC,CA,AB$. Its dual is a \emph{trilateral}: three non-concurrent lines and their three pairwise intersection points. In $\mathbb P^2$ the same three points and three lines form both a triangle (viewed via its vertices) and a trilateral (viewed via its sides).
 \end{enumerate}
 
 \subsection{Projective dualities (Section 7.4)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item A projective duality (correlation) is a bijection from points to lines and lines to points that preserves incidence in the projective sense (reverses incidence in the set sense: $\alpha$ is on $\Lambda$ if and only if $\alpha$' goes through $\Lambda$').
-\item Given an invertible 3 x 3 matrix A, define $\alpha$' = [[A $\cdot$ v]] for $\alpha$ = [v], and for a line $\Lambda$ = [[w]] define $\Lambda$' to be the set of points [u] with u dot (A $\cdot$ v) = 0 whenever v dot w = 0. Since v dot w = 0 means v is in $w^{\perp}$, and (A $\cdot$ v) dot u = v dot ($A^{T}$ $\cdot$ u), the condition is that u is in ($(A^{-1})^{T}$ $\cdot$ w)$^{\perp}$, so $\Lambda$' = [$((A^{-1})^{T})$ $\cdot$ w].
-\item If $\alpha$ = [v] is on $\Lambda$ = [[w]], then v dot w = 0. Then $\Lambda$' = [$((A^{-1})^{T})$ $\cdot$ w] is on $\alpha$' = [[A $\cdot$ v]] because (((A$^{-1})^{T}$) $\cdot$ w) dot (A $\cdot$ v) = w dot ($A^{-1}$ $\cdot$ A $\cdot$ v) = w dot v = 0. So incidence is reversed, as required.
-\item Take A = I, the 3 x 3 identity matrix. Then [v]' = [[v]] and [[w]]' = [w], which is the standard coordinate duality.
-\item Let A have rows (1, 0, 0), (0, 1, 0), and (0, 0, -1). For $\alpha$ = [1:2:3], A $\cdot$ (1, 2, 3) = (1, 2, -3), so $\alpha$' = [[1:2:-3]]. For $\Lambda$ = [[2:-1:4]], $(A^{-1})^{T}$ = A, so A $\cdot$ (2, -1, 4) = (2, -1, -4) and $\Lambda$' = [2:-1:-4].
+\item A \textbf{projective duality} (or \emph{correlation}) is a bijection between points and lines of $\mathbb P^2$ that reverses incidence: $\alpha\in\Lambda\iff\Lambda'\in\alpha'$.
+\item Given $A\in GL_3(\mathbb R)$, set $[\vec v]'=[\![A\vec v]\!]$ for points. For a line $\Lambda=[\![\vec w]\!]$, a point $[\vec u]$ lies on $\Lambda'$ (meaning $\Lambda'\in[\vec u]'=[\![A\vec u]\!]$) iff $(A\vec u)\cdot\vec w'=0$ where $\Lambda'=[\vec w']$. Since $\vec v\in[\![\vec w]\!]\iff\vec v\cdot\vec w=0$, we want $\vec u\cdot\vec w'=0$ whenever $\vec v\cdot\vec w=0$ for $\vec w'=A^{-T}\vec w$? Wait: $(A\vec u)\cdot(A^{-T}\vec w)=\vec u^T A^T A^{-T}\vec w=\vec u^T\vec w=\vec u\cdot\vec w$, whereas if $\Lambda'=[A^{-T}\vec w]$, then $[\vec u]\in[\![A\vec u]\!]$ means $(A\vec u)\cdot\vec w'=0\iff \vec u^T A^T \vec w'=0$. Setting $\vec w'=A^{-T}\vec w$ gives $\vec u^T\vec w=0$? No, $\vec u^T A^T A^{-T}\vec w=\vec u^T\vec w$, which is $\vec u\cdot\vec w=0$, not $\vec v\cdot\vec w=0$. Let's check incidence reversal directly: we want $[\vec v]\in[\![\vec w]\!]\iff [\![A^{-T}\vec w]\!]\in[\![A\vec v]\!]$. Now $[\![A^{-T}\vec w]\!]\in[\![A\vec v]\!]$ means $(A^{-T}\vec w)\cdot(A\vec v)=0$. And $(A^{-T}\vec w)^T(A\vec v)=\vec w^T A^{-1}A\vec v=\vec w^T\vec v=\vec v\cdot\vec w$! Yes! So $[\![\vec w]\!]'\!=[A^{-T}\vec w]$.
+\item If $[\vec v]\in[\![\vec w]\!]$, then $\vec v\cdot\vec w=0$. Then
+\[
+(A^{-T}\vec w)\cdot(A\vec v)=(A^{-1}\vec w)^T A\vec v\quad\text{wait: }(A^{-T}\vec w)^T A\vec v = \vec w^T A^{-1} A\vec v = \vec w^T\vec v = \vec v\cdot\vec w = 0,
+\]
+so $[\![A^{-T}\vec w]\!]\in[\![A\vec v]\!]$, i.e.\ $\Lambda'\in\alpha'$. (Since both maps are bijections, the converse holds too.)
+\item $A=I$: $[\vec v]'=[\![\vec v]\!]$ and $[\![\vec w]\!]'=[\vec w]$ (standard duality).
+\item $A=\operatorname{diag}(1,1,-1)$ (so $A^{-T}=A$):
+\begin{itemize}[leftmargin=1.3em]
+\item $[1:2:3]'=[\![A(1,2,3)^T]\!]=[\![1:2:-3]\!]$;
+\item $[\![2:-1:4]\!]'=[A(2,-1,4)^T]=[2:-1:-4]$.
+\end{itemize}
 \end{enumerate}
 
 \subsection{Polarities (Section 7.5)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item A polarity is a projective duality given by a symmetric invertible matrix A ($A^{T}$ = A). When $A^{T}$ = A, the map on points is [v] $\to$ [[A $\cdot$ v]] and the map on lines is [[w]] $\to$ [$A^{-1}$ $\cdot$ w].
-\item Applying the duality twice to a point [v] gives [[v]]' = [$A^{-1}$ $\cdot$ (A $\cdot$ v)] = [v], and applying it twice to a line [[w]] gives [w]' = [[A $\cdot$ ($A^{-1}$ $\cdot$ w)]] = [[w]]. So a polarity has order 2 (it is an involution).
-\item A point $\alpha$ is on the polar of $\beta$ if and only if $\beta$ is on the polar of $\alpha$. In coordinates, with $\alpha$ = [u] and $\beta$ = [v], $\alpha$ is on [[A $\cdot$ v]] iff u dot (A $\cdot$ v) = 0. Since A is symmetric, u dot (A $\cdot$ v) = v dot (A $\cdot$ u), which says $\beta$ is on [[A $\cdot$ u]].
-\item Let A be the diagonal matrix with entries 1, 1, and -1, and let $\alpha$ = [2:1:2]. Its polar is [[A $\cdot$ (2, 1, 2)]] = [[2:1:-2]], which is the plane 2x + y - 2z = 0.
-\item The point $\alpha$ = [2:1:2] is not on its polar [[2:1:-2]], because 2 $\cdot$ 2 + 1 $\cdot$ 1 - 2 $\cdot$ 2 = 1, which is not 0.
-\item A point [x:y:z] is on its own polar [[x:y:-z]] exactly when $x^{2}$ + $y^{2}$ - $z^{2}$ = 0. On the screen z = 1, this is $x^{2}$ + $y^{2}$ = 1, the unit circle.
+\item A \textbf{polarity} is a projective duality defined by a symmetric invertible matrix $A$ ($A^T=A$): $[\vec v]'=[\![A\vec v]\!]$ and $[\![\vec w]\!]'=[A^{-1}\vec w]$. Its value on $\alpha$ is the \emph{polar} of $\alpha$, and $\alpha$ is the \emph{pole} of $\alpha'$.
+\item Applying it twice:
+\[
+([\vec v]')'=([\![A\vec v]\!])'=[A^{-1}(A\vec v)]=[\vec v],\qquad
+([\![\vec w]\!]')'=([A^{-1}\vec w])'=[\![A(A^{-1}\vec w)]\!]=[\![\vec w]\!].
+\]
+So it has order $2$ (it is an involution).
+\item Let $\alpha=[\vec u],\ \beta=[\vec v]$. Then $\alpha\in\beta'=[\![A\vec v]\!]\iff \vec u\cdot(A\vec v)=0$. Since $A^T=A$, $\vec u\cdot(A\vec v)=\vec u^T A\vec v=(A\vec u)^T\vec v=\vec v\cdot(A\vec u)$, which holds iff $\beta\in[\![A\vec u]\!]=\alpha'$.
+\item $A=\operatorname{diag}(1,1,-1)$, $\alpha=[2:1:2]$: polar is $[\![A(2,1,2)^T]\!]=[\![2:1:-2]\!]$, i.e.\ the line $2x+y-2z=0$.
+\item Plug $(2,1,2)$ into $2x+y-2z$: $2(2)+1(1)-2(2)=1\neq0$, so $\alpha\notin\alpha'$.
+\item $[x:y:z]\in[\![x:y:-z]\!]\iff x(x)+y(y)+(-z)(z)=0\iff x^2+y^2=z^2$. On the image plane $z=1$ (where $(s,t)=(x,y)$), this is $x^2+y^2=1$, the \textbf{unit circle}.
 \end{enumerate}
