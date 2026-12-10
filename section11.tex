@@ -1,45 +1,79 @@
 \section{Worksheet 6: the projective plane}
 
-\noindent Facts used throughout this section:
-\begin{itemize}[leftmargin=1.3em]
-  \item The projective plane $\mathbb P^2$ is the same story as Worksheet 5, one dimension up. Its points are lines through O in $\mathbb R^3$, and its lines are planes through O in $\mathbb R^3$. Screens are planes that miss O.
-  \item A point [a:b:c] is the line through O and (a, b, c), and scaling does not matter.
-  \item A line [[a:b:c]] is the plane ax + by + cz = 0, and the three numbers are its normal vector.
-  \item The ``on'' test says point [v] is on line [[w]] exactly when v dot w = 0.
-  \item The line through two points is [v].[w] = [[v cross w]], and the meeting point of two lines is [[v]].[[w]] = [v cross w]. In this dot notation, $\alpha$.$\beta$ is the line through two points and $\Lambda$.$\Gamma$ is the point where two lines meet.
-  \item Three points are collinear, or three lines are concurrent, exactly when the 3 x 3 determinant of their three vectors is 0.
-  \item The line at infinity of a screen is the plane through O parallel to it. For z = 1 it is [[0:0:1]].
-  \item A projective transformation in the passive view is the change of coordinates between two screens, where x = ($a_{1}$ $\cdot$ s + $b_{1}$ $\cdot$ t + $c_{1}$) / ($a_{3}$ $\cdot$ s + $b_{3}$ $\cdot$ t + $c_{3}$) and y = ($a_{2}$ $\cdot$ s + $b_{2}$ $\cdot$ t + $c_{2}$) / ($a_{3}$ $\cdot$ s + $b_{3}$ $\cdot$ t + $c_{3}$).
-  \item A projective transformation in the active view is [M][v] = [Mv] for an invertible 3 x 3 matrix M.
-  \item The four-point theorem says that if no three points are collinear in either set, there is exactly one projective transformation sending four given points to four given points.
-  \item Finally, $PGL_3(\mathbb R)$ is the group of invertible 3 x 3 matrices up to scaling.
-\end{itemize}
+Notation: projective points $[a:b:c]$ (lines through $O$ in $\mathbb R^3$), projective lines $[\![a:b:c]\!]$ (the plane $ax+by+cz=0$), $\alpha.\beta$ for the line through two points and $\Lambda.\Gamma$ for the intersection of two lines.
 
 \subsection{Basic definitions (Section 6.1)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item I replaced ``point'' with ``line through O'' and ``line'' with ``plane through O,'' so each statement becomes ordinary linear algebra, and all six are true. In (a), every line through O is in infinitely many planes through O, because the normals perpendicular to its direction v fill a 2D space. In (b), for every plane through O there is a line through O not in it, namely the normal line. In (c), two different lines through O are in exactly one plane through O, because two independent vectors span one 2D subspace. In (d), every plane through O contains infinitely many lines through O, one for each direction in it. In (e), for every line through O there is a plane through O that does not contain it, namely the perpendicular plane. In (f), two different planes through O meet in exactly one line through O, since the dimension is 2 + 2 - 3 = 1. Statement (f) says two projective lines always meet, so there are no parallel lines in $\mathbb P^2$.
-\item Swapping point and line pairs (a) with (d), (b) with (e), and (c) with (f), so the list is closed under duality.
-\item In symbols, (a) says that for every $\alpha$ there are infinitely many $\Lambda$ with $\alpha$ in $\Lambda$, and (d) says that for every $\Lambda$ there are infinitely many $\alpha$ in $\Lambda$. Next, (b) says that for every $\Lambda$ there is an $\alpha$ not in $\Lambda$, and (e) says that for every $\alpha$ there is a $\Lambda$ not containing $\alpha$. Then (c) says that for all $\alpha$ not equal to $\beta$ there is a unique $\Lambda$ containing both, and (f) says that for all $\Lambda$ not equal to $\Gamma$ there is a unique $\alpha$ in both. The dot notation is self-dual too, since $\Lambda$ = $\alpha$.$\beta$ and $\alpha$ = $\Lambda$.$\Gamma$.
+\item Translations into $\mathbb R^3$:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Every line through $O$ lies in infinitely many planes through $O$.} True: a plane through $O$ containing the line $\operatorname{span}\vec v$ is determined by a normal $\vec n\perp\vec v$, and the normals perpendicular to $\vec v$ form a 2D space containing infinitely many different directions.
+\item \emph{For every plane $\Lambda$ through $O$ there is a line through $O$ not in $\Lambda$.} True: the normal line of $\Lambda$.
+\item \emph{Two distinct lines through $O$ lie in a unique plane through $O$.} True: their direction vectors are independent and span a unique 2D subspace.
+\item \emph{Every plane through $O$ contains infinitely many lines through $O$.} True: one for each direction in the plane.
+\item \emph{For every line $\alpha$ through $O$ there is a plane through $O$ not containing it.} True: the plane perpendicular to $\alpha$.
+\item \emph{Two distinct planes through $O$ meet in a unique line through $O$.} True: $\dim(\Lambda\cap\Gamma)=2+2-\dim(\Lambda+\Gamma)=4-3=1$.
+\end{enumerate}
+In particular (f) says two projective lines always meet: \textbf{there are no parallel lines in $\mathbb P^2$}.
+\item The dual of (a) is (d), of (b) is (e), of (c) is (f), and vice versa. So this list is closed under duality.
+\item In symbols:
+\begin{align*}
+&\text{(a)}\ \forall\alpha:\ \#\{\Lambda:\alpha\in\Lambda\}=\infty
+&&\text{(d)}\ \forall\Lambda:\ \#\{\alpha:\alpha\in\Lambda\}=\infty\\
+&\text{(b)}\ \forall\Lambda\ \exists\alpha:\ \alpha\notin\Lambda
+&&\text{(e)}\ \forall\alpha\ \exists\Lambda:\ \Lambda\not\ni\alpha\\
+&\text{(c)}\ \forall\alpha\ne\beta\ \exists!\,\Lambda:\ \alpha,\beta\in\Lambda\ \ (\Lambda=\alpha.\beta)
+&&\text{(f)}\ \forall\Lambda\ne\Gamma\ \exists!\,\alpha:\ \alpha\in\Lambda,\Gamma\ \ (\alpha=\Lambda.\Gamma)
+\end{align*}
+Written this way, the duality is just ``swap the roles of the two sides of $\in$,'' and the dot notation is self-dual: $\alpha.\beta$ and $\Lambda.\Gamma$.
 \end{enumerate}
 
 \subsection{Image planes (Section 6.2)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item Let P be a plane that misses O. In (a), a line through O meets P in at most one point, because two points would put the whole line, including O, in P. In (b), a plane through O meets P in a line, or not at all if it is parallel. In (c), exactly one projective line has no image, which is the plane $\Lambda_{\infty}$ through O parallel to P, called the line at infinity. In (d), the projective points with no image are the lines through O inside $\Lambda_{\infty}$, and there are infinitely many, a whole projective line of them.
-\item If $\Lambda$ is n dot x = 0, then the screen n dot x = 1 is parallel to it, so $\Lambda$ is at infinity for that screen. It is not unique, since n dot x = d works for every d not equal to 0.
-\item If $\alpha$ is spanned by v, take any nonzero n perpendicular to v and use the screen n dot x = 1. The screen is parallel to $\alpha$, so $\alpha$ is at infinity. It is not unique, because there are many choices of n and d.
-\item A point being at infinity does not force every line through it to be at infinity. If $\alpha$ is in $\Lambda_{\infty}$, other lines through $\alpha$ still have images, which are the lines in P with direction $\alpha$. They are all parallel and ``meet at'' $\alpha$, and only $\Lambda_{\infty}$ itself is at infinity.
-\item If two different points $\alpha$ and $\beta$ are both at infinity, then the line through them is at infinity, because the one plane containing both is $\Lambda_{\infty}$.
-\item To parametrize 3x - 2y + 12z = 6, I need a point on the plane and two directions whose dot product with (3, -2, 12) is 0. Three ways are (2, 0, 0) + s $\cdot$ (2, 3, 0) + t $\cdot$ (4, 0, -1), then (0, -3, 0) + s $\cdot$ (0, 6, 1) + t $\cdot$ (2, 3, 0), and (0, 0, 1 / 2) + s $\cdot$ (4, 0, -1) + t $\cdot$ (0, 6, 1).
-\item To go from (2, -5, 1) + s $\cdot$ (1, 0, 3) + t $\cdot$ (4, 5, -7) back to an equation, cross the two directions to get the normal n = (-15, 19, 5). Then -15 $\cdot$ (x - 2) + 19 $\cdot$ (y + 5) + 5 $\cdot$ (z - 1) = 0, which is 15x - 19y - 5z = 120.
-\item To find the image of [1:-2:3] in that plane, slide along $\lambda$ $\cdot$ (1, -2, 3), which gives 38 $\cdot$ $\lambda$ = 120, so $\lambda$ = 60 / 19 and A = (60 / 19, -120 / 19, 180 / 19). The y-equation -5 + 5t = -120 / 19 gives t = -5 / 19, and the x-equation gives s = 42 / 19, so (s, t) = (42 / 19, -5 / 19), and the z-equation agrees.
-\item The image of the same point in z = 1 comes from scaling by 1 / 3, so A = (1 / 3, -2 / 3, 1) and (s, t) = (1 / 3, -2 / 3).
-\item In y = 1 scale by -1 / 2 to get A = (-1 / 2, 1, -3 / 2), so (s, t) = (-1 / 2, -3 / 2) using r(s, t) = (s, 1, t).
-\item In x = 1 the first coordinate is already 1, so A = (1, -2, 3) and (s, t) = (-2, 3) using r(s, t) = (1, s, t).
-\item To find the image of the line x - 2y + 3z = 0 in the plane of Problem 7, put in x = 2 + s + 4t, y = -5 + 5t, and z = 1 + 3s - 7t, which gives 15 + 10s - 27t = 0. So in (a) the image is 10s - 27t = -15. In (b), the direction is (1, -2, 3) cross (-15, 19, 5) = (-67, -50, -11), and t = 0, s = -3 / 2 gives the point (1 / 2, -5, -7 / 2), so r(u) = (1 / 2, -5, -7 / 2) + u $\cdot$ (67, 50, 11).
-\item In z = 1 the same line becomes s - 2t = -3, with r(u) = (-3, 0, 1) + u $\cdot$ (2, 1, 0).
-\item In y = 1 it becomes s + 3t = 2, with r(u) = (2, 1, 0) + u $\cdot$ (-3, 0, 1).
+\item Fix an image plane $\mathcal P$ not through $O$.
+\begin{enumerate}[label=(\alph*)]
+\item A line through $O$ meets $\mathcal P$ in at most one point (if it met it twice, it would lie in $\mathcal P$, and then $O\in\mathcal P$).
+\item A plane through $O$ meets $\mathcal P$ in a line, or not at all if parallel (two non-parallel planes meet in a line).
+\item Exactly one projective line has no image: the plane $\Lambda_\infty$ through $O$ parallel to $\mathcal P$. This is the \emph{line at infinity} for $\mathcal P$.
+\item The projective points with no image are the lines through $O$ parallel to $\mathcal P$, i.e.\ the lines inside $\Lambda_\infty$. There are infinitely many, a whole projective line's worth.
+\end{enumerate}
+\item If $\Lambda=\{\vec n\cdot\vec x=0\}$, then $\mathcal P:\vec n\cdot\vec x=1$ is parallel to it, so $\Lambda$ is at infinity for $\mathcal P$. Not unique: $\vec n\cdot\vec x=d$ works for every $d\neq0$.
+\item If $\alpha=\operatorname{span}\vec v$, take any $\vec n\perp\vec v$, $\vec n\ne\vec0$, and $\mathcal P:\vec n\cdot\vec x=1$. Then $\alpha$ is parallel to $\mathcal P$. Not unique: lots of choices of $\vec n$ and of $d$.
+\item \textbf{No.} $\alpha$ at infinity means $\alpha\subset\Lambda_\infty$. Lines $\Lambda\ni\alpha$ other than $\Lambda_\infty$ still have images: they are the lines in $\mathcal P$ with direction $\alpha$. (In fact all those image lines are parallel and ``meet at'' $\alpha$.) Only $\Lambda_\infty$ itself is at infinity.
+\item \textbf{Yes.} $\alpha,\beta\subset\Lambda_\infty$ and are distinct, so the unique plane containing both is $\Lambda_\infty$.
+\item For $3x-2y+12z=6$ (normal $\langle3,-2,12\rangle$) I need a point and two independent vectors orthogonal to the normal:
+\begin{align*}
+\vec r(s,t)&=\langle2,0,0\rangle+s\langle2,3,0\rangle+t\langle4,0,-1\rangle,\\
+\vec r(s,t)&=\langle0,-3,0\rangle+s\langle0,6,1\rangle+t\langle2,3,0\rangle,\\
+\vec r(s,t)&=\langle0,0,\tfrac12\rangle+s\langle4,0,-1\rangle+t\langle0,6,1\rangle.
+\end{align*}
+(Each base point satisfies the equation and each direction has dot product $0$ with the normal.)
+\item $\vec n=\langle1,0,3\rangle\times\langle4,5,-7\rangle=\langle-15,\,19,\,5\rangle$. Point-normal form:
+\[
+-15(x-2)+19(y+5)+5(z-1)=0,
+\]
+and standard form $-15x+19y+5z=-120$, i.e.\ $15x-19y-5z=120$.
+\item $\alpha=\operatorname{span}\langle1,-2,3\rangle$. Plug $\lambda\langle1,-2,3\rangle$ into $15x-19y-5z=120$: $\lambda(15+38-15)=38\lambda=120$, $\lambda=\frac{60}{19}$.
+\begin{enumerate}[label=(\alph*)]
+\item Solving $\langle2,-5,1\rangle+s\langle1,0,3\rangle+t\langle4,5,-7\rangle=A$: the $y$-equation gives $-5+5t=-\frac{120}{19}$, so $t=-\frac5{19}$; the $x$-equation gives $s=\frac{60}{19}-2-4t=\frac{42}{19}$. So $(s,t)=\left(\frac{42}{19},-\frac5{19}\right)$ (and the $z$-equation checks: $1+\frac{126}{19}+\frac{35}{19}=\frac{180}{19}$).
+\item $A=\left(\frac{60}{19},-\frac{120}{19},\frac{180}{19}\right)$.
+\end{enumerate}
+\item $z=1$ with the standard parametrization $\vec r(s,t)=\langle0,0,1\rangle+s\langle1,0,0\rangle+t\langle0,1,0\rangle=(s,t,1)$. Scaling $\langle1,-2,3\rangle$ by $\tfrac13$: $A=\left(\tfrac13,-\tfrac23,1\right)$, $(s,t)=\left(\tfrac13,-\tfrac23\right)$.
+\item $y=1$ with $\vec r(s,t)=(s,1,t)$. Scale by $-\tfrac12$: $A=\left(-\tfrac12,1,-\tfrac32\right)$, $(s,t)=\left(-\tfrac12,-\tfrac32\right)$.
+\item $x=1$ with $\vec r(s,t)=(1,s,t)$. Scale by $1$: $A=(1,-2,3)$, $(s,t)=(-2,3)$.
+\item $\Lambda: x-2y+3z=0$ and $\mathcal P$ from Problem~7. Substituting $x=2+s+4t$, $y=-5+5t$, $z=1+3s-7t$:
+\[
+(2+s+4t)-2(-5+5t)+3(1+3s-7t)=15+10s-27t=0.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item $\ell:\ 10s-27t=-15$.
+\item Direction: $\langle1,-2,3\rangle\times\langle-15,19,5\rangle=\langle-67,-50,-11\rangle$. A point: $t=0$, $s=-\frac32$ gives $\left(\tfrac12,-5,-\tfrac72\right)$. So $\vec r(u)=\left\langle\tfrac12,-5,-\tfrac72\right\rangle+u\langle67,50,11\rangle$. (Check: moving $(\Delta s,\Delta t)=(27,10)$ along $\ell$ moves $27\langle1,0,3\rangle+10\langle4,5,-7\rangle=\langle67,50,11\rangle$ in space. \checkmark)
+\end{enumerate}
+\item $z=1$, $(s,t,1)$: $s-2t+3=0$.
+(a) $s-2t=-3$. (b) $\vec r(u)=\langle-3,0,1\rangle+u\langle2,1,0\rangle$.
+\item $y=1$, $(s,1,t)$: $s-2+3t=0$.
+(a) $s+3t=2$. (b) $\vec r(u)=\langle2,1,0\rangle+u\langle-3,0,1\rangle$.
 \end{enumerate}
 
 \subsection{Homogeneous coordinates for points and lines (Section 6.3)}
