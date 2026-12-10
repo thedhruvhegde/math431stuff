@@ -1,122 +1,70 @@
-\RequirePackage{fix-cm}
-\documentclass[letterpaper,11pt]{article}
+\section{Worksheet 7: cross ratio and duality}
 
-\usepackage[letterpaper,margin=1in,nohead,nofoot]{geometry}
-
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{textcomp}
-\DeclareUnicodeCharacter{2014}{\textemdash\allowbreak}
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{microtype}
-\microtypesetup{protrusion=false,expansion=false}
-\DisableLigatures{encoding=*,family=*}
-
-\AtBeginDocument{\fontsize{11bp}{14.55bp}\selectfont}
-\usepackage[document]{ragged2e}
-\setlength{\RaggedRightRightskip}{0pt plus 1fil}
-\setlength{\RaggedRightParindent}{0pt}
-\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
-\hyphenpenalty=10000
-\exhyphenpenalty=0
-\frenchspacing
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\setlength{\topskip}{11bp}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{9bp}
-
-\usepackage{enumitem}
-\setlist[itemize]{label=$\bullet$,leftmargin=36bp,labelwidth=18bp,labelsep=0pt,align=left,nosep}
-
-\RenewDocumentCommand{\section}{s m}{\par #2\par}
-\RenewDocumentCommand{\subsection}{s m}{\par #2\par}
-
-\pagestyle{empty}
-
-\AtBeginDocument{\catcode`\'=\active}
-{\catcode`\'=\active \gdef'{\ifmmode^\prime\else\textquotesingle\fi}}
-
-\begin{document}
-
-\section*{Section 12. Worksheet 7: Inversive Geometry}
-
-\subsection*{Important Concepts}
-
-\begin{itemize}
-  \item Inversion turns a circle inside out. Points near the center go far away, points far away come in close, and points on the circle stay put.
-  \item The harmonic conjugate of P relative to AB is the point P* with r\_AB(P*) = -r\_AB(P), so it has the same unsigned ratio but is on the other side of the inside/outside split. The star is part of the name of the point, not multiplication.
-  \item A harmonic set is four points with cross ratio (A, B; P, P*) = -1.
-  \item For inversion in a circle with center O and radius r, P* is on ray OP with |OP| * |OP*| = r\textasciicircum{}2. This is the same as saying P* is the harmonic conjugate of P relative to the diameter on line OP.
-  \item By convention, O and infinity swap with each other.
-  \item The inversive plane is the ordinary plane plus one point called infinity, and every line goes through infinity.
-  \item An involution is a map that undoes itself, so T(T(P)) = P.
-  \item The polar form is (r, theta) -> (a\textasciicircum{}2 / r, theta) for a circle of radius a centered at the origin.
-  \item The complex form is T(z) = z\_0 + a\textasciicircum{}2 / conj(z - z\_0) for center z\_0 and radius a, where conj means the complex conjugate.
-  \item The shrinking lemma says triangle OPQ is similar to triangle OQ*P*, with the order flipped.
-  \item Thales' theorem says that P is on the circle with diameter AB (with P not equal to A or B) exactly when angle APB = 90 degrees.
-  \item Finally, the main theorem says inversion sends the family of lines and circles to itself.
+\noindent Facts used throughout this section:
+\begin{itemize}[leftmargin=1.3em]
+  \item A projective transformation of $\mathbb P^1$ has the form f(t) = (a $\cdot$ t + b) / (c $\cdot$ t + d) with ad - bc not equal to 0, or in matrix form [M][v] = [Mv] for an invertible 2 x 2 matrix M.
+  \item Three points on $\mathbb P^1$ can be sent to any other three points by a unique projective transformation.
+  \item The cross ratio on $\mathbb P^1$ is preserved by every projective transformation, and four points on $\mathbb P^1$ have the same cross ratio as four other points if and only if a projective transformation sends the first four to the second four.
+  \item A pencil of lines through a point P in $\mathbb P^2$ is all lines through P, and it is a copy of $\mathbb P^1$, so a cross ratio of four lines in a pencil makes sense.
+  \item Duality in $\mathbb P^2$ swaps points and lines, swaps ``on'' with ``through,'' swaps collinear with concurrent, and sends [v] to [[v]] and [[w]] to [w].
+  \item A projective duality (correlation) sends points to lines and lines to points while reversing incidence: if $\alpha$ is on $\Lambda$, then $\alpha$' goes through $\Lambda$'. In matrix form it is [A][v] = [[A $\cdot$ v]] or [[$(A^{-1})^{T}$ $\cdot$ w]].
+  \item A polarity is a duality with $A^{T}$ = A (up to scale). The point $\alpha$ is the pole of line $\alpha$', and $\Lambda$ is the polar of point $\Lambda$'.
 \end{itemize}
 
-\subsection*{12.1 Harmonic Conjugates (Problems 1-6)}
+\subsection{Three-point theorem and cross ratio on $\mathbb P^1$ (Section 7.1)}
 
-\begin{itemize}
-  \item For Problem 1, the harmonic conjugate is unique, because if r\_AB(Q\_1) = r\_AB(Q\_2) = -r\_AB(P), then Q\_1 = Q\_2, since a cut ratio decides its point (Worksheet 3, Problem 12).
-  \item For Problem 2, the midpoint M has r\_AB(M) = 1, and no finite point has ratio -1, so M has no harmonic conjugate on the ordinary line. Adding a point at infinity with ratio -1 gives M* = infinity. At the ends, r\_AB(A) = 0 and -0 = 0, so A* = A, and B is also its own conjugate.
-  \item For Problem 3, r\_AB(P*) = -r\_AB(P) is the same as r\_AB(P) = -r\_AB(P*), which says P is the conjugate of P*. So (P*)* = P.
-  \item For Problem 4, (A, B; P, P*) = r\_AB(P) / r\_AB(P*) = -1, which is what makes the four points a harmonic set.
-  \item For Problem 5, put A = -1 and B = 1, so r\_AB(t) = (t + 1) / (1 - t). Solving (x + 1) / (1 - x) = -(t + 1) / (1 - t) simplifies to 2 = 2 * t * x, so x = 1 / t and P* = (1 / t, 0). This matches Worksheet 3, Section 3.1, because moving AC = [0, 6] onto [-1, 1] sends R = 7.5 and R' = 5 to 3 / 2 and 2 / 3, which are reciprocals. The midpoint t = 0 goes to infinity, which matches Problem 2.
-  \item For Problem 6, reflection sigma(t) = -t and conjugation commute, since sigma(P*) = -1 / t and (sigma(P))* = 1 / (-t) = -1 / t.
-\end{itemize}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item Given distinct points $\alpha$, $\beta$, and $\gamma$ on $\mathbb P^1$, choose spanning vectors a, b, and c with c = a + b, as in Section 5.5, Problem 19. In (a), f(t) = t sends 0 to 0, infinity to infinity, and 1 to 1. In (b), let $M_{1}$ have columns a and b. Then [$M_{1}$] sends [1:0] to $\alpha$, [0:1] to $\beta$, and [1:1] to $\gamma$. In (c), if [N] also does this, then $N \cdot e_{1}$ = $\lambda_{1}$ $\cdot$ a, $N \cdot e_{2}$ = $\lambda_{2}$ $\cdot$ b, and $N \cdot (e_{1} + e_{2})$ = $\mu$ $\cdot$ (a + b), which forces $\lambda_{1}$ = $\lambda_{2}$ = $\mu$. So N = $\mu$ $\cdot$ $M_{1}$ and [N] = [$M_{1}$].
+\item To send any three points to any three points, go through the standard three. If $M_{1}$ sends the standard three to the first set and $M_{2}$ sends them to the second set, then M = $M_{2}$ $\cdot$ $M_{1}^{-1}$ works. For uniqueness, if [N] also works, then [N $\cdot$ $M_{1}$] sends the standard three to the second set, so N $\cdot$ $M_{1}$ = $\mu$ $\cdot$ $M_{2}$ and N = $\mu$ $\cdot$ M.
+\item Let $\alpha$ = [1:0], $\beta$ = [0:1], $\gamma$ = [1:1], and $\delta$ = [1:t]. In (a), f(z) = (a $\cdot$ z + b) / (c $\cdot$ z + d) fixes 0 and infinity if b = 0 and c = 0, so f(z) = (a / d) $\cdot$ z. Then f(1) = 1 forces a = d, so f(z) = z is the only map fixing $\alpha$, $\beta$, and $\gamma$. In (b), for t not equal to 0 or 1, no non-identity map fixes all three, so $\delta$ cannot move to another point with the same cross ratio under a map fixing the first three.
+\item Suppose four points $\alpha$, $\beta$, $\gamma$, and $\delta$ have the same cross ratio as $\alpha$', $\beta$', $\gamma$', and $\delta$'. Let [M] be the unique projective transformation sending $\alpha$, $\beta$, and $\gamma$ to $\alpha$', $\beta$', and $\gamma$'. Since [M] preserves cross ratios, [M]($\delta$) and $\delta$' have the same cross ratio against $\alpha$', $\beta$', and $\gamma$'. By Problem 3, this forces [M]($\delta$) = $\delta$'. Conversely, if [M] sends all four points to the primed four, then it preserves their cross ratio.
+\item Here $\alpha$ = [1:2], $\beta$ = [2:1], $\gamma$ = [1:1], and $\delta$ = [3:5]. Writing c = a + b gives (1, 1) = x $\cdot$ (1, 2) + y $\cdot$ (2, 1), so x = y = 1 / 3, and scaling by 3 gives a = (1, 2), b = (2, 1), and c = (3, 3). Then (3, 5) = p $\cdot$ (1, 2) + q $\cdot$ (2, 1) gives p = 7 / 3 and q = 1 / 3, so k = q / p = 1 / 7 and the cross ratio is 1 / k = 7. Checking on y = 1 gives x = 1 / 2, 2, 1, 3 / 5, and ((1 - 1 / 2) $\cdot$ (2 - 3 / 5)) / ((2 - 1) $\cdot$ (3 / 5 - 1 / 2)) = (1 / 2 $\cdot$ 7 / 5) / (1 $\cdot$ 1 / 10) = 7.
+\item For $\alpha$' = [1:0], $\beta$' = [0:1], $\gamma$' = [1:1], and $\delta$' = [1:7], the cross ratio is (0, infinity; 1, 7) = 1 / 7, which is not 7. Because 7 is not equal to 1 / 7, no projective transformation sends the first four points to the second four.
+\item To find $\delta$' with [1:0], [0:1], and [1:1] so that the cross ratio is 7, we need (0, infinity; 1, t) = 1 / t = 7, so t = 1 / 7 and $\delta$' = [1 : 1 / 7] = [7:1].
+\end{enumerate}
 
-\subsection*{12.2 Inversion in a Circle (Problems 7-13)}
+\subsection{Pencils and cross ratio in $\mathbb P^2$ (Section 7.2)}
 
-\begin{itemize}
-  \item For Problem 7, inversion is well defined. Let the circle C have center O and radius a, with P not equal to O. Line OP goes through the center, so it meets C at two opposite points A and B, and P is on line AB. Any diameter's line goes through O, so if it also contains P it has to be line OP, which means the diameter is unique. Swapping the names A and B changes nothing, since r\_BA = 1 / r\_AB and -1 / r = 1 / (-r).
-  \item For Problem 8, the two definitions agree. Put O = 0, A = -r, B = r, and P = p on a number line. Scaling Problem 5 gives p* = r\textasciicircum{}2 / p, which has the same sign as p, so P* is on ray OP, and |OP| * |OP*| = |p| * (r\textasciicircum{}2 / |p|) = r\textasciicircum{}2. Going the other way, there is exactly one point on that ray at distance r\textasciicircum{}2 / |OP|.
-  \item For Problem 9, in the unit circle T(x) = x / |x|\textasciicircum{}2. This gives (a) T(3, 0) = (1 / 3, 0), (b) T(0, 4) = (0, 1 / 4), (c) T(3, 4) = (3 / 25, 4 / 25), and (d) T(3, -4) = (3 / 25, -4 / 25). In (e), T does not keep collinear points collinear, because (3, 0), (3, 4), and (3, -4) are all on x = 3, but two of the images have x = 3 / 25 and the third has x = 1 / 3.
-  \item For Problem 10, if P is on a line m through O, then P* is on ray OP, so it stays on m. This is onto because Q = T(T(Q)), and with O and infinity swapping, all of m maps onto m. The points still move along the line, since T swaps inside and outside.
-  \item For Problem 11, P* = P exactly when |OP|\textasciicircum{}2 = r\textasciicircum{}2, which means P is on the circle C.
-  \item For Problem 12, inside and outside swap, because if |OP| < r, then |OP*| = r\textasciicircum{}2 / |OP| > r\textasciicircum{}2 / r = r, and the other way around works the same.
-  \item For Problem 13, by Problem 3, T(T(P)) = P, so T is a bijection of the inversive plane and T\textasciicircum{}(-1) = T.
-\end{itemize}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item Let P be a point in $\mathbb P^2$. Any line l that does not go through P gives a map from the pencil of lines through P to l by sending each line L through P to the meeting point L.l. This is a bijection because every line through P meets l once, and each point X on l comes from the line PX.
+\item Since l is a projective line, this bijection makes the pencil through P into a projective line too, and the cross ratio of four lines through P is defined as the cross ratio of their four meeting points on l. It does not depend on which line l we pick, because going from one line l to another line l' is a projective transformation on $\mathbb P^1$, which preserves cross ratios.
+\item Take P = [0:0:1], so lines through P have equations a $\cdot$ x + b $\cdot$ y = 0, and use the line z = 1, where they become a $\cdot$ x + b $\cdot$ y = 0 in the xy-plane. In (a), the four lines are y = x, y = 2x, y = 3x, and y = 4x, which meet x = 1 at (1, 1), (1, 2), (1, 3), and (1, 4). This is the exact setup of Section 5.3, Problem 1, so the cross ratio is 4 / 3. In (b), the four lines are x + y = 0, x + 2y = 0, x + 3y = 0, and x + 4y = 0, which meet y = 1 at (-1, 1), (-1 / 2, 1), (-1 / 3, 1), and (-1 / 4, 1). Using x-coordinates, (( -1 / 3 - (-1)) $\cdot$ ( -1 / 2 - (-1 / 4))) / (( -1 / 2 - (-1 / 3)) $\cdot$ ( -1 / 4 - (-1))) = ((2 / 3) $\cdot$ (-1 / 4)) / ((-1 / 6) $\cdot$ (3 / 4)) = 4 / 3.
+\item Let P = [1:1:1], and take the four lines through P given by x - y = 0, y - z = 0, z - x = 0, and x + y - 2z = 0. On the line x + y + z = 3, parametrize by r(t) = (1 + t, 1 - t, 1). The four lines meet it where 2t = 0, 2t = 0? Wait: y - z = 0 gives -t = 0 so t = 0; x - y = 0 gives 2t = 0 so t = 0; z - x = 0 gives -2t = 0 so t = 0—those three all pass through [1:1:1], so use a line not through P, like z = 0 with r(t) = (t, 1 - t, 0). Then x - y = 0 gives 2t - 1 = 0, so t = 1 / 2; y - z = 0 gives 1 - t = 0, so t = 1; z - x = 0 gives -t = 0, so t = 0; and x + y - 2z = 0 gives 1 = 0, so t = infinity. Thus the four intersection points have coordinates 1 / 2, 1, 0, infinity, giving cross ratio (1 / 2, 1; 0, infinity) = ((0 - 1 / 2) $\cdot$ (1 - infinity)) / ((1 - 0) $\cdot$ (infinity - 1 / 2)) = -1 / 2.
+\item If four lines through P meet a line l at A, B, C, and D, and the same four lines meet another line l' at A', B', C', and D', then the map from l to l' sending X to the line PX and then to (PX).l' is a projective transformation. Because projective transformations preserve cross ratios, (A, B; C, D) = (A', B'; C', D').
+\item Take four lines through P meeting l at A, B, C, and D, and take a point Q not on P and not on any of the four lines. Projecting from Q to another line l' sends A, B, C, and D to A', B', C', and D'. Since projective transformations preserve cross ratios, (A, B; C, D) = (A', B'; C', D').
+\end{enumerate}
 
-\subsection*{12.3 Polar Form, Rotations, and Dilations (Problems 14-16)}
+\subsection{Duality (Section 7.3)}
 
-\begin{itemize}
-  \item For Problem 14, inversion in a circle of radius a at the origin is (r, theta) -> (a\textasciicircum{}2 / r, theta), so the angle stays and the radius flips.
-  \item For Problem 15, it is true that rotation and inversion commute. Rotation by phi only changes theta and inversion only changes r, so both orders give (a\textasciicircum{}2 / r, theta + phi).
-  \item For Problem 16, dilation and inversion do not commute in general. If D\_k sends (r, theta) to (k * r, theta), then doing D\_k first and then T gives (a\textasciicircum{}2 / (k * r), theta), while doing T first and then D\_k gives (k * a\textasciicircum{}2 / r, theta). These agree only if k\textasciicircum{}2 = 1. With the unit circle and k = 2, T(D\_2(1, 0)) = (1 / 2, 0) but D\_2(T(1, 0)) = (2, 0). In fact, T after D\_k is the same as D\_(1/k) after T.
-\end{itemize}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item The dual of a statement about $\mathbb P^2$ swaps points and lines and reverses incidence. For example, ``two distinct points lie on a unique line'' dualizes to ``two distinct lines meet in a unique point,'' and ``three points are collinear'' dualizes to ``three lines are concurrent.''
+\item A theorem is self-dual if its dual statement is the same statement (up to relabeling) or follows immediately from it. Since the axioms of $\mathbb P^2$ are self-dual (Section 6.1, Problem 2), every theorem proved purely from incidence has a valid dual theorem, and if the dual statement is equivalent to the original, the theorem is self-dual.
+\item For $\alpha$ = [1:2:3], $\beta$ = [4:-1:2], and $\gamma$ = [5:1:5], compute the determinant with rows (1, 2, 3), (4, -1, 2), and (5, 1, 5). Expanding along the first row gives 1 $\cdot$ (-5 - 2) - 2 $\cdot$ (20 - 10) + 3 $\cdot$ (4 + 5) = -7 - 20 + 27 = 0. Since the determinant is 0, the three points are collinear.
+\item The dual statement says the three lines [[1:2:3]], [[4:-1:2]], and [[5:1:5]] are concurrent. This is true because the determinant of their normals is the same number, 0.
+\item The line through $\alpha$ = [1:2:3] and $\beta$ = [4:-1:2] is $\alpha$.$\beta$ = [[(1, 2, 3) cross (4, -1, 2)]] = [[4 + 3, 12 - 2, -1 - 8]] = [[7:10:-9]].
+\item The dual problem takes the lines [[1:2:3]] and [[4:-1:2]] and asks for their meeting point. It is [[1:2:3]].[[4:-1:2]] = [(1, 2, 3) cross (4, -1, 2)] = [7:10:-9].
+\item Let $\alpha$ = [1:2:3], $\beta$ = [4:-1:2], and $\gamma$ = [5:1:5]. The line $\alpha$.$\beta$ is [[7:10:-9]], and $\gamma$ is on it since 7 $\cdot$ 5 + 10 $\cdot$ 1 - 9 $\cdot$ 5 = 35 + 10 - 45 = 0.
+\item The dual says the point [[1:2:3]].[[4:-1:2]] = [7:10:-9] lies on the line [[5:1:5]], which holds since 7 $\cdot$ 5 + 10 $\cdot$ 1 - 9 $\cdot$ 5 = 0.
+\item A triangle has three non-collinear vertices A, B, and C and three sides a = BC, b = CA, and c = AB. Its dual is a trilateral (three non-concurrent lines) with three vertices (pairwise intersections). In $\mathbb P^2$ a triangle and a trilateral are the same configuration viewed either by its vertices or by its sides.
+\end{enumerate}
 
-\subsection*{12.4 Lines and Circles Through O (Problems 17-19)}
+\subsection{Projective dualities (Section 7.4)}
 
-\begin{itemize}
-  \item For Problem 17, the vertical line x = a (with a not equal to 0) is r = a / cos(theta) in polar form. Its image in the circle of radius rho is r' = rho\textasciicircum{}2 / r = (rho\textasciicircum{}2 / a) * cos(theta), and multiplying by r' gives x\textasciicircum{}2 + y\textasciicircum{}2 = (rho\textasciicircum{}2 / a) * x. That is the circle with center (rho\textasciicircum{}2 / (2a), 0) and radius rho\textasciicircum{}2 / (2|a|). It goes through O, which is the image of the line's point at infinity.
-  \item For Problem 18, any line m that misses O can be rotated about O so it becomes x = a with a not equal to 0. By Problem 15, T(m) is the rotated copy of the circle in Problem 17, so it is a circle through O. Going the other way, a circle through O can be rotated so its center is on the positive x-axis, where it is r = 2R * cos(theta). Its image is r' = rho\textasciicircum{}2 / (2R * cos(theta)), which is the line x = rho\textasciicircum{}2 / (2R), and it misses O.
-  \item For Problem 19, the circle r = s goes to r = rho\textasciicircum{}2 / s, which is another concentric circle.
-\end{itemize}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item A projective duality (correlation) is a bijection from points to lines and lines to points that preserves incidence in the projective sense (reverses incidence in the set sense: $\alpha$ is on $\Lambda$ if and only if $\alpha$' goes through $\Lambda$').
+\item Given an invertible 3 x 3 matrix A, define $\alpha$' = [[A $\cdot$ v]] for $\alpha$ = [v], and for a line $\Lambda$ = [[w]] define $\Lambda$' to be the set of points [u] with u dot (A $\cdot$ v) = 0 whenever v dot w = 0. Since v dot w = 0 means v is in $w^{\perp}$, and (A $\cdot$ v) dot u = v dot ($A^{T}$ $\cdot$ u), the condition is that u is in ($(A^{-1})^{T}$ $\cdot$ w)$^{\perp}$, so $\Lambda$' = [$((A^{-1})^{T})$ $\cdot$ w].
+\item If $\alpha$ = [v] is on $\Lambda$ = [[w]], then v dot w = 0. Then $\Lambda$' = [$((A^{-1})^{T})$ $\cdot$ w] is on $\alpha$' = [[A $\cdot$ v]] because (((A$^{-1})^{T}$) $\cdot$ w) dot (A $\cdot$ v) = w dot ($A^{-1}$ $\cdot$ A $\cdot$ v) = w dot v = 0. So incidence is reversed, as required.
+\item Take A = I, the 3 x 3 identity matrix. Then [v]' = [[v]] and [[w]]' = [w], which is the standard coordinate duality.
+\item Let A have rows (1, 0, 0), (0, 1, 0), and (0, 0, -1). For $\alpha$ = [1:2:3], A $\cdot$ (1, 2, 3) = (1, 2, -3), so $\alpha$' = [[1:2:-3]]. For $\Lambda$ = [[2:-1:4]], $(A^{-1})^{T}$ = A, so A $\cdot$ (2, -1, 4) = (2, -1, -4) and $\Lambda$' = [2:-1:-4].
+\end{enumerate}
 
-\subsection*{12.5 Complex Numbers (Problems 20-23)}
+\subsection{Polarities (Section 7.5)}
 
-\begin{itemize}
-  \item For Problem 20, for the unit circle, write z = R * e\textasciicircum{}(i * theta). Inversion sends z to (1 / R) * e\textasciicircum{}(i * theta), and conj(z) = R * e\textasciicircum{}(-i * theta), so 1 / conj(z) = (1 / R) * e\textasciicircum{}(i * theta). They agree, so T(z) = 1 / conj(z) = z / |z|\textasciicircum{}2.
-  \item For Problem 21, in (a) |z - z\_0| = 1 is the circle with center z\_0 and radius 1. In (b), shift to 0, invert, and shift back to get T(z) = z\_0 + 1 / conj(z - z\_0). This is the worksheet's formula with the bar over all of z - z\_0. Translations keep distances and rays, so this really is inversion in the shifted circle.
-  \item For Problem 22, inversion in |w| = a is w -> (a\textasciicircum{}2 / |w|\textasciicircum{}2) * w = a\textasciicircum{}2 / conj(w), and shifting gives T(z) = z\_0 + a\textasciicircum{}2 / conj(z - z\_0).
-  \item For Problem 23, two inversions with the same center make a dilation, because the angle never changes and the radius flips twice. With center 0 and radii a and b, S(z) = a\textasciicircum{}2 / conj(z) and T(z) = b\textasciicircum{}2 / conj(z), so S(T(z)) = a\textasciicircum{}2 / (b\textasciicircum{}2 / z) = (a\textasciicircum{}2 / b\textasciicircum{}2) * z, which is a dilation by (a / b)\textasciicircum{}2. For center z\_0, it is z -> z\_0 + (a\textasciicircum{}2 / b\textasciicircum{}2) * (z - z\_0).
-\end{itemize}
-
-\subsection*{12.6 Circles Go to Circles (Problems 24-26)}
-
-\begin{itemize}
-  \item For Problem 24, |OP| * |OP*| = r\textasciicircum{}2 = |OQ| * |OQ*|, so |OP| / |OQ*| = |OQ| / |OP*|. P* is on ray OP and Q* is on ray OQ, so the angle at O is the same. By SAS similarity, triangle OPQ is similar to triangle OQ*P*, with P matching Q* and Q matching P*, so the order flips.
-  \item For Problem 25, let S be a circle that does not go through O. It is important to take AB to be the diameter of S on the line through O and the center of S, because with another diameter part (b) is false. If O is the center of S, any diameter works. So O, A, B, A*, and B* are all on one line. Let P be on S with P not equal to A or B. In (a), angle APB = 90 degrees by Thales. In (b), Problem 24 gives angle OP*A* = angle OAP and angle OP*B* = angle OBP. If O is outside S with order O, A, B, then B* is between O and A*, so angle A*P*B* = angle OAP - angle OBP = (180 degrees - angle PAB) - angle PBA = 180 degrees - 90 degrees = 90 degrees. If O is inside S, then O is between A and B and also between A* and B*, so angle A*P*B* = angle BAP + angle ABP = 90 degrees.
-  \item For the rest of Problem 25, in (c) the converse of Thales puts P* on the circle S' with diameter A*B*, and A* and B* are on it too, so T(S) is inside S'. In (d), S' does not go through O, because its diameter is on a line through O, O is not A* or B*, and a line meets a circle at most twice. So the same argument shows T(S') is inside S, and applying T shows S' is inside T(S). That means T(S) = S'.
-  \item For Problem 26, counting infinity as a point on every line, lines through O go to themselves (Problem 10), lines not through O swap with circles through O (Problems 17 and 18), and circles not through O go to circles not through O (Problem 25). Every line or circle is in exactly one of these groups, so inversion sends circles and lines to circles and lines.
-\end{itemize}
-
-What I am taking away is that inversion does not keep lines, lengths, or collinearity (Problem 9(e)), but it does keep the bigger family of circles and lines, and it keeps the size of angles while reversing their direction. For four points on a line through O it keeps the cross ratio, and in general the complex cross ratio gets conjugated. In complex numbers, inversions look like z -> (a * conj(z) + b) / (c * conj(z) + d), and two of them in a row give a Mobius map z -> (a * z + b) / (c * z + d). That is the same formula as Worksheet 5, but with complex numbers acting on the complex numbers together with infinity, which is CP\textasciicircum{}1. That was a really satisfying way for cut ratios, cross ratios, and projective transformations to come back together.
-
-\end{document}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item A polarity is a projective duality given by a symmetric invertible matrix A ($A^{T}$ = A). When $A^{T}$ = A, the map on points is [v] $\to$ [[A $\cdot$ v]] and the map on lines is [[w]] $\to$ [$A^{-1}$ $\cdot$ w].
+\item Applying the duality twice to a point [v] gives [[v]]' = [$A^{-1}$ $\cdot$ (A $\cdot$ v)] = [v], and applying it twice to a line [[w]] gives [w]' = [[A $\cdot$ ($A^{-1}$ $\cdot$ w)]] = [[w]]. So a polarity has order 2 (it is an involution).
+\item A point $\alpha$ is on the polar of $\beta$ if and only if $\beta$ is on the polar of $\alpha$. In coordinates, with $\alpha$ = [u] and $\beta$ = [v], $\alpha$ is on [[A $\cdot$ v]] iff u dot (A $\cdot$ v) = 0. Since A is symmetric, u dot (A $\cdot$ v) = v dot (A $\cdot$ u), which says $\beta$ is on [[A $\cdot$ u]].
+\item Let A be the diagonal matrix with entries 1, 1, and -1, and let $\alpha$ = [2:1:2]. Its polar is [[A $\cdot$ (2, 1, 2)]] = [[2:1:-2]], which is the plane 2x + y - 2z = 0.
+\item The point $\alpha$ = [2:1:2] is not on its polar [[2:1:-2]], because 2 $\cdot$ 2 + 1 $\cdot$ 1 - 2 $\cdot$ 2 = 1, which is not 0.
+\item A point [x:y:z] is on its own polar [[x:y:-z]] exactly when $x^{2}$ + $y^{2}$ - $z^{2}$ = 0. On the screen z = 1, this is $x^{2}$ + $y^{2}$ = 1, the unit circle.
+\end{enumerate}
