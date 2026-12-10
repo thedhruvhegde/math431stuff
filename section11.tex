@@ -162,18 +162,75 @@ and similarly for $y$. That is the image of $\gamma_m$ (the worksheet says $\bet
 \subsection{Projective transformations, active view (Section 6.5)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item {}[M] is well defined because if v' = k $\cdot$ v, then Mv' = k $\cdot$ Mv, so [Mv'] = [Mv]. Also, Mv is not zero because M is invertible, so it is a real projective point.
-\item Let M have rows ($a_{1}$, $a_{2}$, $a_{3}$), ($b_{1}$, $b_{2}$, $b_{3}$), and ($c_{1}$, $c_{2}$, $c_{3}$). In (a), M(s, t, u) = ($a_{1}$ $\cdot$ s + $a_{2}$ $\cdot$ t + $a_{3}$ $\cdot$ u, $b_{1}$ $\cdot$ s + $b_{2}$ $\cdot$ t + $b_{3}$ $\cdot$ u, $c_{1}$ $\cdot$ s + $c_{2}$ $\cdot$ t + $c_{3}$ $\cdot$ u), where the worksheet's ``$b_{2}$ u'' should be ``$b_{3}$ u.'' In (b), if $\alpha$ has image (x, y) in z = 1, then $\alpha$ = [x:y:1], so put in (s, t, u) = (x, y, 1). In (c), dividing the first two coordinates by the third gives F(x, y) = (($a_{1}$ $\cdot$ x + $a_{2}$ $\cdot$ y + $a_{3}$) / ($c_{1}$ $\cdot$ x + $c_{2}$ $\cdot$ y + $c_{3}$), ($b_{1}$ $\cdot$ x + $b_{2}$ $\cdot$ y + $b_{3}$) / ($c_{1}$ $\cdot$ x + $c_{2}$ $\cdot$ y + $c_{3}$)).
-\item If [M] sends the line at infinity [[0:0:1]] to itself, then $c_{1}$ $\cdot$ s + $c_{2}$ $\cdot$ t = 0 for all s and t, so $c_{1}$ = $c_{2}$ = 0 and $c_{3}$ is not 0. Then F(x, y) = (($a_{1}$ $\cdot$ x + $a_{2}$ $\cdot$ y + $a_{3}$) / $c_{3}$, ($b_{1}$ $\cdot$ x + $b_{2}$ $\cdot$ y + $b_{3}$) / $c_{3}$), which is an affine map. In general, the line $c_{1}$ $\cdot$ x + $c_{2}$ $\cdot$ y + $c_{3}$ = 0 is the one that gets sent to infinity.
-\item The identity is [I][v] = [v].
-\item Composition is [M][N][v] = [M][Nv] = [MNv] = [MN][v].
-\item By Problems 4 and 5, [M][$M^{-1}$] = [I] and [$M^{-1}$][M] = [I], so [M]$^{-1}$ = [$M^{-1}$].
-\item The set is closed, has an identity, has inverses, and is associative, so it is a group called $PGL_3(\mathbb R)$. Sending M to [M] is a homomorphism from $GL_3(\mathbb R)$, and its kernel is the nonzero scalar matrices (once we know the converse of Problem 8), so $PGL_3(\mathbb R)$ is $GL_3(\mathbb R)$ with nonzero scalar multiples counted as the same.
-\item Scaling the matrix does nothing, because [kM][v] = [kMv] = [Mv] = [M][v].
-\item Three points are not enough to decide the map. Let $\omega_{i}$ = [$e_{i}$], let M have columns u, v, w, and let M' have columns a $\cdot$ u, b $\cdot$ v, c $\cdot$ w with a, b, c not 0 and not all equal. In (a) through (c), [M] and [M'] agree on $\omega_{1}$, $\omega_{2}$, and $\omega_{3}$, since [u] = [a $\cdot$ u] and so on. In (d), M(1, 1, 1) = u + v + w while M'(1, 1, 1) = a $\cdot$ u + b $\cdot$ v + c $\cdot$ w, and if these were proportional, independence would force a = b = c. So the maps are different, and we need a fourth point.
-\item Let $\omega_{4}$ = [1:1:1] and let $\alpha$ = [a], $\beta$ = [b], $\gamma$ = [c], and $\delta$ = [d] with no three collinear. Then a, b, c are independent, so d = x $\cdot$ a + y $\cdot$ b + z $\cdot$ c, and none of x, y, z is 0, because if z = 0 then $\alpha$, $\beta$, and $\delta$ would be collinear, and the others work the same way. Let M have columns x $\cdot$ a, y $\cdot$ b, z $\cdot$ c. Then [M] sends $\omega_{1}$, $\omega_{2}$, $\omega_{3}$, $\omega_{4}$ to $\alpha$, $\beta$, $\gamma$, $\delta$, and det M = x $\cdot$ y $\cdot$ z $\cdot$ det(a, b, c), which is not 0. For uniqueness, if [N] does the same, then N $\cdot$ $e_{1}$ = $\lambda_{1}$ $\cdot$ a, N $\cdot$ $e_{2}$ = $\lambda_{2}$ $\cdot$ b, N $\cdot$ $e_{3}$ = $\lambda_{3}$ $\cdot$ c, and N(1, 1, 1) = $\mu$ $\cdot$ d. Adding the first three and comparing gives $\lambda_{1}$ = $\mu$ $\cdot$ x, $\lambda_{2}$ = $\mu$ $\cdot$ y, and $\lambda_{3}$ = $\mu$ $\cdot$ z, so N = $\mu$ $\cdot$ M.
-\item To send any four points to any four points, go through the standard four. Let $M_{1}$ send the omegas to $\alpha$, $\beta$, $\gamma$, $\delta$, and let $M_{2}$ send them to $\alpha$', $\beta$', $\gamma$', $\delta$'. Then M = $M_{2}$ $\cdot$ $M_{1}^{-1}$ works. If [N] also works, then [N $\cdot$ $M_{1}$] sends the omegas to the primed points, so N $\cdot$ $M_{1}$ = $\mu$ $\cdot$ $M_{2}$ and N = $\mu$ $\cdot$ M.
-\item Use the screen x + y + z = 1 with r(s, t) = (1 - s - t, s, t), so [x:y:z] has (s, t) = (y / (x + y + z), z / (x + y + z)). In (a), the unit square corners (0, 0), (1, 0), (0, 1), (1, 1) are A = (1, 0, 0), B = (0, 1, 0), C = (0, 0, 1), and D = (-1, 1, 1). In (b), the targets are A' = (3, -2, 0), B' = (-1, 2, 0), C' = (0, -1, 2), and D' = (0, 1 / 2, 1 / 2), which is proportional to (0, 1, 1). Let M have columns x $\cdot$ A', y $\cdot$ B', z $\cdot$ C' with -x $\cdot$ A' + y $\cdot$ B' + z $\cdot$ C' = $\mu$ $\cdot$ (0, 1, 1). This gives -3x - y = 0, 2x + 2y - z = $\mu$, and 2z = $\mu$, and x = -3, y = 9, z = 4, $\mu$ = 8 works. So M has rows (-9, -9, 0), (6, 18, -4), (0, 0, 8), with det M = -864. Then M(1 - s - t, s, t) = (-9 + 9t, 6 + 12s - 10t, 8t), whose entries add to 12s + 7t - 3, so F(s, t) = ((6 + 12s - 10t) / (12s + 7t - 3), 8t / (12s + 7t - 3)). This sends the four corners to (-2, 0), (2, 0), (-1, 2), and (1 / 2, 1 / 2), as it should.
-
-In (c) the horizontal line t = 0 goes to t' = 0 and t = 1 goes to s' + t' = 1. These are not parallel, and they meet at (1, 0), the image of [-1:1:0]. In (d) the vertical line s = 0 goes to 2s' - t' = -4 and s = 1 goes to s' + 3t' = 2, and they meet at (-10 / 7, 8 / 7). In (e), [-1:1:0] and [-1:0:1] are at infinity because their entries add to 0, and M sends them to (0, 12, 0) and (9, -10, 8), which are the points (1, 0) and (-10 / 7, 8 / 7). In (f), the line through those two points is 8s + 17t = 8. It is the image of the line at infinity, so parallel lines, which meet at infinity, have images that meet on this ordinary line.
+\item $[M]$ is well defined: if $\vec v'=k\vec v$ ($k\neq0$) then $M\vec v'=k(M\vec v)$, so $[M\vec v']=[M\vec v]$. Since $M$ is invertible and $\vec v\neq\vec0$, $M\vec v\neq\vec0$, so $[M\vec v]\in\mathbb P^2$.
+\item Let the rows of $M$ be $\vec a=(a_1,a_2,a_3)$, $\vec b=(b_1,b_2,b_3)$, $\vec c=(c_1,c_2,c_3)$.
+\begin{enumerate}[label=(\alph*)]
+\item $M\begin{pmatrix}s\\t\\u\end{pmatrix}=\begin{pmatrix}a_1s+a_2t+a_3u\\b_1s+b_2t+b_3u\\c_1s+c_2t+c_3u\end{pmatrix}$ (the worksheet has a typo ``$b_2u$'' for the second entry's $u$-term; it's $b_3u$).
+\item The point with image $(x,y)$ in $z=1$ is $\alpha=[x:y:1]$, so plug in $(s,t,u)=(x,y,1)$.
+\item Dividing the first two entries of $M(x,y,1)^T$ by the third gives
+\[
+F(x,y)=\left(\frac{a_1x+a_2y+a_3}{c_1x+c_2y+c_3},\ \frac{b_1x+b_2y+b_3}{c_1x+c_2y+c_3}\right).
+\]
+\end{enumerate}
+\item $[M]$ maps the line at infinity $[\![0:0:1]\!]$ (points $[s:t:0]$) to itself iff $c_1s+c_2t=0$ for all $s,t$, i.e.\ $c_1=c_2=0$ (and $c_3\neq0$ since $\det M\neq0$). Then $F(x,y)$ has constant denominator $c_3$: it is an \textbf{affine} transformation of $\mathbb R^2$. In general, the line mapped to infinity is $\{c_1x+c_2y+c_3=0\}$.
+\item Identity: $[I][\vec v]=[I\vec v]=[\vec v]$.
+\item Associativity of composition: $[M]([N][\vec v])=[M][N\vec v]=[M(N\vec v)]=[(MN)\vec v]=[MN][\vec v]$.
+\item Inverses: by Problems~4 and~5, $[M][M^{-1}]=[MM^{-1}]=[I]$ and $[M^{-1}][M]=[I]$, so $[M]^{-1}=[M^{-1}]$.
+\item Since it is closed under composition (Problem~5), has an identity (Problem~4), has inverses (Problem~6), and composition is associative, it is a group, denoted $PGL_3(\mathbb R)$. The map $M\mapsto[M]$ is a group homomorphism $GL_3(\mathbb R)\to\operatorname{Aut}(\mathbb P^2)$ whose kernel is the nonzero scalar matrices (once the converse of Problem~8 is known), identifying $PGL_3(\mathbb R)$ with $GL_3(\mathbb R)/\{\text{nonzero scalars}\}$.
+\item If $k\neq0$, $[kM][\vec v]=[kM\vec v]=[M\vec v]=[M][\vec v]$ because homogeneous coordinates scale freely.
+\item Let $\vec\omega_1=\vec e_1,\ \vec\omega_2=\vec e_2,\ \vec\omega_3=\vec e_3$ (or $[\vec\omega_i]$). Let $M$ have columns $\vec u,\vec v,\vec w$, and $M'$ have columns $a\vec u,b\vec v,c\vec w$ with $a,b,c\neq0$ not all equal.
+\begin{enumerate}[label=(\alph*)]
+\item $[M][\vec\omega_1]=[M\vec e_1]=[\vec u]=[a\vec u]=[M'\vec e_1]=[M'][\vec\omega_1]$.
+\item Same for $\vec\omega_2$: $[\vec v]=[b\vec v]$.
+\item Same for $\vec\omega_3$: $[\vec w]=[c\vec w]$.
+\item $M(1,1,1)^T=\vec u+\vec v+\vec w$, while $M'(1,1,1)^T=a\vec u+b\vec v+c\vec w$. Since $\vec u,\vec v,\vec w$ are independent, these are proportional iff $a=b=c$, which isn't the case. So $[M]\neq[M']$: three points don't pin down the map; we need a fourth.
+\end{enumerate}
+\item Let $\omega_4=[1:1:1]$, and let $\alpha=[\vec a],\beta=[\vec b],\gamma=[\vec c],\delta=[\vec d]$ with no three collinear.
+\emph{Existence:} since no three of $\alpha,\beta,\gamma$ are collinear, $\vec a,\vec b,\vec c$ are independent and form a basis of $\mathbb R^3$, so $\vec d=x\vec a+y\vec b+z\vec c$. None of $x,y,z$ is $0$: if $z=0$ then $\vec d=x\vec a+y\vec b$, so $\alpha,\beta,\delta$ would be coplanar in $\mathbb R^3$ (collinear in $\mathbb P^2$), contradiction; similarly $x,y\neq0$. Put $M=\begin{pmatrix}x\vec a&y\vec b&z\vec c\end{pmatrix}$ (columns). Then $[M]$ sends $\omega_1,\omega_2,\omega_3,\omega_4$ to $\alpha,\beta,\gamma,[\vec d]=\delta$, and $\det M=xyz\det(\vec a,\vec b,\vec c)\neq0$.
+\emph{Uniqueness:} if $[N]$ also works, pick a representative $N\in GL_3(\mathbb R)$. Then $N\vec e_1=\lambda_1\vec a$, $N\vec e_2=\lambda_2\vec b$, $N\vec e_3=\lambda_3\vec c$ for some nonzero $\lambda_i$, and $N(1,1,1)^T=\mu\vec d$ for some $\mu\neq0$. But
+\[
+\mu(x\vec a+y\vec b+z\vec c)=\mu\vec d=N(\vec e_1+\vec e_2+\vec e_3)=\lambda_1\vec a+\lambda_2\vec b+\lambda_3\vec c.
+\]
+By linear independence of $\vec a,\vec b,\vec c$, $\lambda_1=\mu x$, $\lambda_2=\mu y$, $\lambda_3=\mu z$, so $N=\mu M$. Thus $[N]=[M]$.
+\item \textbf{Via the standard four.} Let $M_1$ be a matrix sending $\omega_1,\dots,\omega_4$ to $\alpha,\beta,\gamma,\delta$, and $M_2$ a matrix sending them to $\alpha',\beta',\gamma',\delta'$ (Problem~10). Set $M=M_2M_1^{-1}$; then $[M]$ sends $\alpha\mapsto\omega_1\mapsto\alpha'$, etc. If $[N]$ also sends $\alpha,\beta,\gamma,\delta$ to $\alpha',\beta',\gamma',\delta'$, then $[NM_1]$ and $[M_2]$ both send $\omega_1,\dots,\omega_4$ to $\alpha',\beta',\gamma',\delta'$, so by uniqueness in Problem~10, $NM_1=\mu M_2$, i.e.\ $N=\mu M$, so $[N]=[M]$.
+\item Image plane $\mathcal P: x+y+z=1$, parametrized by $\vec r(s,t)=(1-s-t,s,t)$ (a point $[x:y:z]$ has $\lambda(x+y+z)=1$, so $(s,t)=\left(\frac y{x+y+z},\frac z{x+y+z}\right)$).
+\begin{enumerate}[label=(\alph*)]
+\item Corners $(0,0),(1,0),(0,1),(1,1)$ of the unit square have homogeneous coordinates:
+\[
+A=[1:0:0],\quad B=[0:1:0],\quad C=[0:0:1],\quad D=[0:1:1]-[1:0:0]=[-1:1:1]
+\]
+(check: $(-1)+1+1=1$, and $(s,t)=(1,1)$).
+\item Target points in $\mathcal P$: $A'=(-2,0,3)\propto(3,-2,0)$? Wait: $(-2,0,3)$ has sum $1$, and $3(-2,0,3)$? Let's scale $(3,-2,0)$ to sum to $1$: $\frac11$ has sum $1$, wait—let's check the target $(s',t')$ coordinates directly from the problem:
+In $\mathcal P$, $A'=(3,-2,0)$ has sum $1$, so $(s',t')=(-2,0)$ (in $z=1$, $A'_{\text{hom}}=[3:-2:0]$? Wait: $(-2,0,3)$ has $(s,t)=(0,3)$! Let's read carefully: $(3,-2,0)$ has $x+y+z=1$, so $(s',t')=(-2,0)$; $B'=(-1,2,0)$ has sum $1$, so $(s',t')=(2,0)$; $C'=(0,-1,2)$ has sum $1$, so $(s',t')=(-1,2)$; and for $(s',t')=(\tfrac12,\tfrac12)$, $\vec r(\tfrac12,\tfrac12)=(0,\tfrac12,\tfrac12)\propto(0,1,1)$).
+Let $M$ have columns $x(3,-2,0)^T$, $y(-1,2,0)^T$, $z(0,-1,2)^T$. We want $-x(3,-2,0)^T+y(-1,2,0)^T+z(0,-1,2)^T=\mu(0,1,1)^T$:
+\begin{align*}
+-3x-y&=0\implies y=-3x,\\
+2x+2y-z&=\mu,\\
+2z&=\mu.
+\end{align*}
+Pick $x=-3$; then $y=9$, and $2(-3)+18-z=12-z=\mu=\tfrac12\mu$? Wait: $2z=\mu\implies z=\tfrac\mu2$, so $12-\tfrac\mu2=\mu\implies \tfrac32\mu=12\implies \mu=8$, $z=4$. Check: $-3(-3,-2,0)+9(-1,2,0)+4(0,-1,2)=(9-9,\ 6+18-4,\ 8)=(0,20,8)$—oops, $y$-entry is $20$, not $8$. Let's solve $12-z=2z\implies 3z=12\implies z=4,\mu=8$: $-3(-3,-2,0)$ is $(9,6,0)$, plus $9(-1,2,0)=(-9,18,0)$ gives $(0,24,0)$, plus $4(0,-1,2)=(0,-4,8)$ gives $(0,20,8)$—wait: $-xA'+yB'+zC'$ with $x=-3,y=9,z=4$:
+$-(-3)(3,-2,0)+9(-1,2,0)+4(0,-1,2)=(9,-6,0)+(-9,18,0)+(0,-4,8)=(0,8,8)=8(0,1,1)$! \checkmark
+So the columns of $M$ are $(-9,6,0)^T$, $(-9,18,0)^T$, $(0,-4,8)^T$, i.e.\ rows $(-9,-9,0)$, $(6,18,-4)$, $(0,0,8)$, with $\det M=8(-162+54)=-864\neq0$.
+Applying $M$ to $(1-s-t,s,t)^T$:
+\[
+M\begin{pmatrix}1-s-t\\s\\t\end{pmatrix}=\begin{pmatrix}-9+9t\\6+12s-10t\\8t\end{pmatrix},
+\]
+whose entries sum to $12s+7t-3$. Thus
+\[
+F(s,t)=\left(\frac{6+12s-10t}{12s+7t-3},\ \frac{8t}{12s+7t-3}\right).
+\]
+Check on the four corners: $(0,0)\mapsto(-2,0)$; $(1,0)\mapsto\frac{(18,0)}{9}=(2,0)$; $(0,1)\mapsto\frac{(-4,8)}{4}=(-1,2)$; $(1,1)\mapsto\frac{(8,8)}{16}=(\tfrac12,\tfrac12)$. \checkmark
+\item Horizontal lines $t=0$ and $t=1$:
+For $t=0$: $F(s,0)=\left(\frac{6+12s}{12s-3},\,0\right)$, which is the line $t'=0$.
+For $t=1$: $F(s,1)=\left(\frac{12s-4}{12s+4},\,\frac8{12s+4}\right)$, so $s'+t'=\frac{12s+4}{12s+4}=1$: the line $s'+t'=1$.
+They aren't parallel; their intersection satisfies $t'=0$ and $s'=1$, i.e.\ $(1,0)$, which is $F(s,1)$ as $s\to\infty$ (direction $[1:0:0]$? No, as $s\to\infty$, $F(s,1)\to(1,0)$, the image of $[-1:1:0]$).
+\item Vertical lines $s=0$ and $s=1$:
+For $s=0$: $s'=\frac{6-10t}{7t-3}$, $t'=\frac{8t}{7t-3}$, so $2s'-t'=\frac{12-28t}{7t-3}=-4$: the line $2s'-t'=-4$.
+For $s=1$: $s'=\frac{18-10t}{7t+9}$, $t'=\frac{8t}{7t+9}$, so $s'+3t'=\frac{18+14t}{7t+9}=2$: the line $s'+3t'=2$.
+Solving $2s'-t'=-4$ and $s'+3t'=2$: $t'=8s'+16$? Wait: $t'=2s'+4\implies s'+3(2s'+4)=2\implies 7s'=-10\implies s'=-\frac{10}7$, $t'=\frac87$. They meet at $\left(-\frac{10}7,\frac87\right)$.
+\item Points at infinity on $\mathcal P$ have $x+y+z=0$: e.g.\ $[-1:1:0]$ (direction of $t=\text{const}$) and $[-1:0:1]$ (direction of $s=\text{const}$).
+$M(-1,1,0)^T=(0,12,0)^T\mapsto(1,0)$ (in $z=1$, $[0:12:0]=[1:0:0]$? Wait: in $\mathcal P$, $(0,12,0)$ has sum $12$, so its image in $\mathcal P$ is $\frac1{12}(0,12,0)=(0,1,0)$, which has $(s',t')=(1,0)$!).
+$M(-1,0,1)^T=(9,-10,8)^T$, whose sum is $7$, so its image in $\mathcal P$ is $\frac17(9,-10,8)$, giving $(s',t')=\left(-\frac{10}7,\frac87\right)$.
+\item The line through $(1,0)$ and $\left(-\frac{10}7,\frac87\right)$: slope is $\frac{8/7-0}{-10/7-1}=\frac{8}{-17}$, so $t'=-\frac8{17}(s'-1)$, i.e.\ $8s'+17t'=8$. This is the image of the line at infinity $[\![1:1:1]\!]$: parallel lines in $\mathcal P$ (which meet on the line at infinity) map to lines that intersect on the ordinary line $8s'+17t'=8$.
+\end{enumerate}
 \end{enumerate}
