@@ -79,38 +79,84 @@ and standard form $-15x+19y+5z=-120$, i.e.\ $15x-19y-5z=120$.
 \subsection{Homogeneous coordinates for points and lines (Section 6.3)}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item Scaling is an equivalence relation by the same three checks as in $\mathbb P^1$. It is reflexive with k = 1, symmetric with 1 / k, and transitive with k $\cdot$ k'.
-\item span(a, b, c) = span(a', b', c') exactly when one is a nonzero multiple of the other, so sending [a:b:c] to its span is well defined and one-to-one. It is onto because every line through O is spanned by any of its nonzero vectors.
-\item ax + by + cz = 0 is the plane with normal n = (a, b, c). If n' = k $\cdot$ n, the solutions are the same, and if two planes are equal, both normals span the same 1D perpendicular space, so n' = k $\cdot$ n. So lines of $\mathbb P^2$ match normals up to scale.
-\item The point [a:b:c] is never on the line [[a:b:c]], because that would need $a^{2}$ + $b^{2}$ + $c^{2}$ = 0, so a = b = c = 0, which is not allowed.
-\item {}[[v]] is the set of x with v dot x = 0, which is the plane through O with normal v. Using k $\cdot$ v only multiplies the equation by k.
-\item The ``on'' test holds because the line [v] is inside the plane [[w]] exactly when w dot ($\lambda$ $\cdot$ v) = 0 for every $\lambda$, which means v dot w = 0.
-\item If $\alpha$ = [v] and $\beta$ = [w] are different, then v and w are independent, so v cross w is not zero. It is perpendicular to both, so by Problem 6 both points are on [[v cross w]]. The line through two points is unique, so $\alpha$.$\beta$ = [[v cross w]].
-\item For two different lines [[v]] and [[w]], v cross w is perpendicular to both normals, so the point [v cross w] is on both lines. The meeting point is unique, so $\Lambda$.$\Gamma$ = [v cross w]. This is literally the dual of Problem 7.
-\item Three points [u], [v], [w] are collinear exactly when the three lines through O are in one plane, which means u, v, w are dependent, which means the determinant with rows u, v, w is 0.
-\item Three lines [[u]], [[v]], [[w]] are concurrent exactly when some nonzero x is perpendicular to all three normals. That means the matrix with rows u, v, w has a nontrivial kernel, so its determinant is 0. It is the same determinant as Problem 9, which is duality again.
-\item Let $S_{1}$ be the points with c not equal to 0. Then [a:b:c] = [a / c : b / c : 1], and if [s:t:1] = [s':t':1], the last coordinate forces k = 1, so (s, t) = (s', t'). So sending [s:t:1] to (s, t) is a bijection from $S_{1}$ to $\mathbb R^2$.
-\item {}[s:t:1] meets z = 1 at (s, t, 1), so $S_{1}$ is exactly the set of points with an image in z = 1, and the bijection just reads off the (x, y) of the image.
-\item Let $S_{2}$ be the points with c = 0. These are [s:t:0] with s and t not both 0, and this form is not unique, since [s:t:0] = [2s:2t:0]. Two of them are equal exactly when [s:t] = [s':t'] in $\mathbb P^1$, so $S_{2}$ is a copy of $\mathbb P^1$.
-\item $S_{2}$ is the line at infinity [[0:0:1]] for the screen z = 1, because these points lie in the plane z = 0, which is parallel to the screen. The point [s:t:0] is where all lines of the screen with direction (s, t) ``meet.''
-\item Every point has c not equal to 0 or c = 0, so $\mathbb P^2$ splits into $S_{1}$ and $S_{2}$, which is $\mathbb R^2$ together with $\mathbb P^1$. That is the ordinary plane plus a line at infinity with one point for each direction. Since $\mathbb P^1$ is R plus one point, $\mathbb P^2$ is $\mathbb R^2$ plus R plus one point.
-\item The same works with y = 1. The points [s:1:t] match $\mathbb R^2$ with image (s, 1, t), and the points [s:0:t] form the line at infinity [[0:1:0]], which is the xz-plane.
-\item With x = 1 the points [1:s:t] match $\mathbb R^2$, and the line at infinity is [[1:0:0]], the yz-plane, with points [0:s:t].
-\item Take the screen 3x - 2y + z = 4. In (a), the line at infinity is [[3:-2:1]]. In (b), points at infinity satisfy 3$v_{1}$ - 2$v_{2}$ + $v_{3}$ = 0, like [1:0:-3], [0:1:2], and [2:3:0]. In (c), $\alpha$ = [1:5:6] gives 3 - 10 + 6 = -1, which is not 0, so it is not at infinity, and scaling by $\lambda$ = -4 gives A = (-4, -20, -24). In (d), the parametrization (0, 0, 4) + s $\cdot$ (1, 0, -3) + t $\cdot$ (0, 1, 2) gives (s, t) = (-4, -20), while (0, -2, 0) + s $\cdot$ (1, 0, -3) + t $\cdot$ (2, 3, 0) gives (s, t) = (8, -6). The coordinates are different, but it is the same point.
-\item Take the general screen ax + by + cz = d. In (a), a screen misses O, so d is not 0, and dividing by d lets us assume d = 1. In (b), the line at infinity is [[a:b:c]]. In (c), with D = a $\cdot$ s + b $\cdot$ t + c $\cdot$ u, the image of [s:t:u] is A = (s, t, u) / D, which needs D not equal to 0. In (d), if c is not 0, use r($\sigma$, $\tau$) = (0, 0, 1 / c) + $\sigma$ $\cdot$ (c, 0, -a) + $\tau$ $\cdot$ (0, c, -b), and matching x and y gives $\sigma$ = s / (c $\cdot$ D) and $\tau$ = t / (c $\cdot$ D), with z agreeing. If c = 0, do the same with a or b.
+\item Exactly as in $\mathbb P^1$: $k=1$; $k\mapsto1/k$; $k,k'\mapsto kk'$.
+\item $\operatorname{span}\langle a,b,c\rangle=\operatorname{span}\langle a',b',c'\rangle$ iff $\langle a',b',c'\rangle=k\langle a,b,c\rangle$ with $k\ne0$ (same proof as WS5 \S5.2 Problem~2). So $[a:b:c]\mapsto\operatorname{span}\langle a,b,c\rangle$ is well defined and injective, and it is onto because every line through $O$ is spanned by any of its nonzero vectors.
+\item The plane $ax+by+cz=0$ is $\{\vec x:\vec n\cdot\vec x=0\}$ with $\vec n=\langle a,b,c\rangle$. If $\vec n'=k\vec n$ the equations have the same solutions. Conversely, if the two planes are equal, then $\vec n$ and $\vec n'$ both span the 1-dimensional orthogonal complement of that plane, so $\vec n'=k\vec n$. Hence lines of $\mathbb P^2$ are in bijection with classes $[\![a:b:c]\!]$.
+\item \textbf{Never.} $[a:b:c]\in[\![a:b:c]\!]$ would need $a^2+b^2+c^2=0$, i.e.\ $a=b=c=0$, which isn't allowed.
+\item $[\![\vec v]\!]=\{\vec x:\vec v\cdot\vec x=0\}$ is by definition the plane through $O$ with normal $\vec v$; replacing $\vec v$ by $k\vec v$ gives the same equation up to a factor.
+\item $[\vec v]\subseteq[\![\vec w]\!]$ iff $\vec w\cdot(\lambda\vec v)=0$ for all $\lambda$ iff $\vec v\cdot\vec w=0$.
+\item Since $\alpha\neq\beta$, $\vec v,\vec w$ are independent, so $\vec v\times\vec w\neq\vec0$. It is orthogonal to both $\vec v$ and $\vec w$, so by Problem~6 both points lie on $[\![\vec v\times\vec w]\!]$. The line through two points is unique, so $\alpha.\beta=[\![\vec v\times\vec w]\!]$.
+\item $\vec v\times\vec w\ne\vec0$ is orthogonal to $\vec v$ and $\vec w$, so by Problem~6 the point $[\vec v\times\vec w]$ lies on both lines. Their intersection is unique, so $\Lambda.\Gamma=[\vec v\times\vec w]$. (Notice this is literally the dual of Problem~7.)
+\item $\alpha,\beta,\gamma$ collinear $\iff$ the three lines through $O$ lie in one plane through $O$ $\iff$ $\vec u,\vec v,\vec w$ are linearly dependent $\iff$ $\det\begin{pmatrix}\vec u\\\vec v\\\vec w\end{pmatrix}=0$.
+\item $\Gamma,\Lambda,\Pi$ concurrent $\iff$ some nonzero $\vec x$ satisfies $\vec u\cdot\vec x=\vec v\cdot\vec x=\vec w\cdot\vec x=0$ $\iff$ the matrix with rows $\vec u,\vec v,\vec w$ has nontrivial kernel $\iff$ its determinant is $0$. (Same determinant as Problem~9. Duality again!)
+\item If $c\ne0$ then $[a:b:c]=\left[\frac ac:\frac bc:1\right]$. If $[s:t:1]=[s':t':1]$ then $k\cdot1=1$ forces $k=1$, so $(s,t)=(s',t')$. Every $(s,t)$ comes from $[s:t:1]$. So $[s:t:1]\mapsto(s,t)$ is a bijection $S_1\to\mathbb R^2$.
+\item $[s:t:1]$ meets the image plane $z=1$ at $(s,t,1)$. So $S_1$ is exactly the set of points that have an image in $z=1$, and the bijection is ``take the image and read off its $(x,y)$ coordinates'' in the standard parametrization of $z=1$.
+\item If $c=0$ then $(a,b)\ne(0,0)$, so the point is $[s:t:0]$ with $s,t$ not both $0$. It is not unique, since $[s:t:0]=[2s:2t:0]$. And $[s:t:0]=[s':t':0]$ iff $(s',t',0)=k(s,t,0)$ iff $(s',t')=k(s,t)$ iff $[s:t]=[s':t']$ in $\mathbb P^1$.
+\item $S_2$ is the set of points at infinity for the plane $z=1$: they lie in the $xy$-plane, which is the line at infinity $[\![0:0:1]\!]$. The point $[s:t:0]$ is where all lines of the plane $z=1$ with direction $(s,t)$ ``meet.''
+\item Every point has $c\neq0$ or $c=0$, so $\mathbb P^2=S_1\sqcup S_2\cong\mathbb R^2\sqcup\mathbb P^1$: the ordinary plane plus a projective line at infinity, with one point for each direction. And $\mathbb P^1$ is itself $\mathbb R\sqcup\{\infty\}$, so $\mathbb P^2=\mathbb R^2\sqcup\mathbb R\sqcup\{\text{pt}\}$.
+\item With $y=1$: $S_1'=\{[a:b:c]:b\ne0\}=\{[s:1:t]\}\leftrightarrow\mathbb R^2$ via $(s,t)$ (the image in $y=1$ is $(s,1,t)$), and $S_2'=\{[s:0:t]\}\cong\mathbb P^1$ is the line at infinity $[\![0:1:0]\!]$ (the $xz$-plane). The same proofs work with the coordinates relabeled.
+\item With $x=1$: $\{[1:s:t]\}\leftrightarrow\mathbb R^2$, and the line at infinity is $[\![1:0:0]\!]$, the $yz$-plane, made of the points $[0:s:t]$.
+\item $\mathcal P: 3x-2y+z=4$.
+\begin{enumerate}[label=(\alph*)]
+\item The parallel plane through $O$ is $3x-2y+z=0$: the line at infinity is $[\![3:-2:1]\!]$.
+\item Any $\vec v$ with $3v_1-2v_2+v_3=0$: for example $[1:0:-3]$, $[0:1:2]$, $[2:3:0]$.
+\item $3(1)-2(5)+6=-1\ne0$, so $\alpha=[1:5:6]$ is not at infinity. Scale by $\lambda$ with $-\lambda=4$: $A=(-4,-20,-24)$. (Check: $-12+40-24=4$.)
+\item With $\vec r(s,t)=\langle0,0,4\rangle+s\langle1,0,-3\rangle+t\langle0,1,2\rangle$: $(s,t)=(-4,-20)$, and $z=4+12-40=-24$ \checkmark. With a second parametrization $\langle0,-2,0\rangle+s\langle1,0,-3\rangle+t\langle2,3,0\rangle$: $-2+3t=-20$ gives $t=-6$, then $s+2t=-4$ gives $s=8$; $(s,t)=(8,-6)$ and $z=-3s=-24$ \checkmark. Different parametrizations, different answers, same point.
+\end{enumerate}
+\item $\mathcal P: ax+by+cz=d$.
+\begin{enumerate}[label=(\alph*)]
+\item An image plane does not pass through $O$, so $d\ne0$. Dividing by $d$ does not change the plane, so assume $d=1$.
+\item $[\![a:b:c]\!]$.
+\item Scale $\langle s,t,u\rangle$ by $\lambda$ with $\lambda(as+bt+cu)=1$:
+\[
+A=\frac{1}{as+bt+cu}\,(s,\,t,\,u),\qquad\text{which needs }as+bt+cu\ne0.
+\]
+\item If $c\neq0$: $\vec r(\sigma,\tau)=\left\langle0,0,\tfrac1c\right\rangle+\sigma\langle c,0,-a\rangle+\tau\langle0,c,-b\rangle$. Matching $x$ and y with (c), and writing $D=as+bt+cu$,
+\[
+\sigma=\frac{s}{cD},\qquad\tau=\frac{t}{cD},
+\]
+and the $z$-coordinate checks: $\frac1c-\frac{as+bt}{cD}=\frac{cu}{cD}=\frac uD$. (If $c=0$, use the same construction with $a$ or $b$ in place of $c$.)
+\end{enumerate}
 \end{enumerate}
 
 \subsection{Projective transformations, passive view (Section 6.4)}
 
-To avoid clashing with $a_{i}$, $b_{i}$, and $c_{i}$, I write the screen as r(s, t) = p + s $\cdot$ u + t $\cdot$ v, where p is a point on the screen and u and v are its two directions.
+To avoid a clash with the constants $a_i,b_i,c_i$, I write the image plane as $\vec r(s,t)=\vec p+s\vec u+t\vec v$.
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
-\item Take a point on the screen and divide by its z-coordinate to land on z = 1. This gives x = ($u_{1}$ $\cdot$ s + $v_{1}$ $\cdot$ t + $p_{1}$) / ($u_{3}$ $\cdot$ s + $v_{3}$ $\cdot$ t + $p_{3}$) and y = ($u_{2}$ $\cdot$ s + $v_{2}$ $\cdot$ t + $p_{2}$) / ($u_{3}$ $\cdot$ s + $v_{3}$ $\cdot$ t + $p_{3}$), which has the required form with $a_{i}$ = $u_{i}$, $b_{i}$ = $v_{i}$, and $c_{i}$ = $p_{i}$.
-\item Look at the horizontal lines t = k. In (a), the line is (p + k $\cdot$ v) + s $\cdot$ u, so it is the image of $\Lambda_{k}$ = [[(p + k $\cdot$ v) cross u]]. In (b), u is perpendicular to that cross product, so [u] is on $\Lambda_{k}$ for every k. In (c), u is parallel to the screen, so [u] is at infinity for it. In (d), [u] shows up in z = 1 at ($u_{1}$ / $u_{3}$, $u_{2}$ / $u_{3}$) if $u_{3}$ is not 0. In (e), letting s go to infinity in the formula gives $a_{1}$ / $a_{3}$ = $u_{1}$ / $u_{3}$, and the same for y, so the limit agrees.
-\item The vertical lines s = k work the same way with u and v swapped. The line (p + k $\cdot$ u) + t $\cdot$ v is the image of $\Gamma_{k}$ = [[(p + k $\cdot$ u) cross v]], the point [v] is on every $\Gamma_{k}$, it is at infinity for the screen, and it shows up in z = 1 at ($v_{1}$ / $v_{3}$, $v_{2}$ / $v_{3}$). The limit as t goes to infinity is ($b_{1}$ / $b_{3}$, $b_{2}$ / $b_{3}$), which is the same point.
-\item The lines t = m $\cdot$ s + k have direction u + m $\cdot$ v. In (a), the line is (p + k $\cdot$ v) + s $\cdot$ (u + m $\cdot$ v), the image of $\Pi_{m,k}$ = [[(p + k $\cdot$ v) cross (u + m $\cdot$ v)]]. In (b), $\gamma_{m}$ = [u + m $\cdot$ v] is on $\Pi_{m,k}$ for every k. In (c), $\gamma_{m}$ is at infinity, and all lines of slope m meet there. In (d), it shows up in z = 1 at (($u_{1}$ + m $\cdot$ $v_{1}$) / ($u_{3}$ + m $\cdot$ $v_{3}$), ($u_{2}$ + m $\cdot$ $v_{2}$) / ($u_{3}$ + m $\cdot$ $v_{3}$)). In (e), putting t = m $\cdot$ s + k and letting s go to infinity gives ($a_{1}$ + m $\cdot$ $b_{1}$) / ($a_{3}$ + m $\cdot$ $b_{3}$), and the same for y, so it agrees. The worksheet says $\beta$ here, but it means $\gamma_{m}$.
-\item These transformations form a group. The key is that F multiplies (s, t, 1) by the matrix M with rows ($a_{1}$, $b_{1}$, $c_{1}$), ($a_{2}$, $b_{2}$, $c_{2}$), ($a_{3}$, $b_{3}$, $c_{3}$) and then divides by the last coordinate. In (a), M = I gives the identity. In (b), if F goes with M and G goes with N, then F(G(s, t)) goes with M $\cdot$ N, because scalars do not matter. In (c), if det M is not 0, the map for $M^{-1}$ undoes F, and if det M = 0, M sends all of $\mathbb R^3$ into a plane through O, so all image points are on one line and F is not onto. The worksheet's determinant has rows and columns swapped, but det $M^{T}$ = det M, so it is the same condition.
-\item To go from any screen to any other screen, go through z = 1 in the middle. If (x, y) = $F_{1}$(s, t) from the first screen and (x, y) = $F_{2}$(s', t') from the second, the matrix of $F_{2}$ has columns u', v', p', which are independent because the second screen misses O. So $F_{2}$ is invertible, and (s', t') = $F_{2}^{-1}$($F_{1}$(s, t)) is a projective transformation by Problem 5.
+\item The projective point through $\vec r(s,t)$ meets $z=1$ at $\vec r(s,t)$ divided by its $z$-component. So
+\[
+(x,y)=\left(\frac{u_1s+v_1t+p_1}{u_3s+v_3t+p_3},\ \frac{u_2s+v_2t+p_2}{u_3s+v_3t+p_3}\right),
+\]
+which is the required form with $a_i=u_i$, $b_i=v_i$, $c_i=p_i$.
+\item Horizontal lines $t=k$.
+\begin{enumerate}[label=(\alph*)]
+\item The line $t=k$ is $\{(\vec p+k\vec v)+s\vec u\}$. The plane through $O$ containing it is spanned by $\vec p+k\vec v$ and $\vec u$ (independent, since otherwise the line would pass through $O$), with normal $(\vec p+k\vec v)\times\vec u$. So it is the image of $\Lambda_k=[\![(\vec p+k\vec v)\times\vec u]\!]$.
+\item $\vec u\cdot\big((\vec p+k\vec v)\times\vec u\big)=0$, so $[\vec u]\in\Lambda_k$ by Problem~6 of \S6.3.
+\item $\vec u$ is parallel to $\mathcal P$, so the line $[\vec u]$ never meets it (if $\lambda\vec u\in\mathcal P$, then $\lambda\vec u-\lambda\vec u=\vec0$ would be in $\mathcal P$ too).
+\item In $z=1$: $\left(\frac{u_1}{u_3},\frac{u_2}{u_3}\right)$ (assuming $u_3\neq0$).
+\item $\displaystyle\lim_{s\to\infty}\frac{a_1s+b_1k+c_1}{a_3s+b_3k+c_3}=\frac{a_1}{a_3}=\frac{u_1}{u_3}$, and similarly the $y$-coordinate tends to $\frac{u_2}{u_3}$. \checkmark
+\end{enumerate}
+\item Vertical lines $s=k$: same argument with $\vec u$ and $\vec v$ swapped. (a) The line is $(\vec p+k\vec u)+t\vec v$, the image of $\Gamma_k=[\![(\vec p+k\vec u)\times\vec v]\!]$. (b) $[\vec v]\in\Gamma_k$. (c) $\vec v\parallel\mathcal P$, so $[\vec v]$ is at infinity. (d) $\left(\frac{v_1}{v_3},\frac{v_2}{v_3}\right)$. (e) $\lim_{t\to\infty}$ of the formula is $\left(\frac{b_1}{b_3},\frac{b_2}{b_3}\right)=\left(\frac{v_1}{v_3},\frac{v_2}{v_3}\right)$. \checkmark
+\item Lines $t=ms+k$.
+\begin{enumerate}[label=(\alph*)]
+\item Points: $\vec p+s\vec u+(ms+k)\vec v=(\vec p+k\vec v)+s(\vec u+m\vec v)$. So the line is the image of $\Pi_{m,k}=[\![(\vec p+k\vec v)\times(\vec u+m\vec v)]\!]$.
+\item $\vec u+m\vec v$ is one of the two spanning vectors, so $\gamma_m=[\vec u+m\vec v]\in\Pi_{m,k}$ for every $k$.
+\item $\vec u+m\vec v$ is parallel to $\mathcal P$, so $\gamma_m$ is at infinity. All lines of slope $m$ meet at $\gamma_m$.
+\item $\left(\dfrac{u_1+mv_1}{u_3+mv_3},\ \dfrac{u_2+mv_2}{u_3+mv_3}\right)$.
+\item Setting $t=ms+k$ and letting $s\to\infty$:
+\[
+\frac{a_1s+b_1(ms+k)+c_1}{a_3s+b_3(ms+k)+c_3}\to\frac{a_1+mb_1}{a_3+mb_3}=\frac{u_1+mv_1}{u_3+mv_3},
+\]
+and similarly for $y$. That is the image of $\gamma_m$ (the worksheet says $\beta$, but it means $\gamma_m$). \checkmark
+\end{enumerate}
+\item The useful observation is that $F$ is ``multiply $(s,t,1)$ by the matrix $M=\begin{pmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{pmatrix}$, then divide by the third coordinate.''
+\begin{enumerate}[label=(\alph*)]
+\item The identity is $M=I$: $F(s,t)=\left(\frac s1,\frac t1\right)$.
+\item If $F\leftrightarrow M$ and $G\leftrightarrow N$, then $F(G(s,t))$ is $M$ applied to (a multiple of) $N(s,t,1)^T$, then dehomogenized. Scalar multiples don't matter, so $F\circ G\leftrightarrow MN$, which is again of the same form.
+\item If $\det M\neq0$, the map for $M^{-1}$ undoes $F$ by (b), and it is again a projective transformation. If $\det M=0$, then $M$ sends all of $\mathbb R^3$ into a plane through $O$, so all the image points lie on one line of the image plane, and $F$ cannot be onto. (The worksheet's determinant has the rows and columns swapped; $\det M^T=\det M$, so it's the same condition.)
+\end{enumerate}
+\item \textbf{Two steps.} By Problem~1, $(x,y)=F_1(s,t)$ (from $\mathcal P$ to $z=1$) and $(x,y)=F_2(s',t')$ (from $\mathcal P'$ to $z=1$). The matrix of $F_2$ has columns $\vec u',\vec v',\vec p'$, which are independent because $\vec p'$ is not in the plane spanned by $\vec u',\vec v'$ (else $\mathcal P'$ would pass through $O$), so $F_2$ is invertible. Then $(s',t')=F_2^{-1}(F_1(s,t))$, a projective transformation by Problem~5.
 \end{enumerate}
 
 \subsection{Projective transformations, active view (Section 6.5)}
