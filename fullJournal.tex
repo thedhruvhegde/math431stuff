@@ -1,0 +1,2341 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\tikzset{
+  every node/.style={font=\small},
+  pt/.style={circle,fill,inner sep=1.3pt},
+  arr/.style={-{Stealth[length=2mm]}}
+}
+
+\title{\textbf{Mathematical Journal}\\[0.35em]
+\large Math 431, Worksheets 2--7: Euclidean, Projective, and Inversive Geometry}
+\author{Dhruv Hegde}
+\date{Fall 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\vspace{1em}
+
+\begin{abstract}
+\noindent
+This journal is an elaboration of classroom notes for Module~1, written so that a reader who was not in class can still follow the argument. It records the definitions, theorems, and proofs that organize the first four topics: five classical triangle theorems that look like isolated tricks; what is actually Euclidean about Euclidean geometry; directed segments and cut ratios; and the pair of identities that make Ceva's theorem and Menelaus's theorem two sides of one computation. The final worked section answers the handout questions from Sections~3.3--3.7 and includes the intermediate calculations, not only the final results.
+
+The journal then continues through the rest of the course worksheets: every problem of Worksheet~2 (the four concurrence theorems), the remaining parts of Worksheet~3 (affine transformations, Menelaus, and the equivalence of Ceva and Menelaus), Worksheet~4 (Desargues, Pappus, duality), Worksheets~5 and~6 (the projective line and plane, cross ratio, projective transformations), and Worksheet~7 (inversion in a circle). Where I think a worksheet statement has a typo or needs an extra hypothesis, I say so and explain why.
+\end{abstract}
+
+\section{Overture: five theorems in search of a theory}
+
+A first geometry course often feels like a sequence of diagrams in which extra lines appear and then three lines meet, or three points line up. Each proof is a short chase of similar triangles. Each theorem is true. What is missing is a sense of what the theorems are instances of.
+
+This section puts five such results on the table before any systematic language is built. They are not the only five one could choose. They are five that keep appearing, that look metric at first glance, and that later split cleanly according to how much Euclidean structure they actually use. The rest of the module will not prove all five in full. It will prove Ceva and Menelaus carefully, after signed ratios are in place, and it will recover the medians, the internal angle bisectors, and the altitudes as corollaries. The perpendicular bisectors and the Euler line remain as reminders that Euclidean geometry is larger than a product of three cut ratios.
+
+\subsection{Medians}
+
+\begin{theorem}[Concurrency of medians]
+In a triangle $ABC$, the three medians are concurrent. The common point $G$ is the centroid. It trisects each median, with the longer piece toward the vertex, so that if $D$ is the midpoint of $BC$ then $\overline{AG}=2\,\overline{GD}$.
+\end{theorem}
+
+The usual school proofs use a midline and similar triangles, or vectors, or coordinates. Any of those proofs works. None of them explains why the same pattern, three lines from vertices to opposite sides, will keep succeeding for completely different choices of the three feet.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.2,0);
+  \coordinate (C) at (1.7,3.3);
+  \coordinate (D) at ($(B)!0.5!(C)$);
+  \coordinate (E) at ($(C)!0.5!(A)$);
+  \coordinate (F) at ($(A)!0.5!(B)$);
+  \coordinate (G) at (barycentric cs:A=1,B=1,C=1);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (A)--(D) (B)--(E) (C)--(F);
+  \foreach \P/\lab/\pos in {A/A/below left,B/B/below right,C/C/above,D/D/right,E/E/left,F/F/below,G/G/above left} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+\subsection{Altitudes}
+
+\begin{theorem}[Concurrency of altitudes]
+In a triangle $ABC$, the three altitudes are concurrent. The common point is the orthocenter $H$.
+\end{theorem}
+
+Right angles are essential in the construction, so the statement looks as if it needs the Euclidean inner product. In an acute triangle the picture is friendly. In an obtuse triangle $H$ falls outside the triangle, which already hints that ``the foot on the opposite side'' should be allowed to lie on the line through the side, not only on the segment.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.4,0);
+  \coordinate (C) at (1.4,3.1);
+  \coordinate (D) at (1.4,0);
+  \coordinate (F) at ($(A)!(B)!(C)$);
+  \coordinate (H) at (intersection of C--D and B--F);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (C)--(D) (B)--(F) (A)--(H);
+  \draw ($(D)+(0.22,0)$)--++(0,0.22)--++(-0.22,0);
+  \foreach \P/\lab/\pos in {A/A/below left,B/B/below right,C/C/above,D/D/below,H/H/above right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+\subsection{Angle bisectors}
+
+\begin{theorem}[Concurrency of internal angle bisectors]
+In a triangle $ABC$, the three internal angle bisectors are concurrent. The common point is the incenter $I$, which is the center of the unique incircle.
+\end{theorem}
+
+The usual proof uses the angle bisector theorem, which is already a ratio statement on the opposite side, and then a ratio chase. Even this ``angle'' theorem is secretly a theorem about how a ray from a vertex cuts the opposite side-line.
+
+\subsection{Perpendicular bisectors}
+
+\begin{theorem}[Concurrency of perpendicular bisectors]
+The perpendicular bisectors of the three sides of a triangle are concurrent. The common point is the circumcenter $O$, the center of the unique circumcircle.
+\end{theorem}
+
+This one is not a cevian theorem. The lines are not drawn from $A$, $B$, $C$ to the opposite sides. They are the loci of points equidistant from pairs of vertices. It is included here because it completes the classical four-centers picture, and because $O$, $G$, and $H$ are not independent once a Euclidean metric is present.
+
+\subsection{The Euler line}
+
+\begin{theorem}[Euler line]
+In a triangle that is not equilateral, the orthocenter $H$, the centroid $G$, and the circumcenter $O$ are collinear, and $G$ divides the segment $HO$ in the ratio $2:1$, with $\overline{HG}=2\,\overline{GO}$.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \coordinate (A) at (0,0.2);
+  \coordinate (B) at (5.6,0);
+  \coordinate (C) at (1.8,3.4);
+  \coordinate (G) at (barycentric cs:A=1,B=1,C=1);
+  \coordinate (F) at ($(A)!0.5!(B)$);
+  \coordinate (O) at ($(F)!1.15!(G)$);
+  \coordinate (H) at ($(G)!-0.5!(O)$);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[very thick] (H)--(O);
+  \foreach \P/\lab/\pos in {A/A/below left,B/B/below right,C/C/above,H/H/left,G/G/above,O/O/right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+This is the moment where the first four theorems stop feeling like four separate miracles. The same triangle produces several concurrent triples, and three of the resulting points are forced to line up with a definite ratio.
+
+A short vector proof is worth recording now, even though it uses more Euclidean structure than Ceva will need. Place the circumcenter at the origin of the vector plane, so that $\overrightarrow{O}=\mathbf{0}$ and $|\overrightarrow{A}|=|\overrightarrow{B}|=|\overrightarrow{C}|=R$. Then $\overrightarrow{A}\cdot\overrightarrow{A}=\overrightarrow{B}\cdot\overrightarrow{B}=\overrightarrow{C}\cdot\overrightarrow{C}$. The centroid is
+\[
+\overrightarrow{G}=\frac{\overrightarrow{A}+\overrightarrow{B}+\overrightarrow{C}}{3}.
+\]
+In Euclidean geometry one also has the identity $\overrightarrow{H}=\overrightarrow{A}+\overrightarrow{B}+\overrightarrow{C}$ when $O$ is the origin, which is equivalent to $\overrightarrow{H}=3\overrightarrow{G}$. Therefore $G$ lies on the segment $HO$ (or on the line $HO$, in any case) and $\overrightarrow{H}-\overrightarrow{G}=2(\overrightarrow{G}-\overrightarrow{O})$. That is the ratio $2:1$.
+
+The coordinate proof is short. What it does not explain is why concurrence and collinearity statements of this flavor keep having product-of-ratios conclusions.
+
+\subsection{What the five theorems are searching for}
+
+The five theorems are searching for a theory in two senses.
+
+First, a unifying incidence theory. Many of the conclusions are of the form ``three lines meet'' or ``three points line up.'' Lengths and angles are used in the constructions, but the punchline is often more primitive than the Euclidean metric.
+
+Second, a unifying computational theory. When the construction is made from vertices to opposite sides, as with medians, altitudes, and bisectors, the concurrency criterion is the same shape of product of three ratios. That criterion is Ceva's theorem. When the interesting object is a line cutting the three side-lines of a triangle, the collinearity criterion is Menelaus's theorem, and the formula is the same product with a change of sign.
+
+The overture is therefore a promise. The five theorems are evidence that Euclidean geometry, once one looks past the diagrams, is organized by signed ratios on lines and by a small number of incidence identities.
+
+\section{History and meta-theory: what is Euclidean about Euclidean geometry?}
+
+\subsection{Euclid and the parallel postulate}
+
+``Euclidean geometry'' is often used as a synonym for school geometry with ruler and compass. Historically that usage is both convenient and imprecise.
+
+Euclid's \emph{Elements}, written around 300~BCE, organizes plane geometry as a sequence of propositions from definitions, common notions, and postulates. The first four postulates are comparatively modest: a unique line through two points, the indefinite extension of a segment, a circle with given center and radius, and the equality of all right angles. The fifth is the parallel postulate. In Euclid's wording, if two lines are cut by a transversal so that the interior angles on one side sum to less than two right angles, then the two lines meet on that side.
+
+For two thousand years people tried to deduce the fifth postulate from the first four. The attempts produced many equivalent formulations. Playfair's version is the cleanest for a modern course: through a point not on a given line there is at most one line parallel to the given line. The attempts also produced, by the nineteenth century, the discovery that the fifth postulate is independent. There are consistent geometries in which it fails. In hyperbolic geometry there are infinitely many parallels through a point not on a line. On the sphere, great circles always meet, so the Euclidean notion of parallelism is absent.
+
+One precise meaning of Euclidean is therefore this: the geometry of the plane in which the parallel postulate holds, together with a modern supply of incidence, order, congruence, and continuity axioms.
+
+\subsection{Hilbert and the decision to stop pretending Euclid was complete}
+
+Euclid's proofs occasionally rely on unstated betweenness or continuity facts. The usual school example is a circle-circle intersection that is drawn as obvious. Hilbert's \emph{Grundlagen der Geometrie} (1899) rebuilt the subject with explicit axioms. For this journal the moral matters more than the full list.
+
+\begin{itemize}[leftmargin=1.3em]
+  \item Incidence says which points lie on which lines.
+  \item Order, or betweenness, says which point lies between two others.
+  \item Congruence says when segments and angles may be superimposed.
+  \item Parallelism is the Euclidean fork in the road.
+  \item Continuity keeps the line from having holes, in one technical sense or another.
+\end{itemize}
+
+When a theorem uses only incidence and order, it is not using the Euclidean metric even if we drew it on Euclidean paper. When a theorem uses congruence of segments but never the uniqueness of a parallel, it may already be true in absolute geometry, the common part of Euclidean and hyperbolic geometry. When a theorem needs $\angle BAC+\angle ABC+\angle ACB=180^\circ$, or the Pythagorean theorem, or similar triangles whose similarity ratio comes from intercepts on parallels, it is genuinely Euclidean in the parallel-postulate sense.
+
+\subsection{Klein and the classification by transformations}
+
+A second precise meaning of Euclidean comes from Klein's Erlangen program of 1872. A geometry is a space together with a group of allowed transformations, and the theorems are the statements invariant under that group.
+
+Under that view one distinguishes at least four layers.
+
+\begin{itemize}[leftmargin=1.3em]
+  \item Projective geometry keeps incidence, cross ratios, and collineations. Distances and angles are gone. Pappus and Desargues live here naturally.
+  \item Affine geometry keeps parallelism and ratios of lengths along the same line, or along parallel lines. Directed cut ratios are affine invariants. Ceva and Menelaus, in their signed-ratio forms, are affine theorems that happen to be taught in a Euclidean class.
+  \item Similarity geometry keeps angles and ratios of lengths, but not an absolute scale.
+  \item Euclidean geometry in the rigid sense keeps distances and angles. The group is the rigid motions: translations, rotations, and reflections, sometimes enlarged by glides.
+\end{itemize}
+
+This is the meta-theoretic point that saves the overture from being a pile of tricks. The Euler line uses genuine Euclidean metric structure, because the orthocenter and circumcenter are metric constructions. The concurrence of medians is affine: it survives under linear maps that wreck circles and right angles. Angle bisectors sit in between, because bisecting an angle is a similarity notion, not a purely affine one.
+
+\subsection{What this module treats as Euclidean}
+
+In this module, Euclidean geometry means the geometry of the Euclidean plane with the usual incidence and betweenness of lines and points; directed distances along a line; signed areas of triangles; the parallel postulate, used freely through similar triangles and intercept theorems; and the standard trigonometric functions of Euclidean angles, when the trigonometric form of Ceva is stated.
+
+Coordinates are allowed as a check, but they are not required for the main proofs. Hyperbolic geometry is not developed. The historical remark is only this: if a proof never uses a fact that fails in affine geometry, the theorem is more than Euclidean, and that is a feature. Ceva and Menelaus are the best examples. They are usually sold as Euclidean triangle theorems. Their natural home is signed ratios on the side-lines of a triangle, which is affine data.
+
+\section{Directed segments and cut ratios}
+
+Unsigned lengths make concurrence lemmas awkward as soon as a foot falls outside a segment. The orthocenter of an obtuse triangle is the standard picture. Signed quantities look like extra bureaucracy until the first converse proof, when they start cancelling instead of producing casework.
+
+\subsection{Orienting a line}
+
+Fix a line $\ell$. Choose a direction on $\ell$, called the positive direction. Once that is done, the directed segment from $A$ to $B$ is assigned a real number: the Euclidean distance if the direction from $A$ to $B$ agrees with the orientation, and the negative of that distance otherwise.
+
+\begin{definition}[Directed length]
+If $A$ and $B$ lie on an oriented line, the directed length $\overline{AB}$ is a real number satisfying
+\[
+\overline{AB}=-\overline{BA},\qquad \overline{AB}+\overline{BC}=\overline{AC}
+\]
+for any third point $C$ on the same line. The second identity is Chasles' relation. In particular $\overline{AA}=0$.
+\end{definition}
+
+The second identity is the whole point. It holds whether or not $B$ lies between $A$ and $C$. Unsigned lengths cannot add that way without cases.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[arr] (-0.4,0)--(7.2,0) node[right] {$\ell$};
+  \foreach \x/\lab in {0.8/A,2.6/B,5.4/C} {
+    \node[pt,label=below:$\lab$] at (\x,0) {};
+  }
+  \draw[arr,thick] (0.8,0.35)--(5.4,0.35) node[midway,above] {$\overline{AC}=\overline{AB}+\overline{BC}$};
+\end{tikzpicture}
+\end{center}
+
+The orientation of $\ell$ is a global choice. If it is reversed, every directed length on $\ell$ flips sign. Ratios of two directed lengths on the same line are therefore independent of the orientation, because numerator and denominator flip together.
+
+\subsection{Cut ratios}
+
+\begin{definition}[Cut ratio]
+Let $A$ and $B$ be distinct points, and let $P$ lie on the line $AB$. The cut ratio of $P$ with respect to $\overrightarrow{AB}$ is
+\[
+k=\frac{\overline{AP}}{\overline{PB}}.
+\]
+One also says that $P$ divides $AB$ in the ratio $\overline{AP}:\overline{PB}$.
+\end{definition}
+
+\begin{example}
+If $P$ is the midpoint of $AB$, then $\overline{AP}=\overline{PB}$, so $k=1$. If $P$ lies on the ray beyond $B$, then $\overline{AP}$ and $\overline{PB}$ have opposite signs, so $k$ is negative. If $P$ lies on the ray behind $A$, then $k$ is negative as well. Negative cut ratios are not pathologies. They are the correct description of external division.
+\end{example}
+
+\begin{proposition}[Section formula]
+If $P$ divides $AB$ in the directed ratio $\overline{AP}:\overline{PB}=\lambda:\mu$, then as position vectors from any origin,
+\[
+\overrightarrow{P}=\frac{\mu\,\overrightarrow{A}+\lambda\,\overrightarrow{B}}{\lambda+\mu},
+\]
+provided $\lambda+\mu\neq 0$. The excluded case $\lambda+\mu=0$ would mean $\overline{AP}=-\overline{PB}$, hence $\overline{AB}=0$ by Chasles, which is impossible for distinct $A$ and $B$.
+\end{proposition}
+
+\begin{proof}
+Write $\overrightarrow{P}-\overrightarrow{A}=\overrightarrow{AP}$ and $\overrightarrow{B}-\overrightarrow{P}=\overrightarrow{PB}$. The hypothesis $\overline{AP}/\overline{PB}=\lambda/\mu$ becomes the vector equation
+\[
+\mu(\overrightarrow{P}-\overrightarrow{A})=\lambda(\overrightarrow{B}-\overrightarrow{P}).
+\]
+Collecting terms in $\overrightarrow{P}$ gives $(\lambda+\mu)\overrightarrow{P}=\mu\overrightarrow{A}+\lambda\overrightarrow{B}$. If $\mu=0$ then $P=B$ and the displayed formula collapses to $\overrightarrow{P}=\overrightarrow{B}$ upon taking $\lambda=1$.
+\end{proof}
+
+\subsection{Three points on a line}
+
+\begin{lemma}[Closed chain on a line]
+If $A$, $B$, $C$ are collinear, then
+\[
+\overline{AB}+\overline{BC}+\overline{CA}=0.
+\]
+\end{lemma}
+
+\begin{proof}
+Chasles gives $\overline{AB}+\overline{BC}=\overline{AC}=-\overline{CA}$.
+\end{proof}
+
+This is the one-dimensional prototype of Menelaus. A signed sum around a closed chain of collinear points is rigid. Menelaus lifts the same idea off a single line and onto the three side-lines of a triangle.
+
+\subsection{Signed areas}
+
+Directed lengths live on a line. For Ceva one also needs a two-dimensional signed quantity.
+
+\begin{definition}[Signed area]
+The signed area $[ABC]$ is the usual area of triangle $ABC$ if the ordered triple $(A,B,C)$ is positively oriented, say counterclockwise, and the negative of that area if the orientation is clockwise. Then
+\[
+[ABC]=[BCA]=[CAB]=-[ACB]=-[BAC]=-[CBA],
+\]
+and $[ABC]=0$ if and only if $A$, $B$, $C$ are collinear.
+\end{definition}
+
+The computational fact used constantly below is that signed areas with the same height add along a line.
+
+\begin{lemma}[Areas along a line]
+If $D$ lies on the line $BC$, then
+\[
+\frac{[ABD]}{[ADC]}=\frac{\overline{BD}}{\overline{DC}}.
+\]
+\end{lemma}
+
+\begin{proof}
+The triangles $ABD$ and $ADC$ have the same height from $A$ to the line $BC$. Their signed bases on the oriented line $BC$ are $\overline{BD}$ and $\overline{DC}$. The ratio of signed areas is therefore the ratio of signed bases.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (1.2,3.0);
+  \coordinate (B) at (0,0);
+  \coordinate (D) at (2.3,0);
+  \coordinate (C) at (5.2,0);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (A)--(D);
+  \foreach \P/\lab/\pos in {A/A/above,B/B/below left,D/D/below,C/C/below right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+A second form of the same lemma will be used for barycentric coordinates. If $P$ is a point not on line $BC$, the numbers
+\[
+a=[PBC],\qquad b=[PCA],\qquad c=[PAB]
+\]
+are the signed areas of the three corner triangles. They serve as masses at $A$, $B$, $C$ whose barycenter is $P$.
+
+\subsection{Why the signs are worth the annoyance}
+
+Without signs, Ceva and Menelaus split into internal and external cases, and the converses acquire extra hypotheses such as ``the three feet are internal, or exactly two are external.'' With signs, one identity covers the internal cevians, the external cevians, and mixed configurations. The product equals $+1$ or $-1$, and the converse is clean.
+
+A practical convention used below: when a ratio $\dfrac{BD}{DC}$ appears in a Ceva or Menelaus product, it means the directed ratio $\dfrac{\overline{BD}}{\overline{DC}}$ on the line $BC$. The orientation of that line need not be recorded, because each ratio is orientation-invariant.
+
+\section{Ceva's theorem}
+
+\subsection{The configuration}
+
+Let $ABC$ be a triangle, meaning three noncollinear points. A cevian from $A$ is a line through $A$ that meets the line $BC$ at a point $D$ distinct from $B$ and $C$. Likewise, cevians from $B$ and $C$ meet the lines $CA$ and $AB$ at $E$ and $F$ respectively.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+  \coordinate (A) at (0.2,3.4);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5.4,0);
+  \coordinate (D) at (3.2,0);
+  \coordinate (E) at ($(C)!0.45!(A)$);
+  \coordinate (F) at ($(A)!0.4!(B)$);
+  \coordinate (P) at (intersection of A--D and B--E);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (A)--(D) (B)--(E) (C)--(F);
+  \foreach \Q/\lab/\pos in {A/A/above,B/B/below left,C/C/below right,D/D/below,E/E/right,F/F/left,P/P/above right} {
+    \node[pt,label=\pos:$\lab$] at (\Q) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}[Ceva, directed form]
+The cevians $AD$, $BE$, $CF$ are concurrent if and only if
+\begin{equation}
+\label{eq:ceva}
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}=1.
+\end{equation}
+\end{theorem}
+
+The identity is due to Giovanni Ceva in 1678. The trigonometric form is older in pieces. The directed form is the one that belongs in a modern course.
+
+\subsection{Forward implication, by barycentric masses}
+
+Assume $AD$, $BE$, and $CF$ meet at a point $P$ not on the side-lines. Define signed areas
+\[
+a=[PBC],\qquad b=[PCA],\qquad c=[PAB].
+\]
+Then $P$ is the barycenter of masses $a$, $b$, $c$ at $A$, $B$, $C$. Restricting to the line $BC$, the point $D=AP\cap BC$ is the barycenter of masses $b$ at $B$ and $c$ at $C$, so
+\[
+\overrightarrow{D}=\frac{b\,\overrightarrow{B}+c\,\overrightarrow{C}}{b+c}.
+\]
+The section formula says that this is the point with $\overline{BD}:\overline{DC}=c:b$. Hence
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{c}{b}=\frac{[PAB]}{[PCA]}.
+\]
+Cycling the vertices,
+\[
+\frac{\overline{CE}}{\overline{EA}}=\frac{a}{c}=\frac{[PBC]}{[PAB]},
+\qquad
+\frac{\overline{AF}}{\overline{FB}}=\frac{b}{a}=\frac{[PCA]}{[PBC]}.
+\]
+The product of the three ratios is $1$. This is \eqref{eq:ceva}.
+
+\subsection{Converse}
+
+Conversely, suppose \eqref{eq:ceva} holds, and suppose $AD$ and $BE$ meet at a point $P$. Let the line $CP$ meet the line $AB$ at $F'$. Apply the forward implication to the concurrent triple $AD$, $BE$, $CF'$:
+\[
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF'}}{\overline{F'B}}=1.
+\]
+The hypothesis says that the same product with $F$ in place of $F'$ equals $1$. Therefore
+\[
+\frac{\overline{AF'}}{\overline{F'B}}=\frac{\overline{AF}}{\overline{FB}}.
+\]
+A point on the line $AB$ is uniquely determined by its cut ratio with respect to $A$ and $B$. Hence $F'=F$, so $C$, $P$, and $F$ are collinear, and the three cevians meet at $P$.
+
+If $AD$ is parallel to $BE$, there is no point $P$ in the affine plane. In these notes the theorem is understood for configurations in which the relevant intersections exist.
+
+\subsection{Trigonometric Ceva}
+
+\begin{theorem}[Trigonometric Ceva]
+The cevians $AD$, $BE$, $CF$ are concurrent if and only if
+\begin{equation}
+\label{eq:trceva}
+\frac{\sin\angle BAD}{\sin\angle CAD}\cdot\frac{\sin\angle CBE}{\sin\angle ABE}\cdot\frac{\sin\angle ACF}{\sin\angle BCF}=1,
+\end{equation}
+where the sines are signed in the same way as oriented angles. For the all-internal case, unsigned sines already suffice.
+\end{theorem}
+
+\begin{proof}
+Apply the law of sines in triangles $ABD$ and $ACD$:
+\[
+\frac{\overline{BD}}{\sin\angle BAD}=\frac{\overline{AB}}{\sin\angle ADB},
+\qquad
+\frac{\overline{DC}}{\sin\angle CAD}=\frac{\overline{AC}}{\sin\angle ADC}.
+\]
+The angles $\angle ADB$ and $\angle ADC$ are adjacent on a straight line, so they sum to $\pi$ and have equal sines. Therefore
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{\sin\angle BAD}{\sin\angle CAD}\cdot\frac{\overline{AB}}{\overline{AC}}.
+\]
+Cycle the identity around the triangle:
+\begin{align*}
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}
+&=
+\left(\frac{\sin\angle BAD}{\sin\angle CAD}\cdot\frac{\overline{AB}}{\overline{AC}}\right)
+\left(\frac{\sin\angle CBE}{\sin\angle ABE}\cdot\frac{\overline{BC}}{\overline{BA}}\right)
+\left(\frac{\sin\angle ACF}{\sin\angle BCF}\cdot\frac{\overline{CA}}{\overline{CB}}\right).
+\end{align*}
+The side-length factors cancel:
+\[
+\frac{\overline{AB}}{\overline{AC}}\cdot\frac{\overline{BC}}{\overline{BA}}\cdot\frac{\overline{CA}}{\overline{CB}}=1.
+\]
+Thus the Ceva product of directed side ratios equals the trigonometric product. Concurrent cevians occur if and only if either product equals $1$.
+\end{proof}
+
+\subsection{Corollaries that recover the overture}
+
+\begin{corollary}[Medians]
+If $D$, $E$, $F$ are midpoints, then each directed ratio equals $1$, so the product in \eqref{eq:ceva} equals $1$, so the medians are concurrent.
+\end{corollary}
+
+\begin{lemma}[Angle bisector theorem]
+If the internal bisector of $\angle BAC$ meets line $BC$ at $D$, then
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{\overline{AB}}{\overline{AC}}.
+\]
+\end{lemma}
+
+\begin{proof}
+This is trigonometric Ceva's local identity, or a direct law-of-sines argument. In triangles $ABD$ and $ACD$ the angles at $A$ are equal, and $\sin\angle ADB=\sin\angle ADC$, so $\overline{BD}/\overline{DC}=\overline{AB}/\overline{AC}$.
+\end{proof}
+
+\begin{corollary}[Internal angle bisectors]
+By the angle bisector theorem,
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{\overline{AB}}{\overline{AC}},
+\qquad
+\frac{\overline{CE}}{\overline{EA}}=\frac{\overline{BC}}{\overline{BA}},
+\qquad
+\frac{\overline{AF}}{\overline{FB}}=\frac{\overline{CA}}{\overline{CB}}.
+\]
+The product is $1$, so the internal bisectors are concurrent. External bisectors correspond to negative ratios and produce the excenters.
+\end{corollary}
+
+\begin{corollary}[Altitudes]
+If $AD$, $BE$, $CF$ are altitudes in an acute triangle, then in triangle $ABD$ one has $\angle ADB=\pi/2$ and $\angle ABD=B$, so $\angle BAD=\pi/2-B$. Likewise $\angle CAD=\pi/2-C$. Therefore
+\[
+\frac{\sin\angle BAD}{\sin\angle CAD}=\frac{\cos B}{\cos C}.
+\]
+Cycling gives
+\[
+\frac{\cos B}{\cos C}\cdot\frac{\cos C}{\cos A}\cdot\frac{\cos A}{\cos B}=1.
+\]
+Trigonometric Ceva applies, so the altitudes are concurrent. In the obtuse case the same identity holds with signed sines. This corollary uses a genuinely Euclidean fact, namely $A+B+C=\pi$.
+\end{corollary}
+
+The perpendicular bisectors are not a Ceva configuration, and the Euler line is a metric relation among centers rather than a cevian product. They remain in the overture as reminders that Euclidean geometry is larger than Ceva. What Ceva does unify is every concurrence of three vertex-to-side lines.
+
+\section{Menelaus's theorem}
+
+\subsection{The configuration}
+
+A transversal of triangle $ABC$ is a line $\ell$ that meets the side-lines $BC$, $CA$, and $AB$ at $D$, $E$, and $F$ respectively. In the generic statement the transversal does not pass through a vertex.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \clip (-0.7,-0.8) rectangle (6.5,4.1);
+  \coordinate (A) at (1.8,3.2);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5.4,0);
+  \coordinate (D) at (3.4,0);
+  \coordinate (F) at (0.72,1.28);
+  \coordinate (E) at (intersection of F--D and A--C);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[very thick] ($(F)!-0.55!(D)$)--($(D)!-0.55!(F)$);
+  \foreach \Q/\lab/\pos in {A/A/above,B/B/below left,C/C/below right,D/D/below,E/E/right,F/F/left} {
+    \node[pt,label=\pos:$\lab$] at (\Q) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+In the usual school picture, the transversal cuts two sides internally and the third side-line externally. Signed ratios absorb that case distinction.
+
+\begin{theorem}[Menelaus, directed form]
+The points $D$ on line $BC$, $E$ on line $CA$, and $F$ on line $AB$ are collinear if and only if
+\begin{equation}
+\label{eq:men}
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}=-1.
+\end{equation}
+\end{theorem}
+
+Menelaus of Alexandria, around 100~CE, proved a spherical version. The planar signed form is the one that sits next to Ceva.
+
+The left-hand side is the same product as in Ceva. Concurrent cevians give $+1$. A collinear triple of feet gives $-1$. That is the theory the overture was looking for, at least for triangle side-lines.
+
+\subsection{Proof by barycentric coordinates}
+
+Write barycentric coordinates with respect to $ABC$:
+\[
+D=(0:d_B:d_C),\qquad
+E=(e_A:0:e_C),\qquad
+F=(f_A:f_B:0).
+\]
+From the section formula as used in the Ceva proof,
+\[
+\frac{\overline{BD}}{\overline{DC}}=\frac{d_C}{d_B},\qquad
+\frac{\overline{CE}}{\overline{EA}}=\frac{e_A}{e_C},\qquad
+\frac{\overline{AF}}{\overline{FB}}=\frac{f_B}{f_A}.
+\]
+Three points with barycentrics $X$, $Y$, $Z$ are collinear if and only if
+\[
+\det
+\begin{pmatrix}
+x_A & x_B & x_C \\
+y_A & y_B & y_C \\
+z_A & z_B & z_C
+\end{pmatrix}
+=0.
+\]
+Substituting $D$, $E$, $F$ gives
+\[
+\det
+\begin{pmatrix}
+0 & d_B & d_C \\
+e_A & 0 & e_C \\
+f_A & f_B & 0
+\end{pmatrix}
+=
+d_B e_C f_A + d_C e_A f_B.
+\]
+The determinant vanishes if and only if $d_B e_C f_A + d_C e_A f_B=0$, which rearranges to
+\[
+\frac{d_C}{d_B}\cdot\frac{e_A}{e_C}\cdot\frac{f_B}{f_A}=-1,
+\]
+provided no denominator vanishes, that is, provided no foot is a vertex. The left-hand side is exactly the Menelaus product. This proves both directions at once.
+
+\subsection{A synthetic sketch with a parallel}
+
+Assume $D$, $E$, $F$ are collinear. Through $B$ draw the line parallel to the transversal $DEF$, and let it meet line $AC$ at $K$. Thales' intercept theorem on the two parallels produces
+\[
+\frac{\overline{AF}}{\overline{FB}}=\frac{\overline{AE}}{\overline{EK}}
+\]
+and relates $\overline{BD}/\overline{DC}$ to a ratio along $AC$ involving $K$ and $E$. Chasing the three intercepts produces $-1$, because the parallel forces one directed ratio to reverse relative to the boundary orientation of the triangle. The barycentric argument above is the same chase without drawing the extra parallel, and it is the proof this journal relies on.
+
+\subsection{Menelaus versus Ceva}
+
+Both theorems talk about three points, one on each side-line of $ABC$, and both compute
+\[
+\Pi=\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}.
+\]
+\begin{itemize}[leftmargin=1.3em]
+  \item $\Pi=+1$ if and only if $AD$, $BE$, $CF$ are concurrent. That is Ceva.
+  \item $\Pi=-1$ if and only if $D$, $E$, $F$ are collinear. That is Menelaus.
+\end{itemize}
+One cannot have both at once in a nondegenerate triangle. A point $P$ in the interior gives three internal feet and $\Pi=+1$, while a transversal cannot cut all three side interiors, because a line meets a triangle in at most two side interiors. The signed language makes that incompatibility algebraic rather than pictorial.
+
+\subsection{A worked example}
+
+\begin{example}
+Let $ABC$ be a triangle, and let a line $\ell$ meet $AB$ at its midpoint $F$ and meet line $BC$ at the point $D$ with $\overline{BD}=2\,\overline{DC}$. Where does $\ell$ meet line $CA$?
+\end{example}
+
+Menelaus gives
+\[
+\frac{\overline{BD}}{\overline{DC}}\cdot\frac{\overline{CE}}{\overline{EA}}\cdot\frac{\overline{AF}}{\overline{FB}}=-1.
+\]
+Here $\overline{BD}/\overline{DC}=2$ and $\overline{AF}/\overline{FB}=1$, so
+\[
+2\cdot\frac{\overline{CE}}{\overline{EA}}\cdot 1=-1,
+\]
+hence $\overline{CE}/\overline{EA}=-1/2$. Thus $E$ divides $CA$ externally. Chasles gives $\overline{CE}+\overline{EA}=\overline{CA}$. Substituting $\overline{EA}=-2\,\overline{CE}$ yields $-\overline{CE}=\overline{CA}$, so $\overline{CE}=-\overline{CA}$. Therefore $C$ lies between $E$ and $A$, and $EC=CA$.
+
+\section{Worksheet 2: the four concurrence conjectures, explored and proved}
+
+This section is my record of Worksheet~2. The worksheet first asked us to play with the four classical triangle constructions in GeoGebra and then to prove each concurrence. I write down what I saw on the screen first, because the proofs only made sense to me after I had dragged the vertices around and watched which facts survived.
+
+\subsection{Exploring with GeoGebra (Problems 1--8)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item \textbf{Setup.} I opened the Calculator Suite and switched to the Graphing view. (The plain ``Graphing Calculator'' app is missing the Polygon and Angle Bisector tools, which is why the worksheet warns against it.)
+
+\item \textbf{The three panes.} The \emph{Algebra} pane is where every object appears as a named formula and where I can type commands; the \emph{Tools} pane is the point-and-click menu; the \emph{Geometry} (graphics) pane on the right is where the picture lives. Algebra and Tools share one panel, toggled by the buttons on the far left.
+
+\item \textbf{Basic constructions.} With the Point tool I made $A$, $B$, $C$. With the Polygon tool (clicking $A,B,C$ and then $A$ again) GeoGebra created four new objects: the three sides as segments and the triangle itself (as an object whose ``value'' is its area). I noticed that the area updates live when a vertex is dragged.
+
+\item \textbf{Perpendicular bisectors.} I built the midpoints $P$ (of $AB$), $Q$ (of $BC$), $R$ (of $AC$) and the perpendicular through each one. While dragging:
+\begin{itemize}[leftmargin=1.3em]
+\item the three lines \emph{always} passed through one point;
+\item that point was inside the triangle when it was acute, exactly at the midpoint of the hypotenuse when it was right, and outside (beyond the longest side) when it was obtuse.
+\end{itemize}
+So the conjecture from class, ``the perpendicular bisectors are concurrent,'' survived every deformation I tried, but the guess that the point is always inside the triangle did \emph{not}.
+
+\item \textbf{Angle bisectors.} After hiding the previous lines, I built the three angle bisectors. They were concurrent in every position, and the common point never left the interior of the triangle. That fits with the fact that each internal bisector is a cevian that hits the \emph{segment} opposite.
+
+\item \textbf{Medians.} With the midpoints shown again, the three medians were always concurrent and always met inside the triangle. Using the Distance tool I also noticed that the intersection seemed to sit two-thirds of the way down each median (we prove this in Problem~26).
+
+\item \textbf{Altitudes.} The three altitudes (lines through a vertex perpendicular to the opposite side) were always concurrent. The point was inside for acute triangles, at the right-angle vertex for right triangles, and outside for obtuse triangles. For the obtuse case I had to use the perpendicular \emph{line} rather than a segment, otherwise two altitudes did not visibly reach each other. This was my first hint that we should think about side \emph{lines}, not just sides.
+
+\item \textbf{Playing around: my questions and conjectures.}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{When is a median also an altitude?} Conjecture: the median from $A$ is an altitude exactly when $AB=AC$.
+
+\emph{Proof.} Let $M$ be the midpoint of $BC$. The median $AM$ is perpendicular to $BC$ if and only if the line $AM$ is the perpendicular bisector of $BC$, i.e.\ if and only if $A$ lies on the perpendicular bisector of $BC$. By the Perpendicular Bisector Lemma (Section~\ref{sec:ws2-perp}) this happens exactly when $AB=AC$. \qed
+\item \emph{When do all four centers coincide?} When I made the triangle equilateral, circumcenter, incenter, centroid and orthocenter merged into a single point. Conjecture: they coincide only for equilateral triangles.
+\item \emph{Do the other centers line up?} The circumcenter $O$, centroid $G$ and orthocenter $H$ always looked collinear, with $G$ between them and $HG=2\,GO$. This is the Euler line from the overture.
+\item \emph{Is the incenter on that line?} Only for isosceles triangles, as far as I could tell.
+\end{enumerate}
+\end{enumerate}
+
+\subsection{Perpendicular bisectors (Problems 9--12)}\label{sec:ws2-perp}
+
+The tool is the \textbf{Perpendicular Bisector Lemma}: $P$ lies on the perpendicular bisector of $AB$ if and only if $PA=PB$. Let $\ell$, $m$, $n$ be the perpendicular bisectors of $AB$, $BC$, $AC$.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=9]
+\item Let $P=\ell\cap m$. Since $P\in\ell$, the forward direction of the lemma gives $PA=PB$. Since $P\in m$, it gives $PB=PC$. Hence
+\[
+PA=PB=PC.
+\]
+\emph{Challenge: why are $\ell$ and $m$ not parallel?} Suppose $\ell\parallel m$. Since $\ell\perp AB$ and $m\perp BC$, two lines perpendicular to parallel lines are parallel, so $AB\parallel BC$. But $AB$ and $BC$ share the point $B$, so parallel means they are the same line, which makes $A$, $B$, $C$ collinear. That contradicts having a triangle. So $\ell$ and $m$ must meet.
+
+\item From Problem~9, $PA=PC$. By the backward direction of the lemma, $P$ lies on the perpendicular bisector of $AC$, which is $n$.
+
+\item Problems 9 and 10 show that the point $P=\ell\cap m$ (which exists) also lies on $n$, so all three lines pass through $P$. That is the concurrence. Problem~9 also shows $PA=PB=PC$, which is the ``moreover'' clause. The theorem is stronger than the conjecture because it does not only say \emph{that} the lines meet; it says \emph{what is special} about where they meet.
+
+\item \textbf{Circumscribing a circle.} The center has to be equidistant from $A$, $B$, $C$, so by Theorem~2.1.1 it must be the common point $O$ of the perpendicular bisectors. Construction: draw two perpendicular bisectors, call their intersection $O$, and draw the circle with center $O$ and radius $OA$. Since $OA=OB=OC$, it passes through all three vertices. It is also unique: any circle through $A,B,C$ has its center equidistant from them, hence at $O$, and its radius is then $OA$.
+\end{enumerate}
+
+\subsection{Angle bisectors (Problems 13--17)}
+
+The tool is the \textbf{Angle Bisector Lemma}: a point $P$ (in the interior of the angle) lies on the bisector of $\angle ABC$ if and only if $d(P,\overleftrightarrow{AB})=d(P,\overleftrightarrow{BC})$.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=13]
+\item Let $\ell$ bisect $\angle BAC$, $m$ bisect $\angle BCA$, and $P=\ell\cap m$. From $P\in\ell$, $d(P,\overleftrightarrow{AB})=d(P,\overleftrightarrow{AC})$. From $P\in m$, $d(P,\overleftrightarrow{CB})=d(P,\overleftrightarrow{CA})$. So
+\[
+d(P,\overleftrightarrow{AB})=d(P,\overleftrightarrow{AC})=d(P,\overleftrightarrow{BC}).
+\]
+\emph{Challenge: why do $\ell$ and $m$ meet?} If they were parallel, the transversal $AC$ would make co-interior angles $\tfrac12\angle A$ and $\tfrac12\angle C$ summing to $180^\circ$. But $\tfrac12\angle A+\tfrac12\angle C<\tfrac12\cdot180^\circ=90^\circ$. (Another way: $\ell$ crosses segment $BC$ and $m$ crosses segment $AB$ by the crossbar theorem, and two such internal cevians must cross inside the triangle.) In fact $P$ is inside the triangle, which we need in the next step.
+
+\item From Problem~13, $d(P,\overleftrightarrow{BA})=d(P,\overleftrightarrow{BC})$. The backward direction of the lemma puts $P$ on the bisector of $\angle ABC$.
+
+\emph{A subtlety I almost missed.} The set of points equidistant from two intersecting lines is actually \emph{two} lines: the internal and the external bisectors. The lemma as stated is about points inside the angle, and $P$ is inside the triangle, so it lies on the internal bisector. (The external bisectors are where the excenters come from.)
+
+\item Problems 13--14 show the bisector of $\angle B$ passes through $\ell\cap m$, so all three bisectors are concurrent, and the common point $I$ is equidistant from the three side lines.
+
+\item \textbf{Inscribing a circle.} Let $I$ be the incenter and $r=d(I,\overleftrightarrow{BC})$; by Theorem~2.2.1, $r$ is also the distance to the other two side lines. Drop perpendiculars from $I$ to the three sides with feet $D$, $E$, $F$. The circle with center $I$ and radius $r$ passes through $D,E,F$, and at each foot the radius is perpendicular to the side, so the side is tangent there. Since $I$ is interior, the feet lie on the actual sides, so the circle sits inside the triangle.
+
+\item \textbf{Brainstorm.} Questions I came up with:
+\begin{itemize}[leftmargin=1.3em]
+\item One internal bisector and two external bisectors are also concurrent (at an \emph{excenter}); there are three excircles.
+\item When does the incenter coincide with the circumcenter? (Equilateral only.)
+\item Is it always true that $R\ge 2r$ (circumradius at least twice the inradius)? GeoGebra said yes, with equality only for equilateral triangles. (This is Euler's inequality.)
+\item For a quadrilateral, the perpendicular bisectors are concurrent exactly when it is cyclic, and the angle bisectors are concurrent exactly when it has an incircle. So the triangle is special because these always happen.
+\end{itemize}
+\end{enumerate}
+
+\subsection{Medians, method 1: areas (Problems 18--20)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=18]
+\item \textbf{Claim.} For $M\in\overleftrightarrow{BC}$, $\operatorname{Area}(\triangle ABM)=\operatorname{Area}(\triangle AMC)$ if and only if $M$ is the midpoint of $BC$.
+
+\emph{Proof.} Both triangles have their base on line $BC$ and the same apex $A$, so they have the same height $h=d(A,\overleftrightarrow{BC})>0$. Hence
+\[
+\operatorname{Area}(ABM)=\tfrac12 h\,|BM|,\qquad \operatorname{Area}(AMC)=\tfrac12 h\,|MC|,
+\]
+and the areas are equal iff $|BM|=|MC|$. If $M$ is on the line but outside the segment, then one of $|BM|,|MC|$ equals the other plus $|BC|>0$, so they can't be equal. So $|BM|=|MC|$ forces $M$ to be between $B$ and $C$ at equal distances: the midpoint. The converse is clear. \qed
+
+\emph{Background I used} (for the Rolling List): area $=\frac12\,$base$\cdot$height; the height to a line is well defined (unique perpendicular); betweenness on a line ($|BM|+|MC|=|BC|$ exactly when $M$ is between).
+
+\item \textbf{Claim.} Let $P\neq A$ be on line $AM$. Then $\operatorname{Area}(ABP)=\operatorname{Area}(APC)$ iff $M$ is the midpoint of $BC$.
+
+\emph{Proof.} Now use $AP$ as the common base. Then
+\[
+\operatorname{Area}(ABP)=\tfrac12|AP|\,d(B,\overleftrightarrow{AM}),\qquad
+\operatorname{Area}(APC)=\tfrac12|AP|\,d(C,\overleftrightarrow{AM}),
+\]
+so the areas agree iff $d(B,\overleftrightarrow{AM})=d(C,\overleftrightarrow{AM})$. Let $B'$, $C'$ be the feet of the perpendiculars from $B$, $C$ to line $AM$. Triangles $BB'M$ and $CC'M$ have right angles at $B'$, $C'$ and equal (vertical) angles at $M$, so they are similar, and
+\[
+\frac{d(B,\overleftrightarrow{AM})}{d(C,\overleftrightarrow{AM})}=\frac{|BB'|}{|CC'|}=\frac{|BM|}{|MC|}.
+\]
+(If $AM\perp BC$ then $B'=C'=M$ and the same equation holds directly.) So the distances are equal iff $|BM|=|MC|$ iff $M$ is the midpoint, as in Problem~18. \qed
+
+\emph{Extra background:} AA similarity; vertical angles are equal. We need $P\neq A$, otherwise both ``triangles'' have zero area.
+
+\item Let $\ell$ be the median from $B$ (to the midpoint $E$ of $AC$), $m$ the median from $C$ (to the midpoint $F$ of $AB$), and $P=\ell\cap m$. Both are internal cevians, so $P$ is inside the triangle. Apply Problem~19 at vertex $B$ (cevian $BE$, $E$ a midpoint) and at vertex $C$:
+\[
+\operatorname{Area}(BAP)=\operatorname{Area}(BPC),\qquad \operatorname{Area}(CAP)=\operatorname{Area}(CPB).
+\]
+So the three small triangles $ABP$, $BCP$, $CAP$ all have the same area. Now let line $AP$ meet $BC$ at $M$ (it meets the segment because $P$ is interior). Since $\operatorname{Area}(ABP)=\operatorname{Area}(APC)$, the backward direction of Problem~19 says $M$ is the midpoint of $BC$. So $P$ lies on the third median, and the medians are concurrent. \qed
+\end{enumerate}
+
+\subsection{Medians, method 2: coordinates (Problems 21--23)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=21]
+\item \textbf{Why we can place $A=(0,0)$, $B=(2,0)$ but not $C$.} Translations, rotations and uniform scalings send lines to lines and midpoints to midpoints and preserve intersections. So if the medians of the moved triangle are concurrent, so are the medians of the original. Translating puts $A$ at the origin; rotating puts $B$ on the positive $x$-axis; scaling makes $|AB|=2$. That uses up all of our freedom (4 parameters for 2 points). What remains, the position of $C$, encodes the \emph{shape} of the triangle (its angles). If we also fixed $C$, we would only be proving the theorem for one particular shape. So $C=(2s,2t)$ with $s,t$ arbitrary (and $t\neq0$ so the triangle is not degenerate). The factor $2$ is only there to make the midpoints come out without fractions.
+
+\item \textbf{Midpoints:}
+\[
+M_{BC}=(1+s,\;t),\qquad M_{AC}=(s,\;t),\qquad M_{AB}=(1,\;0).
+\]
+\textbf{Medians} (through two points each):
+\begin{align*}
+m_A&:\; t\,x-(1+s)\,y=0 &&\text{(through $(0,0)$ and $(1+s,t)$)},\\
+m_B&:\; t\,(x-2)-(s-2)\,y=0 &&\text{(through $(2,0)$ and $(s,t)$)},\\
+m_C&:\; 2t\,(x-1)-(2s-1)\,y=0 &&\text{(through $(1,0)$ and $(2s,2t)$)}.
+\end{align*}
+
+\item Solve $m_A$ and $m_B$: subtracting the two equations gives $2t-(1+s)y+(s-2)y=0$, so $-3y=-2t$, i.e.\ $y=\tfrac{2t}{3}$, and then $x=\tfrac{(1+s)y}{t}=\tfrac{2+2s}{3}$. So
+\[
+G=\left(\tfrac{2+2s}{3},\;\tfrac{2t}{3}\right).
+\]
+Check $m_C$: $2t\left(\tfrac{2+2s}{3}-1\right)-(2s-1)\tfrac{2t}{3}=\tfrac{2t}{3}\big((2s-1)-(2s-1)\big)=0$. So $G$ is on all three medians. Notice $G=\tfrac13(A+B+C)$, the average of the vertices. \qed
+\end{enumerate}
+
+\subsection{Medians, method 3: transformations (Problems 24--25)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=24]
+\item Take $A=(0,a)$, $B=(-b,0)$, $C=(b,0)$ with $a,b>0$, and let $\sigma(x,y)=(-x,y)$ be the reflection in the $y$-axis. Then $\sigma(A)=A$ and $\sigma$ swaps $B$ and $C$.
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma$ is linear, so it maps the midpoint of $XY$ to the midpoint of $\sigma(X)\sigma(Y)$. Hence it fixes the midpoint of $BC$ (it is the midpoint of $CB$, the same segment), and swaps the midpoint of $AB$ with the midpoint of $AC$.
+\item The median from $A$ (the $y$-axis, joining $A$ to the fixed midpoint) is fixed. The median from $B$ (joining $B$ to $M_{AC}$) goes to the segment joining $C$ to $M_{AB}$, which is the median from $C$, and vice versa.
+\item Let $G=m_B\cap m_C$ (a single point, since the two medians are not parallel). Then $\sigma(G)\in\sigma(m_B)\cap\sigma(m_C)=m_C\cap m_B=\{G\}$, so $\sigma(G)=G$. The fixed points of $\sigma$ are exactly the points of the $y$-axis, which is $m_A$. So $G$ lies on all three medians. \qed
+\end{enumerate}
+
+\item \textbf{Reduction of the general case.}
+\begin{enumerate}[label=(\alph*)]
+\item A translation preserves midpoints, lines, and intersections, so we may translate the midpoint of $BC$ to the origin.
+\item Now $B=\vec b$, $C=-\vec b$, $A=\vec a$. Since $A$ is not on line $BC$ (which is $\operatorname{span}\vec b$), the vectors $\vec a,\vec b$ are linearly independent, so they form a basis of $\mathbb R^2$. Define the linear map $T$ by $T(\vec b)=(1,0)$ and $T(\vec a)=(0,1)$; explicitly $T=\begin{pmatrix}1&0\\0&1\end{pmatrix}\begin{pmatrix}\vec b&\vec a\end{pmatrix}^{-1}$. It is invertible because it sends a basis to a basis. Then $T(A)=(0,1)$, $T(B)=(1,0)$, $T(C)=-T(B)=(-1,0)$, an isosceles triangle symmetric in the $y$-axis with apex on the positive $y$-axis.
+\item For a linear $T$: $T\!\left(\tfrac{P+Q}{2}\right)=\tfrac{T(P)+T(Q)}{2}$, so midpoints go to midpoints. A line $\{\vec p+\lambda\vec v\}$ goes to $\{T\vec p+\lambda T\vec v\}$, which is a line because $T\vec v\neq\vec0$ ($T$ is injective). So the segment from a vertex to the midpoint of the opposite side goes to the corresponding segment of the image triangle: medians go to medians.
+\item The medians of $T(\triangle ABC)$ meet at a point $G'$ by Problem~24. Since $T$ is a bijection taking each median of $\triangle ABC$ onto a median of the image, $T^{-1}(G')$ lies on all three medians of $\triangle ABC$. \qed
+\end{enumerate}
+\end{enumerate}
+
+\subsection{Concluding thoughts (Problems 26--27)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=26]
+\item \textbf{The $2/3$ theorem.}
+\begin{itemize}[leftmargin=1.3em]
+\item \emph{Coordinates.} On $m_A$, the point $\lambda(1+s,t)$ with $\lambda=\tfrac23$ is $G$. On $m_B$, $(2,0)+\mu\big((s,t)-(2,0)\big)$ with $\mu=\tfrac23$ gives $\big(\tfrac{2+2s}{3},\tfrac{2t}{3}\big)=G$. On $m_C$, $(2s,2t)+\nu\big((1,0)-(2s,2t)\big)$ with $\nu=\tfrac23$ also gives $G$. So $G$ is $\tfrac23$ of the way from each vertex to the opposite midpoint.
+\item \emph{Transformations.} In the isosceles case, the median from $B=(-b,0)$ to $(\tfrac b2,\tfrac a2)$ is $\big(-b+\tfrac{3b}{2}\lambda,\ \tfrac a2\lambda\big)$, which hits $x=0$ at $\lambda=\tfrac23$, giving $G=(0,\tfrac a3)$: $\tfrac23$ of the way from $A=(0,a)$ to $(0,0)$, and by symmetry $\tfrac23$ along the other two medians too. Linear maps preserve ratios along a line, because $T(P+\lambda(Q-P))=T(P)+\lambda(T(Q)-T(P))$, so the $\tfrac23$ survives the reduction.
+\item \emph{Areas.} This also works. In Problem~20 we found $\operatorname{Area}(GBC)=\operatorname{Area}(GCA)=\operatorname{Area}(GAB)=\tfrac13\operatorname{Area}(ABC)$. Triangles $GBC$ and $ABC$ share the base $BC$, so $d(G,BC)=\tfrac13 d(A,BC)$. Since $G$ lies on the median $AM$ with $M$ on $BC$, distances to $BC$ along $AM$ are proportional to distance from $M$ (similar triangles), so $|GM|=\tfrac13|AM|$ and $|AG|=\tfrac23|AM|$.
+\end{itemize}
+The coordinate method and the transformation method give it most simply; the area method needs one extra step about heights.
+
+\item \textbf{Brainstorm.}
+\begin{itemize}[leftmargin=1.3em]
+\item The four segments joining the vertices of a tetrahedron to the centroids of the opposite faces are concurrent, at the point $\tfrac34$ of the way along each. (Coordinates: $\tfrac14(A+B+C+D)$.)
+\item If $D,E,F$ divide $BC,CA,AB$ in the \emph{same} ratio $k:1$, are $AD,BE,CF$ concurrent? Only when $k=1$ (this is what Ceva tells us: $k^3=1$).
+\item Any affine statement (involving only lines, midpoints and ratios on lines) can be checked on one convenient triangle, by the same transformation trick. This is exactly the idea we use later to prove Menelaus.
+\end{itemize}
+\end{enumerate}
+
+\subsection{Altitudes (Problem 28)}
+
+\begin{theorem}
+The three altitudes of a triangle are concurrent.
+\end{theorem}
+
+\noindent\emph{How I found the proof.} I tried to reduce it to a problem we had already solved. Altitudes are perpendicular to sides, and so are perpendicular bisectors; the difference is that an altitude goes through a vertex instead of a midpoint. So I wanted a \emph{bigger} triangle whose side midpoints are $A$, $B$, $C$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (1.3,2.6);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4,0);
+  \coordinate (A1) at ($(B)+(C)-(A)$);
+  \coordinate (B1) at ($(A)+(C)-(B)$);
+  \coordinate (C1) at ($(A)+(B)-(C)$);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[dashed] (A1)--(B1)--(C1)--cycle;
+  \coordinate (Fa) at ($(B)!(A)!(C)$);
+  \coordinate (Fb) at ($(C)!(B)!(A)$);
+  \coordinate (Fc) at ($(A)!(C)!(B)$);
+  \coordinate (H) at (intersection of A--Fa and B--Fb);
+  \draw[blue] (A)--(Fa) (B)--(Fb) (C)--(Fc);
+  \foreach \P/\lab/\pos in {A/A/above,B/B/left,C/C/right,A1/A'/below,B1/B'/above right,C1/C'/above left,H/H/right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+Through each vertex draw the line parallel to the opposite side. No two of these are parallel (their directions are the three side directions of a triangle), so they form a triangle $A'B'C'$, where $A'$ is opposite $A$, etc. In quadrilateral $ABA'C$ we have $AB\parallel CA'$ and $AC\parallel BA'$, so it is a parallelogram. Likewise $ABCB'$ and $AC'BC$ are parallelograms. Opposite sides of a parallelogram are equal, so
+\[
+|AB'|=|BC|=|C'A|.
+\]
+Since $B'$, $A$, $C'$ lie on one line (the parallel to $BC$ through $A$), $A$ is the midpoint of $B'C'$. Similarly $B$ is the midpoint of $C'A'$ and $C$ is the midpoint of $A'B'$.
+
+The altitude from $A$ is perpendicular to $BC$, hence to the parallel line $B'C'$, and it passes through the midpoint $A$ of $B'C'$. So it is the perpendicular bisector of $B'C'$. The same holds for the other two altitudes. By Theorem~2.1.1 the perpendicular bisectors of $\triangle A'B'C'$ are concurrent, so the altitudes of $\triangle ABC$ are concurrent. (Bonus: the orthocenter of $ABC$ is the circumcenter of $A'B'C'$.)
+\end{proof}
+
+\noindent\emph{Second proof (coordinates).} Put $A=(0,a)$, $B=(b,0)$, $C=(c,0)$ with the altitude from $A$ along the $y$-axis. The altitude from $B$ is perpendicular to $\vec{AC}=(c,-a)$: it is $c(x-b)-a y=0$. At $x=0$, $y=-\tfrac{bc}{a}$. By the symmetry $b\leftrightarrow c$ the altitude from $C$ also crosses the $y$-axis at $y=-\tfrac{bc}{a}$. So all three meet at $H=(0,-bc/a)$. (And Worksheet~3 gives a third proof, by Ceva.)
+
+\begin{remark}
+I really liked that this proof \emph{reduces} the altitudes to the perpendicular bisectors instead of starting over. Worksheet~3 Problem~37 later goes the other way, from altitudes to perpendicular bisectors, using the \emph{smaller} (medial) triangle.
+\end{remark}
+
+
+\section{Worksheet 3: worked solutions}
+
+These are my worked versions of the questions from the handout. I use
+\[
+r_{AB}(P)=\frac{\overline{AP}}{\overline{PB}},
+\]
+so $P=B$ is excluded because the denominator is zero. All lengths in a cut
+ratio are directed.
+
+\subsection{First explorations: Sections 3.1--3.2 (Problems 1--7)}
+
+Throughout this subsection, $A=(0,0)$, $B=(0,8)$, $C=(6,0)$, $P=(0,6)\in AB$ and $Q=(3.75,3)\in BC$. (Check that $Q$ really is on $BC$: the line is $\tfrac x6+\tfrac y8=1$, and $\tfrac{3.75}{6}+\tfrac38=0.625+0.375=1$.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0,8);
+  \coordinate (C) at (6,0);
+  \coordinate (P) at (0,6);
+  \coordinate (Q) at (3.75,3);
+  \coordinate (R) at (7.5,0);
+  \coordinate (R2) at (5,0);
+  \coordinate (M) at (10/3,8/3);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[->] (-0.5,0)--(8.6,0) node[right] {$x$};
+  \draw[red,thick] (P)--(R);
+  \draw[blue] (C)--(P) (A)--(Q) (B)--(R2);
+  \foreach \X/\lab/\pos in {A/A/below left,B/B/left,C/C/below,P/P/left,Q/Q/above right,R/R/below,R2/R'/below,M/M/right} {
+    \node[pt,label=\pos:$\lab$] at (\X) {};
+  }
+  \node[red] at (6.4,2.2) {Menelaus line};
+  \node[blue] at (1.4,4.3) {cevians};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item \textbf{Where does $PQ$ cross the $x$-axis?} The slope of $PQ$ is $\frac{3-6}{3.75-0}=-0.8$, so $PQ$ is $y=6-0.8x$. Setting $y=0$ gives $x=7.5$. So
+\[
+R=(7.5,\,0),
+\]
+which is on line $AC$ but \emph{outside} the segment $AC$ (beyond $C$).
+
+\item \textbf{Relation among the coordinates.} The thing I noticed is that $Q=(3.75,3)$ is exactly the midpoint of $P=(0,6)$ and $R=(7.5,0)$. (That is special to these numbers, not a general law, but it helped me check my arithmetic.) Also $PR$ has intercept form $\frac{x}{7.5}+\frac{y}{6}=1$.
+
+\item \textbf{Relation among the ratios.} Using unsigned lengths:
+\[
+\frac{AP}{PB}=\frac{6}{2}=3,\qquad
+\frac{BQ}{QC}=\frac{5/8}{3/8}=\frac53\quad(\text{$Q=B+\tfrac58(C-B)$}),\qquad
+\frac{AR}{RC}=\frac{7.5}{1.5}=5.
+\]
+So $\dfrac{AR}{RC}=\dfrac{AP}{PB}\cdot\dfrac{BQ}{QC}$, or equivalently $\dfrac{AP}{PB}\cdot\dfrac{BQ}{QC}\cdot\dfrac{CR}{RA}=1$ (unsigned).
+
+\item \textbf{Concurrent cevians.} The cevian $CP$ joins $(6,0)$ and $(0,6)$: $x+y=6$. The cevian $AQ$ is $y=0.8x$. They meet where $1.8x=6$, at
+\[
+M=\left(\tfrac{10}{3},\tfrac83\right).
+\]
+The third cevian goes from $B=(0,8)$ through $M$, with slope $\frac{8/3-8}{10/3}=-1.6$: $y=8-1.6x$. It meets $AC$ (the $x$-axis) at
+\[
+R'=(5,\,0),
+\]
+this time \emph{inside} segment $AC$.
+
+\item \textbf{Coordinates.} $R'=(5,0)$ and $R=(7.5,0)$. Both of them are ``5 times as far from $A$ as from $C$'': $5=5\cdot1$ and $7.5=5\cdot1.5$. So $R$ and $R'$ are the two points on line $AC$ that split it in the unsigned ratio $5:1$, one internally and one externally.
+
+\item \textbf{Ratios.} $\dfrac{AP}{PB}=3$, $\dfrac{BQ}{QC}=\dfrac53$, $\dfrac{AR'}{R'C}=\dfrac51=5$, so again $\dfrac{AP}{PB}\cdot\dfrac{BQ}{QC}\cdot\dfrac{CR'}{R'A}=1$.
+
+\item \textbf{Comparing the two problems.} With unsigned ratios, the two problems give the \emph{same} equation, and that is a problem: the ratio $5$ does not tell us which of the two points we mean. The internal point gives concurrency (Ceva) and the external point gives collinearity (Menelaus). This is exactly the motivation for \emph{signed} distances in Section~3.3, where the two products will turn out to be $+1$ and $-1$ (see Problem~15 below). In the language of Worksheet~7, $R$ and $R'$ are \emph{harmonic conjugates} with respect to $A$ and $C$.
+\end{enumerate}
+
+\subsection{Directed segments and cut ratios (Section 3.3)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item Let $A=(0,0)$, $B=(1,0)$, and $P=(x,0)$ with $x\neq1$. With unsigned
+distances the equation $\frac{AP}{PB}=r$ reads $\frac{|x|}{|1-x|}=r$.
+\begin{itemize}[leftmargin=1.3em]
+\item $r<0$: no solutions (the left side is never negative).
+\item $r=0$: exactly one solution, $x=0$ ($P=A$).
+\item $r=1$: exactly one solution, $x=\tfrac12$ (the equation $x=-(1-x)$ has no solution).
+\item $r>0$, $r\neq1$: exactly two solutions, the internal point $x=\frac{r}{1+r}\in(0,1)$ (from $\frac{x}{1-x}=r$) and the external point $x=\frac{r}{r-1}$ (from $\frac{x}{1-x}=-r$).
+\end{itemize}
+Example: for $A=(0,0)$, $C=(6,0)$ and $r=5$ these are $x=5$ and $x=7.5$, the two points from Section~3.1--3.2. So the unsigned map $P\mapsto\frac{AP}{PB}$ is two-to-one, which is exactly the problem signed distances fix.
+
+\item Suppose a line has parametrization
+\[
+\mathbf r(t)=\mathbf r_0+t\mathbf v,\qquad \mathbf v\ne\mathbf 0.
+\]
+Increasing $t$ moves in the direction of $\mathbf v$. Therefore the
+parametrization chooses $\mathbf v$ as the positive direction on the line.
+
+\item A parametrization with the opposite orientation is
+\[
+\widetilde{\mathbf r}(t)=\mathbf r_0-t\mathbf v.
+\]
+It describes exactly the same set of points, but increasing $t$ now moves in
+the direction $-\mathbf v$.
+
+\item Reversing the chosen orientation multiplies both $\overline{AP}$ and
+$\overline{PB}$ by $-1$. Consequently
+\[
+\frac{-\overline{AP}}{-\overline{PB}}
+=\frac{\overline{AP}}{\overline{PB}},
+\]
+so $r_{AB}(P)$ does not depend on which direction was called positive.
+
+\item Changing the unit of measurement multiplies every directed length by
+the same positive scale factor $s$. It cancels:
+\[
+\frac{s\overline{AP}}{s\overline{PB}}
+=\frac{\overline{AP}}{\overline{PB}}.
+\]
+Thus a cut ratio has no units and does not depend on scale.
+
+\item Orient the line from $A$ toward $B$. Then
+\[
+\begin{array}{c|c}
+\text{position of }P& r_{AB}(P)\\ \hline
+P\text{ between }A\text{ and }B&>0\\
+P\text{ outside segment }AB&<0\\
+P=A&0\\
+P=B&\text{undefined}
+\end{array}
+\]
+The sign statements follow because the two directed pieces point the same
+way only when $P$ is internal.
+
+\item The equality $r_{AB}(P)=1$ means
+$\overline{AP}=\overline{PB}$, so $P$ is the midpoint of $AB$. There is no
+finite point for which $r_{AB}(P)=-1$: that equation would give
+\[
+\overline{AP}+\overline{PB}=0,
+\]
+but the left side is $\overline{AB}\ne0$.
+
+\item Put $A$ at coordinate $0$ and $B$ at coordinate $1$. If $P$ has
+coordinate $x$, then
+\[
+r_{AB}(P)=\frac{x}{1-x}.
+\]
+This formula gives the cut ratio at every tick mark: substitute its signed
+coordinate for $x$. For tick marks at quarter and half units:
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|ccccccccccc}
+x&-2&-1&-\tfrac12&0&\tfrac14&\tfrac12&\tfrac34&1&\tfrac32&2&3\\\hline
+r_{AB}(P)&-\tfrac23&-\tfrac12&-\tfrac13&0&\tfrac13&1&3&\text{undef.}&-3&-2&-\tfrac32
+\end{array}
+\]
+The values to the left of $A$ fill $(-1,0)$, those inside $AB$ fill $(0,\infty)$, and those to the right of $B$ fill $(-\infty,-1)$.
+
+\item Identifying $\overline{AB}$ with the unit interval gives the same
+function
+\[
+r(x)=\frac{x}{1-x},\qquad x\ne1.
+\]
+Its graph is a rectangular hyperbola with vertical asymptote $x=1$ and
+horizontal asymptote $r=-1$. It passes through $(0,0)$ and
+$(\tfrac12,1)$.
+
+\item Dividing numerator and denominator by $x$ shows
+\[
+\lim_{x\to+\infty}r(x)=\lim_{x\to-\infty}r(x)
+=\lim_{x\to\pm\infty}\frac{1}{1/x-1}=-1.
+\]
+
+\item If a single ``point at infinity'' is added to the Euclidean line, its
+cut ratio must be $-1$, because that is the common limiting value in both
+directions. No ordinary point has this ratio, so the missing value fits the
+new point exactly.
+
+\item The claim ``every real $r$ determines a unique point'' is false only
+at $r=-1$. Solving
+\[
+r=\frac{x}{1-x}
+\]
+gives
+\[
+x=\frac{r}{1+r},
+\]
+which is unique whenever $r\ne-1$. A correct statement is: for each
+$r\in\mathbb R\setminus\{-1\}$ there is a unique finite point
+$P\ne B$ with $r_{AB}(P)=r$; in the projective completion, $r=-1$
+corresponds to the point at infinity.
+
+\item For $P\ne A,B$,
+\[
+r_{BA}(P)=\frac{\overline{BP}}{\overline{PA}}
+=\frac{-\overline{PB}}{-\overline{AP}}
+=\frac{1}{r_{AB}(P)}.
+\]
+The endpoint restrictions matter: at one endpoint one ratio is zero and the
+other is undefined.
+
+\item Reflection across the midpoint interchanges $A$ and $B$. If $P$ is
+sent to $P'$, then
+\[
+r_{AB}(P')=\frac{1}{r_{AB}(P)}.
+\]
+In unit coordinates this is also clear because $x$ is sent to $1-x$ and
+$r(1-x)=(1-x)/x=1/r(x)$.
+
+\item Recomputing the products in the earlier concurrence and collinearity
+examples reveals the pattern
+\[
+r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)
+=\begin{cases}
+1,&CP,AQ,BR\text{ are concurrent},\\
+-1,&P,Q,R\text{ are collinear}.
+\end{cases}
+\]
+These observations become Ceva's and Menelaus's theorems below.
+
+\item Let $A=(x_0,0)$, $B=(x_1,0)$, and $P=(x,0)$, where $x_0\ne x_1$.
+Using the usual left-to-right coordinate as directed distance,
+\[
+r_{AB}(P)=\frac{x-x_0}{x_1-x}.
+\]
+The same formula works when $P$ is between the endpoints or beyond either
+one; the signs change automatically.
+
+\item Likewise, for $A=(0,y_0)$, $B=(0,y_1)$, and $P=(0,y)$,
+\[
+r_{AB}(P)=\frac{y-y_0}{y_1-y}.
+\]
+
+\item Let $A=(x_0,y_0)$, $B=(x_1,y_1)$, and $P=(x,y)$ lie on a line that is
+neither horizontal nor vertical. Parametrize it by
+$P=A+t(B-A)$. Then $\overline{AP}=t\,\overline{AB}$ and
+$\overline{PB}=(1-t)\overline{AB}$, so
+\[
+r_{AB}(P)=\frac{t}{1-t}
+=\frac{x-x_0}{x_1-x}
+=\frac{y-y_0}{y_1-y}.
+\]
+This also proves that the coordinate formulas agree.
+\end{enumerate}
+
+\subsection{Alternate forms of the cut ratio (Section 3.4)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=19]
+\item Let $P$ be internal to $AB$ and let $C$ be off line $AB$. Triangles
+$CAP$ and $CPB$ have the same altitude from $C$, so
+\[
+r_{AB}(P)=\frac{AP}{PB}
+=\frac{\operatorname{Area}(CAP)}{\operatorname{Area}(CPB)}.
+\]
+Thus a one-dimensional cut ratio can be read as an area ratio.
+
+\item For points $X,Y,Z$, I write $[XYZ]$ for signed area. It is positive
+when $(X,Y,Z)$ is counterclockwise and negative when it is clockwise.
+Therefore
+\[
+[XYZ]=[YZX]=[ZXY]=-[XZY],
+\]
+and it is zero exactly when the points are collinear.
+
+\item Signed area removes the internal-point restriction from the preceding
+answer. For every finite $P\in AB$ with $P\ne B$ and every $C\notin AB$,
+\[
+\boxed{\displaystyle r_{AB}(P)=\frac{[CAP]}{[CPB]}}.
+\]
+Both signed areas use the same directed altitude, so their ratio is the
+ratio of their directed bases even when $P$ is external.
+
+\item If $M$ lies on the cevian $CP$, where $P\in AB$, then triangles
+$AMP$ and $BMP$ have bases $AP$ and $PB$ on the same line and the same
+signed altitude from $M$. Hence
+\[
+r_{AB}(P)=\frac{[AMP]}{[PMB]}.
+\]
+Equivalently, using the two triangles that share vertex $M$ and have full
+bases on $AB$,
+\[
+r_{AB}(P)=\frac{[AMC]}{[CMB]},
+\]
+with the cyclic ordering chosen consistently. This is the area form used
+in the proof of Ceva.
+
+\item An oriented angle $\measuredangle(\ell_1,\ell_2)$ is the signed
+rotation from the first directed line to the second, taken modulo $\pi$ for
+unoriented lines. Counterclockwise rotation is positive. In particular,
+\[
+\sin(-\theta)=-\sin\theta.
+\]
+That sign is what lets trigonometric formulas cover external points.
+
+\item Applying the sine rule in triangles $ACP$ and $BCP$ gives the
+trigonometric form
+\[
+\boxed{\displaystyle
+r_{AB}(P)
+=\frac{|AC|\sin\angle ACP}{|BC|\sin\angle PCB}}.
+\]
+For an external point the angles are interpreted as oriented angles. The
+same identity then holds without a separate case.
+\end{enumerate}
+
+\subsection{Menelaus's and Ceva's theorems and applications (Sections 3.5--3.6)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=25]
+\item A \emph{Menelaus point} is a point on one of the three side-lines of a
+triangle. A \emph{Menelaus triplet} is a choice
+\[
+P\in\overleftrightarrow{AB},\qquad
+Q\in\overleftrightarrow{BC},\qquad
+R\in\overleftrightarrow{CA},
+\]
+with none of the points equal to a vertex. The important question is
+whether the three selected points are collinear.
+
+\item Menelaus's theorem states
+\[
+P,Q,R\text{ are collinear}
+\quad\Longleftrightarrow\quad
+r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)=-1.
+\]
+In expanded notation, the three fractions are multiplied:
+\[
+\frac{\overline{AP}}{\overline{PB}}\,
+\frac{\overline{BQ}}{\overline{QC}}\,
+\frac{\overline{CR}}{\overline{RA}}=-1.
+\]
+
+\item Substituting the trigonometric cut-ratio formula into Menelaus and
+cancelling the side lengths gives trigonometric Menelaus:
+\[
+\frac{\sin\angle ACP}{\sin\angle PCB}\,
+\frac{\sin\angle BAQ}{\sin\angle QAC}\,
+\frac{\sin\angle CBR}{\sin\angle RBA}=-1,
+\]
+where the intersections and oriented angles are matched cyclically. With
+unsigned angles one instead records the necessary external-intersection
+sign separately.
+
+\item \textbf{Thales's intercept theorem.} If several parallel lines cut
+two transversals, they cut corresponding directed segments in equal
+ratios. For example, if $AA'\parallel BB'\parallel CC'$, then
+\[
+\frac{\overline{AB}}{\overline{BC}}
+=\frac{\overline{A'B'}}{\overline{B'C'}}.
+\]
+This follows from similarity of the triangles formed by the parallels.
+
+\item For concurrent cevians, Ceva gives a positive product. An internal
+point has positive cut ratio and an external point has negative cut ratio,
+so the number of external points must be even. Therefore either all three
+$P,Q,R$ are internal, or exactly one is internal and the other two are
+external. Both arrangements can occur.
+
+\item For a collinear Menelaus triplet the product is negative, so the
+number of external points is odd. Therefore either two points are internal
+and one is external, or all three are external. Both arrangements are
+possible.
+
+\item If $P,Q,R$ are the midpoints of $AB,BC,CA$, respectively, then
+\[
+r_{AB}(P)=r_{BC}(Q)=r_{CA}(R)=1.
+\]
+Their product is $1$, so Ceva says that $CP,AQ,BR$ are concurrent. These
+are exactly the three medians.
+
+\item Trigonometric Ceva says that cevians $AQ,BR,CP$ are concurrent if
+and only if
+\[
+\frac{\sin\angle BAQ}{\sin\angle QAC}\,
+\frac{\sin\angle CBR}{\sin\angle RBA}\,
+\frac{\sin\angle ACP}{\sin\angle PCB}=1.
+\]
+The order in every fraction follows the same cycle
+$A\to B\to C\to A$; this keeps the signs of oriented angles consistent.
+
+\item For internal angle bisectors the two angles in each sine ratio are
+equal. Every factor in trigonometric Ceva is therefore $1$, so their
+product is $1$. Hence the three internal angle bisectors are concurrent.
+
+\item Let $CP$ be the altitude from $C$ to line $AB$. In the right
+triangles $ACP$ and $BCP$,
+\[
+\overline{AP}=|AC|\cos\angle CAB,\qquad
+\overline{PB}=|BC|\cos\angle ABC.
+\]
+The cosine automatically has the required sign when the foot is external,
+so
+\[
+\boxed{\displaystyle
+r_{AB}(P)=
+\frac{|AC|\cos\angle CAB}{|BC|\cos\angle ABC}}.
+\]
+
+\item Cyclically, if $AQ$ and $BR$ are the other two altitudes, then
+\[
+r_{BC}(Q)=
+\frac{|AB|\cos\angle ABC}{|AC|\cos\angle BCA},
+\qquad
+r_{CA}(R)=
+\frac{|BC|\cos\angle BCA}{|AB|\cos\angle CAB}.
+\]
+
+\item Multiplying the three formulas from Questions 34--35, every side
+length and every cosine cancels:
+\[
+r_{AB}(P)r_{BC}(Q)r_{CA}(R)=1.
+\]
+Ceva therefore proves that the three altitudes are concurrent. Because the
+cosines are signed, the same computation covers acute and obtuse triangles.
+
+\item Let $P,Q,R$ be the midpoints of $AB,BC,CA$. The medial-triangle
+theorem gives $QR\parallel AB$. The perpendicular bisector of $AB$ passes
+through $P$ and is perpendicular to $AB$, hence also perpendicular to
+$QR$. It is therefore the altitude from $P$ in $\triangle PQR$.
+Cyclically, the other two perpendicular bisectors are the other two
+altitudes of $\triangle PQR$. Since a triangle's altitudes are concurrent,
+the perpendicular bisectors of $\triangle ABC$ are concurrent. This uses
+the medial-triangle theorem and altitude concurrency.
+\end{enumerate}
+
+\subsection{Proving Ceva's theorem (Section 3.7)}
+
+For Questions 38--43, let $AQ$, $BR$, and $CP$ be cevians of
+$\triangle ABC$.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=38]
+\item Assume first that the cevians meet at $M$. Triangles $AMP$ and
+$BMP$ have the same signed altitude from $M$ to $AB$, so
+\[
+r_{AB}(P)=\frac{\overline{AP}}{\overline{PB}}
+=\frac{[AMP]}{[PMB]}.
+\]
+Since $C,M,P$ are collinear, replacing the common vertex $P$ by $C$ scales
+both signed areas by the same factor. Thus one may also write
+\[
+r_{AB}(P)=\frac{[AMC]}{[CMB]}.
+\]
+
+\item Applying the same argument on the other two sides gives
+\[
+r_{BC}(Q)=\frac{[BMA]}{[AMC]},
+\qquad
+r_{CA}(R)=\frac{[CMB]}{[BMA]}.
+\]
+
+\item The three area ratios telescope:
+\[
+r_{AB}(P)r_{BC}(Q)r_{CA}(R)
+=\frac{[AMC]}{[CMB]}
+ \frac{[BMA]}{[AMC]}
+ \frac{[CMB]}{[BMA]}
+=1.
+\]
+This proves the forward direction of Ceva: concurrency implies the product
+condition.
+
+\item For the converse, assume
+\[
+r_{AB}(P)r_{BC}(Q)r_{CA}(R)=1.
+\]
+Let $M=AQ\cap BR$, and let $P'=CM\cap AB$. The cevians
+$AQ,BR,CP'$ are concurrent by construction, so the direction already proved
+gives
+\[
+r_{AB}(P')r_{BC}(Q)r_{CA}(R)=1.
+\]
+
+\item Comparing this equation with the hypothesis and cancelling the two
+nonzero common factors gives
+\[
+r_{AB}(P')=r_{AB}(P).
+\]
+A cut ratio other than $-1$ determines a unique finite point on line $AB$.
+Therefore $P'=P$.
+
+\item Since $P'=P$ and $P'$ lies on $CM$, the line $CP$ passes through
+$M$. But $M$ already lies on $AQ$ and $BR$. Thus $AQ$, $BR$, and $CP$
+are concurrent, which proves the converse and completes Ceva's theorem.
+\end{enumerate}
+
+\subsection{A digression: affine transformations (Problems 44--53)}
+
+An affine transformation is $F(\vec v)=L(\vec v)+\vec w$ with $L$ linear. It is not linear in general, because $F(\vec 0)=\vec w$, and a linear map must send $\vec 0$ to $\vec 0$.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=44]
+\item \textbf{Compositions.} If $F(\vec u)=L_1\vec u+\vec w_1$ and $G(\vec v)=L_2\vec v+\vec w_2$, then
+\[
+(G\circ F)(\vec u)=L_2(L_1\vec u+\vec w_1)+\vec w_2=(L_2L_1)\vec u+(L_2\vec w_1+\vec w_2),
+\]
+which is affine with linear part $L_2L_1$ and translation part $L_2\vec w_1+\vec w_2$.
+
+\item \textbf{Identity.} $\operatorname{Id}(\vec v)=I\vec v+\vec 0$.
+
+\item \textbf{Inverses.} (The worksheet writes $F(v)=L(v)+v$; I think it means $F(v)=L(v)+w$.)
+If $L$ is invertible, solve $\vec u=L\vec v+\vec w$ for $\vec v$:
+\[
+F^{-1}(\vec u)=L^{-1}\vec u-L^{-1}\vec w,
+\]
+which is again affine. Conversely, if $F$ is a bijection, then $L(\vec v)=F(\vec v)-\vec w$ is $F$ followed by the translation $\vec x\mapsto\vec x-\vec w$, a composition of two bijections, so $L$ is bijective, i.e.\ invertible.
+
+\item \textbf{$\operatorname{Aff}(V)$ is a group} under composition: closure is Problem~44 (and the composition of invertible maps is invertible), the identity is Problem~45, inverses are Problem~46, and composition of functions is always associative.
+
+\item \textbf{Lines go to lines.} With $\vec r(t)=\vec r_0+t\vec v$ ($\vec v\ne\vec 0$),
+\[
+F(\vec r(t))=L\vec r_0+tL\vec v+\vec w=(F(\vec r_0))+t\,(L\vec v).
+\]
+Since $L$ is invertible, $L\vec v\neq\vec 0$, so this is a parametrized line through $F(\vec r_0)$ with direction $L\vec v$, and its point set is exactly $F(\ell)$.
+
+\item \textbf{Cut ratios are preserved.} Write $A=\vec r(a)$, $B=\vec r(b)$, $P=\vec r(p)$. Orient $\ell$ by $\vec v$. Then signed distances are $\overline{AP}=(p-a)|\vec v|$ and $\overline{PB}=(b-p)|\vec v|$, so $r_{AB}(P)=\frac{p-a}{b-p}$. By Problem~48, $A'=F(A)$, $B'=F(B)$, $P'=F(P)$ are the points of the line $F\circ\vec r$ with the \emph{same} parameters $a,b,p$, so by the same computation (with $L\vec v$ instead of $\vec v$)
+\[
+r_{A'B'}(P')=\frac{p-a}{b-p}=r_{AB}(P).
+\]
+
+\item With $\vec r_1(t)=\langle t,0\rangle$ and $\vec r_2(t)=\vec b+t\vec v$: I want $F(t,0)=\vec b+t\vec v$. Take
+\[
+F(x,y)=\vec b+x\,\vec v+y\,\vec u,\qquad\text{i.e. } L=\begin{pmatrix}\vec v&\vec u\end{pmatrix},\ \vec w=\vec b,
+\]
+where $\vec u$ is \emph{any} vector not parallel to $\vec v$ (so that $L$ is invertible). Then $F\circ\vec r_1=\vec r_2$. $F$ is \emph{not} unique, since $\vec u$ can be chosen freely.
+
+\item For general $\ell:\vec r_1(t)=\vec b_1+t\vec v_1$ and $m:\vec r_2(t)=\vec b_2+t\vec v_2$, use Problem~50 twice: $G_1(x,y)=\vec b_1+x\vec v_1+y\vec u_1$ takes the $x$-axis to $\ell$ and $G_2(x,y)=\vec b_2+x\vec v_2+y\vec u_2$ takes it to $m$. Then
+\[
+F=G_2\circ G_1^{-1}
+\]
+is affine (Problems 44, 46) and $F(\vec r_1(t))=G_2(t,0)=\vec r_2(t)$. Again not unique (choices of $\vec u_1,\vec u_2$).
+
+\item \textbf{Two pairs of intersecting lines.} Let lines 1, 2 meet at $X$ and lines 3, 4 meet at $Y$, and write them as $X+t\vec v_1$, $X+s\vec v_2$, $Y+t\vec v_3$, $Y+s\vec v_4$ (reparametrizing so the intersection is at parameter $0$). Since lines 1 and 2 are different, $\vec v_1,\vec v_2$ are a basis, and likewise $\vec v_3,\vec v_4$. Define $L$ by $L\vec v_1=\vec v_3$, $L\vec v_2=\vec v_4$ and $F(\vec x)=L(\vec x-X)+Y$. Then $F(X+t\vec v_1)=Y+t\vec v_3$ and $F(X+s\vec v_2)=Y+s\vec v_4$. This $F$ is unique: an affine map is determined by where it sends one point and what its linear part does to a basis.
+
+\emph{Caveat I noticed:} if we insist on the original parametrizations, we need the intersection to happen at matching parameter values ($\vec r_1(t_0)=\vec r_2(s_0)$ and $\vec r_3(t_0)=\vec r_4(s_0)$); otherwise no map can preserve both coordinates, because the intersection point has to go to the intersection point.
+
+\item \textbf{Theorem.} \emph{For triangles $PQR$ and $XYZ$ there is a unique affine $F$ with $P\mapsto X$, $Q\mapsto Y$, $R\mapsto Z$.}
+
+\emph{Existence.} $Q-P$ and $R-P$ are linearly independent (the points are not collinear), so there is a unique linear $L$ with $L(Q-P)=Y-X$ and $L(R-P)=Z-X$. It is invertible because $Y-X$, $Z-X$ are also independent. Put $F(\vec v)=L(\vec v-P)+X$. Then $F(P)=X$, $F(Q)=X+(Y-X)=Y$, $F(R)=Z$.
+
+\emph{Uniqueness.} If $G(\vec v)=M\vec v+\vec w$ also works, then $M(Q-P)=G(Q)-G(P)=Y-X$ and $M(R-P)=Z-X$, so $M=L$ on a basis, so $M=L$, and then $\vec w=X-LP$. So $G=F$.
+
+Since $F$ maps lines to lines and preserves cut ratios (hence betweenness: internal $\Leftrightarrow$ positive ratio), it maps each side segment onto the corresponding side segment, i.e.\ the triangle onto the triangle. \qed
+\end{enumerate}
+
+\subsection{Proving Menelaus's Theorem (Problems 54--58)}
+
+Special case: $A=(0,0)$, $B=(0,1)$, $C=(1,0)$, $P=(0,k)\in\overleftrightarrow{AB}$, $R=(h,0)\in\overleftrightarrow{AC}$, with $k\neq0,1$ and $h\neq0,1$ (not vertices).
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=54]
+\item Using the coordinate formulas from Problems 16--17:
+\[
+r_{AB}(P)=\frac{k-0}{1-k}=\frac{k}{1-k},\qquad
+r_{CA}(R)=\frac{h-1}{0-h}=\frac{1-h}{h}.
+\]
+
+\item Line $PR$ is $\frac{x}{h}+\frac{y}{k}=1$ and line $BC$ is $x+y=1$. (If $h=k$ these are parallel and there is no $Q$, so assume $h\ne k$.) Substituting $y=1-x$:
+\[
+\frac xh+\frac{1-x}{k}=1\ \Longrightarrow\ x\cdot\frac{k-h}{hk}=\frac{k-1}{k}\ \Longrightarrow\
+x=\frac{h(k-1)}{k-h},\quad y=1-x=\frac{k(1-h)}{k-h}.
+\]
+So $Q=\left(\frac{h(k-1)}{k-h},\frac{k(1-h)}{k-h}\right)$. Along $BC$ (not horizontal or vertical), Problem~18 lets me use $x$-coordinates: $B$ has $x=0$, $C$ has $x=1$, so
+\[
+r_{BC}(Q)=\frac{x-0}{1-x}=\frac{h(k-1)}{k(1-h)}.
+\]
+
+\item Multiply:
+\[
+r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)=\frac{k}{1-k}\cdot\frac{h(k-1)}{k(1-h)}\cdot\frac{1-h}{h}=\frac{k-1}{1-k}=-1.\ \checkmark
+\]
+
+\item \textbf{Converse.} Suppose $Q\in\overleftrightarrow{BC}$ and the product is $-1$. First, $PR\not\parallel BC$: if $h=k$ then $r_{AB}(P)r_{CA}(R)=\frac{k}{1-k}\cdot\frac{1-k}{k}=1$, which would force $r_{BC}(Q)=-1$, impossible for a finite point (Problem~7). So $Q'=PR\cap BC$ exists, and by Problem~56, $r_{AB}(P)r_{BC}(Q')r_{CA}(R)=-1$. Dividing, $r_{BC}(Q)=r_{BC}(Q')$, and a cut ratio determines its point (Problem~12), so $Q=Q'$ lies on $PR$. \qed
+
+\item \textbf{General case.} Given any triangle $ABC$ and Menelaus triplet $(P,Q,R)$, Problem~53 gives an affine $F$ with $F(A)=(0,0)$, $F(B)=(0,1)$, $F(C)=(1,0)$. $F$ maps the side lines onto the side lines, so $(F(P),F(Q),F(R))$ is a Menelaus triplet of the special triangle. Moreover:
+\begin{itemize}[leftmargin=1.3em]
+\item $F$ preserves each cut ratio (Problem~49), so the product is unchanged;
+\item $F$ and $F^{-1}$ map lines to lines, so $P,Q,R$ are collinear iff $F(P),F(Q),F(R)$ are.
+\end{itemize}
+Both sides of the ``iff'' in Menelaus are invariant, and the special case is proven, so the theorem holds for every triangle. \qed
+
+\emph{Why I like this:} it shows Menelaus is an \emph{affine} theorem. It uses nothing about angles or lengths, only lines and ratios along lines.
+\end{enumerate}
+
+\subsection{Menelaus implies Ceva (Problems 59--62)}
+
+Let $\overleftrightarrow{AQ}$, $\overleftrightarrow{BR}$, $\overleftrightarrow{CP}$ be concurrent at $M$ ($P\in AB$, $Q\in BC$, $R\in CA$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (1.6,3.6);
+  \coordinate (M) at (2.1,1.3);
+  \coordinate (P) at (intersection of C--M and A--B);
+  \coordinate (Q) at (intersection of A--M and B--C);
+  \coordinate (R) at (intersection of B--M and C--A);
+  \fill[blue!10] (A)--(B)--(R)--cycle;
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw (A)--(Q) (B)--(R) (C)--(P);
+  \draw[blue,very thick] (A)--(B)--(R)--cycle;
+  \foreach \X/\lab/\pos in {A/A/below left,B/B/below right,C/C/above,P/P/below,Q/Q/right,R/R/left,M/M/above right} {
+    \node[pt,label=\pos:$\lab$] at (\X) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=59]
+\item In $\triangle ABR$ (shaded), the line $CP$ cuts side line $AB$ at $P$, side $BR$ at $M$, and side line $RA$ at $C$ (because $C$ is on line $CA=$ line $RA$). These three points are collinear (all on line $CP$), so Menelaus gives
+\[
+r_{AB}(P)\,r_{BR}(M)\,r_{RA}(C)=-1.
+\]
+\item In $\triangle RBC$, the line $AQ$ cuts $RB$ at $M$, $BC$ at $Q$, and $CR$ at $A$:
+\[
+r_{RB}(M)\,r_{BC}(Q)\,r_{CR}(A)=-1.
+\]
+\item Multiply the two equations. Since $r_{BR}(M)\,r_{RB}(M)=1$ (Problem~13),
+\[
+r_{AB}(P)\,r_{BC}(Q)\cdot r_{RA}(C)\,r_{CR}(A)=1.
+\]
+Now put coordinates $\rho,a,c$ on line $CA$ for $R,A,C$. Then
+\[
+r_{RA}(C)\,r_{CR}(A)=\frac{c-\rho}{a-c}\cdot\frac{a-c}{\rho-a}=\frac{c-\rho}{\rho-a}=\frac{\rho-c}{a-\rho}=r_{CA}(R).
+\]
+So $r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)=1$. \qed
+\item The converse argument of Problems 41--43 only used (i) the forward direction of Ceva and (ii) the fact that a cut ratio determines its point. Both are still available, so it goes through unchanged.
+\end{enumerate}
+
+\subsection{Ceva implies Menelaus (Problems 63--75)}
+
+Now let $P\in\overleftrightarrow{AB}$, $Q\in\overleftrightarrow{BC}$, $R\in\overleftrightarrow{CA}$ be \emph{collinear} (the worksheet says ``concurrent Menelaus points''; for points I read this as ``collinear''), with $P,Q$ internal and $R$ external (in my picture $R$ is beyond $A$, and the Menelaus line is red).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (6,0);
+  \coordinate (C) at (2,4);
+  \coordinate (P) at ($(A)!0.14!(B)$);
+  \coordinate (Q) at ($(B)!0.65!(C)$);
+  \coordinate (R) at (intersection of P--Q and A--C);
+  \coordinate (X) at (intersection of B--R and C--P);
+  \coordinate (Y) at (intersection of B--R and A--Q);
+  \coordinate (Z) at (intersection of A--Q and C--P);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[gray] (A)--(R);
+  \draw[red,thick] (R)--(Q);
+  \draw (B)--(Y) (C)--(X) (Q)--(Y);
+  \foreach \Pt/\lab/\pos in {A/A/above left,B/B/below right,C/C/above,P/P/above right,Q/Q/right,R/R/left,X/X/below,Y/Y/left,Z/Z/above left} {
+    \node[pt,label=\pos:$\lab$] at (\Pt) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=63]
+\item[63--67.] \textbf{Construction.} Draw the three Cevian lines $BR$, $CP$, $AQ$ and set
+\[
+X=BR\cap CP,\qquad Y=BR\cap AQ,\qquad Z=AQ\cap CP.
+\]
+I made this in GeoGebra with exactly these names, which really helped.
+
+\setcounter{enumi}{67}
+\item In $\triangle RBA$, the lines through $Q$ from each vertex are: $RQ$ (the Menelaus line) meeting $BA$ at $P$; $BQ$ (= line $BC$) meeting $AR$ at $C$; $AQ$ meeting $RB$ at $Y$. These are concurrent at $Q$, so Ceva gives
+\[
+\text{(I)}\qquad r_{RB}(Y)\;r_{BA}(P)\;r_{AR}(C)=1.
+\]
+\item The worksheet's ``$\triangle MBA$'' has no point $M$ in this construction, and no triangle with both $A$ and $B$ as vertices can have Cevians meeting at $P$, because $P$ is on $AB$. Following the pattern of the other five equations, the triangle that works is $\triangle ACQ$, whose Cevians meet at $P$: $QP$ meets $AC$ at $R$, $AP$ (= line $AB$) meets $CQ$ at $B$, and $CP$ meets $QA$ at $Z$. So
+\[
+\text{(II)}\qquad r_{AC}(R)\;r_{CQ}(B)\;r_{QA}(Z)=1.
+\]
+\item $\triangle PCB$ with Cevians through $R$: $BR$ meets $PC$ at $X$, $PR$ meets $CB$ at $Q$, $CR$ (= line $CA$) meets $BP$ at $A$:
+\[
+\text{(III)}\qquad r_{PC}(X)\;r_{CB}(Q)\;r_{BP}(A)=1.
+\]
+\item $\triangle RQB$ with Cevians through $A$: $BA$ meets $RQ$ at $P$, $RA$ meets $QB$ at $C$, $QA$ meets $BR$ at $Y$:
+\[
+\text{(IV)}\qquad r_{RQ}(P)\;r_{QB}(C)\;r_{BR}(Y)=1.
+\]
+\item $\triangle QPA$ with Cevians through $C$: $AC$ meets $QP$ at $R$, $QC$ meets $PA$ at $B$, $PC$ meets $AQ$ at $Z$:
+\[
+\text{(V)}\qquad r_{QP}(R)\;r_{PA}(B)\;r_{AQ}(Z)=1.
+\]
+\item $\triangle PRC$ with Cevians through $B$: $CB$ meets $PR$ at $Q$, $PB$ meets $RC$ at $A$, $RB$ meets $CP$ at $X$:
+\[
+\text{(VI)}\qquad r_{PR}(Q)\;r_{RC}(A)\;r_{CP}(X)=1.
+\]
+\item \textbf{Combining.} Multiply (I)--(VI). The auxiliary points cancel in pairs because $r_{UV}(W)\,r_{VU}(W)=1$:
+\[
+r_{RB}(Y)r_{BR}(Y)=1,\qquad r_{QA}(Z)r_{AQ}(Z)=1,\qquad r_{PC}(X)r_{CP}(X)=1.
+\]
+The twelve remaining factors live on four lines. I needed one more identity: for three distinct collinear points $U,V,W$,
+\[
+r_{UV}(W)\,r_{VW}(U)\,r_{WU}(V)=\frac{\overline{UW}}{\overline{WV}}\cdot\frac{\overline{VU}}{\overline{UW}}\cdot\frac{\overline{WV}}{\overline{VU}}=1. \tag{$\ast$}
+\]
+\begin{itemize}[leftmargin=1.3em]
+\item \emph{Line $PQR$:} $r_{RQ}(P)\,r_{QP}(R)\,r_{PR}(Q)=1$ by $(\ast)$ with $(U,V,W)=(R,Q,P)$.
+\item \emph{Line $AB$:} the factors are $r_{BA}(P)$, $r_{BP}(A)$, $r_{PA}(B)$. By $(\ast)$ with $(U,V,W)=(B,A,P)$, $r_{BA}(P)\,r_{AP}(B)\,r_{PB}(A)=1$, and $r_{PA}(B)=1/r_{AP}(B)$, $r_{BP}(A)=1/r_{PB}(A)$. So the product is $r_{BA}(P)\big/\big(r_{AP}(B)r_{PB}(A)\big)=r_{BA}(P)^2$.
+\item \emph{Line $BC$:} $r_{CB}(Q)\,r_{QB}(C)\,r_{CQ}(B)=r_{CB}(Q)^2$, the same way.
+\item \emph{Line $CA$:} $r_{AC}(R)\,r_{RC}(A)\,r_{AR}(C)=r_{AC}(R)^2$, the same way.
+\end{itemize}
+So $\big(r_{BA}(P)\,r_{CB}(Q)\,r_{AC}(R)\big)^2=1$. Each factor is the reciprocal of $r_{AB}(P)$, $r_{BC}(Q)$, $r_{CA}(R)$ (Problem~13), hence
+\[
+\big(r_{AB}(P)\,r_{BC}(Q)\,r_{CA}(R)\big)^2=1.
+\]
+\item So the product is $\pm1$. With $P$, $Q$ internal and $R$ external, the signs are $(+)(+)(-)$, so the product is \textbf{$-1$}. In general a line cannot cross all three sides of a triangle internally (a line meets the boundary of a convex region in at most two points), so the number of external points is $1$ or $3$, and the sign is always $-1$. That is the forward direction of Menelaus. The converse follows exactly as in Problem~57 (construct $Q'=PR\cap BC$ and compare cut ratios). \qed
+
+\emph{Reflection.} Sections 3.10 and 3.11 together show Ceva $\Leftrightarrow$ Menelaus. The two statements are duals of each other (concurrent lines through vertices vs.\ collinear points on sides), which is what Worksheet~4 makes precise.
+\end{enumerate}
+
+
+\section{Putting the module together}
+
+The overture offered five theorems that look like Euclidean special effects. History splits them by transformation group. Medians and the signed Ceva and Menelaus products are affine. Angle bisectors are similarity geometry. Altitudes, the circumcenter, and the Euler line use the Euclidean metric and the parallel postulate in a stronger way.
+
+Directed segments were introduced so that a point on a line is recorded by a real ratio, including external positions. Signed areas connect those ratios to a concurrent point through barycentric masses.
+
+Ceva then says that three concurrent cevians are exactly $\Pi=1$. Menelaus says that three collinear feet are exactly $\Pi=-1$. The medians and internal bisectors drop out of Ceva in two lines. The altitudes drop out once trigonometric Ceva and the Euclidean angle sum are allowed.
+
+The remaining overture theorems, the perpendicular bisectors and the Euler line, are not Ceva statements. They are the next layer of Euclidean structure: circles, and a distinguished affine combination of $O$ and $H$. A later module can treat them more fully. For this module, the theory that the five theorems were searching for, at least the part that can be written as a single product of cut ratios, is the pair of identities
+\[
+\Pi=1\quad\text{(Ceva)},\qquad \Pi=-1\quad\text{(Menelaus)}.
+\]
+
+\begin{remark}[What to keep]
+If a short toolkit is needed later, keep Chasles' relation on a line, the section formula, the equality of signed area ratios with base ratios, Ceva's product $+1$, Menelaus's product $-1$, and trigonometric Ceva when angles are the given data. Draw the feet on the lines, not only on the segments. That one habit removes most of the casework that makes school proofs feel accidental.
+\end{remark}
+
+\begin{remark}[How to use the worked exercises]
+The worked section is meant to be read with the original diagrams. The calculations use one convention throughout: internal division has positive cut ratio, external division has negative cut ratio, Ceva's product is $+1$, and Menelaus's product is $-1$.
+\end{remark}
+
+\section{Worksheet 4: Desargues, Pappus, and duality}
+
+Convention: a triangle is an \emph{ordered} triple of non-collinear points, so $\triangle ABC$ and $\triangle A'B'C'$ come with a correspondence $A\leftrightarrow A'$, $B\leftrightarrow B'$, $C\leftrightarrow C'$.
+
+\subsection{Discovering Desargues's Theorem (Problems 1--5)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item I built two free triangles and the polar lines $AA'$, $BB'$, $CC'$. By dragging, I could make the three lines pass through one point (it takes some fiddling, since generically they form a small triangle).
+
+\item \textbf{Always-copolar triangles (working backwards).} Make a point $O$; make three lines $a,b,c$ through $O$; put $A,A'$ on $a$, $B,B'$ on $b$, $C,C'$ on $c$ (using ``Point on Object''); draw the two triangles. Now any dragging keeps them copolar, because the polar lines \emph{are} $a,b,c$.
+
+\item In the original file, I constructed $N=AB\cap A'B'$, $L=BC\cap B'C'$, $M=CA\cap C'A'$ and dragged until they lined up.
+
+\item \textbf{Always-coaxial triangles (working backwards).} Make a line $s$ (the axis) and three points $L,M,N$ on it. Draw two lines through $N$ (these will be $AB$ and $A'B'$), two lines through $L$ ($BC$ and $B'C'$), and two through $M$ ($CA$ and $C'A'$). Then define the vertices as intersections: $B=(\text{first line through }N)\cap(\text{first line through }L)$, and so on. The catch is that $A$ must be on both a line through $N$ and a line through $M$, so I made only the lines through $N$ and $L$ free, defined $A$ as a point on the first $N$-line, and then made the $M$-line through $A$. That is why this is harder than Problem~2: the vertices are \emph{defined} by the lines, not chosen.
+
+\item \textbf{Observation and conjecture.} When I had the triangles copolar (in the file from Problem~2), the three axial points were always collinear. When I had them coaxial (Problem~4), the three polar lines were always concurrent.
+
+\emph{Conjecture:} two triangles are copolar if and only if they are coaxial.
+\end{enumerate}
+
+\subsection{Proving Desargues's Theorem, one direction (Problems 6--11)}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2,1.8);
+  \coordinate (B) at (2.6,-0.3);
+  \coordinate (C) at (1.6,-1.6);
+  \coordinate (A1) at ($(O)!1.9!(A)$);
+  \coordinate (B1) at ($(O)!2.3!(B)$);
+  \coordinate (C1) at ($(O)!2.7!(C)$);
+  \coordinate (N) at (intersection of A--B and A1--B1);
+  \coordinate (L) at (intersection of B--C and B1--C1);
+  \coordinate (M) at (intersection of C--A and C1--A1);
+  \draw[gray] (O)--(A1) (O)--(B1) (O)--(C1);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[thick,blue] (A1)--(B1)--(C1)--cycle;
+  \draw[dashed] (B)--(N) (B1)--(N) (C)--(L) (C1)--(L) (A)--(M) (A1)--(M);
+  \draw[red,thick] ($(N)!-0.1!(M)$)--($(M)!-0.1!(N)$);
+  \foreach \P/\lab/\pos in {O/O/left,A/A/above,B/B/above right,C/C/below left,A1/A'/above,B1/B'/right,C1/C'/below,N/N/right,L/L/right,M/M/right} {
+    \node[pt,label=\pos:$\lab$] at (\P) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=6]
+\item[6--7.] The picture above shows copolar triangles with common pole $O$ and the axial points $N=AB\cap A'B'$, $L=BC\cap B'C'$, $M=AC\cap A'C'$. (In the proof I do not assume they are collinear; that is what we are proving.)
+\setcounter{enumi}{7}
+\item \textbf{$\triangle OBC$.} The line $B'C'$ meets the side line $OB$ at $B'$, side line $BC$ at $L$, side line $CO$ at $C'$. These three points are collinear because they all lie on line $B'C'$. Menelaus:
+\[
+r_{OB}(B')\;r_{BC}(L)\;r_{CO}(C')=-1.
+\]
+\item \textbf{$\triangle OAB$.} The line $A'B'$ meets $OA$ at $A'$, $AB$ at $N$, $BO$ at $B'$:
+\[
+r_{OA}(A')\;r_{AB}(N)\;r_{BO}(B')=-1.
+\]
+\item \textbf{$\triangle AOC$.} The line $A'C'$ meets $AO$ at $A'$, $OC$ at $C'$, $CA$ at $M$:
+\[
+r_{AO}(A')\;r_{OC}(C')\;r_{CA}(M)=-1.
+\]
+\item \textbf{Multiply.} The pairs $r_{OB}(B')r_{BO}(B')$, $r_{CO}(C')r_{OC}(C')$, $r_{OA}(A')r_{AO}(A')$ are each $1$ (Problem~13 of Worksheet~3), so
+\[
+r_{AB}(N)\,r_{BC}(L)\,r_{CA}(M)=(-1)^3=-1,
+\qquad\text{i.e.}\qquad
+\frac{\overline{AN}}{\overline{NB}}\cdot\frac{\overline{BL}}{\overline{LC}}\cdot\frac{\overline{CM}}{\overline{MA}}=-1.
+\]
+By the converse of Menelaus in $\triangle ABC$, the Menelaus triplet $(N,L,M)$ is collinear. \textbf{Conclusion:} copolar triangles are coaxial. \qed
+
+\emph{Assumptions I used:} the axial points exist (no corresponding sides parallel), $O$ is not a vertex, and $A\ne A'$, etc., so that every point used is a genuine Menelaus point (not a vertex of the triangle it is used with).
+\end{enumerate}
+
+\subsection{Pappus's Theorem (Problems 12--15)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=12]
+\item I made lines $\ell$, $m$, put $A,C,E$ on $\ell$ and $B,D,F$ on $m$, and drew the hexagon $ABCDEF$ (it looks like a zig-zag, which is fine under the new definition of hexagon).
+\item In a regular hexagon $ABCDEF$, side $AB$ is across from side $DE$. The other opposite pairs are $BC$ \& $EF$ and $CD$ \& $FA$.
+\item With $L=AB\cap DE$, $M=BC\cap EF$, $N=CD\cap FA$: \emph{the three points are always collinear}, no matter how I drag.
+
+\item \textbf{Proof.} Let $P=AB\cap CD$, $Q=CD\cap EF$, $R=AB\cap EF$ and work in $\triangle PQR$, whose side lines are
+\[
+PQ=\text{line }CD,\qquad QR=\text{line }EF,\qquad RP=\text{line }AB.
+\]
+So $C,D\in PQ$, $E,F\in QR$, $A,B\in RP$, and also $L\in RP$, $M\in QR$, $N\in PQ$. (The worksheet's part (a) lists only three cutting lines; I needed five, the three below plus $\ell$ and $m$.)
+
+\textbf{(b)} Five collinear Menelaus triplets for $\triangle PQR$:
+\begin{align*}
+\text{line } DE:&\quad r_{PQ}(D)\,r_{QR}(E)\,r_{RP}(L)=-1,\\
+\text{line } BC:&\quad r_{PQ}(C)\,r_{QR}(M)\,r_{RP}(B)=-1,\\
+\text{line } FA:&\quad r_{PQ}(N)\,r_{QR}(F)\,r_{RP}(A)=-1,\\
+\text{line } \ell=ACE:&\quad r_{PQ}(C)\,r_{QR}(E)\,r_{RP}(A)=-1,\\
+\text{line } m=BDF:&\quad r_{PQ}(D)\,r_{QR}(F)\,r_{RP}(B)=-1.
+\end{align*}
+\textbf{(c)} Multiplying the first three gives $-1$; multiplying the last two gives $+1$. Dividing the first product by the second, every factor involving $A,\dots,F$ cancels (each appears exactly once in each product), leaving
+\[
+r_{RP}(L)\;r_{QR}(M)\;r_{PQ}(N)=-1.
+\]
+By the converse of Menelaus in $\triangle PQR$, $L$, $M$, $N$ are collinear. \qed
+
+\emph{Assumptions:} the points $P,Q,R,L,M,N$ exist (no relevant lines parallel) and $\triangle PQR$ is a genuine triangle.
+\end{enumerate}
+
+\subsection{Duality (Problems 16--23)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=16]
+\item
+\begin{enumerate}[label=(\alph*)]
+\item Dual: \emph{Given any two points $A,B$, there exists at most one line $\pi$ that passes through both points.} True in Euclidean geometry.
+\item Dual: \emph{Given any two lines $\alpha,\beta$, there exists at least one point $P$ that lies on both lines.} \textbf{False} in Euclidean geometry: parallel lines have no common point. This is the example of a true statement with a false dual.
+\end{enumerate}
+\item ``Line $\ell$ joins points $A$ and $B$'' dualizes to ``point $L$ is the intersection of lines $\alpha$ and $\beta$.''
+\item
+\begin{enumerate}[label=(\alph*)]
+\item ``A line through a vertex of a triangle'' $\to$ ``a point on a side (line) of a triangle.''
+\item ``Three lines, one through each vertex'' $\to$ ``three points, one on each side line.''
+\item ``Three concurrent lines, one through each vertex'' $\to$ ``three collinear points, one on each side line.''
+\end{enumerate}
+\item A Cevian line is a line through a vertex (meeting the opposite side line away from the vertices). Its dual is a point on a side line (joined to the opposite vertex, and not on the other two sides): a \textbf{Menelaus point}.
+\item ``A collinear Menelaus triplet'' $\to$ ``three concurrent Cevian lines.'' So, from Problem~18(c), Ceva's and Menelaus's theorems are duals of each other. That finally explains why their statements looked so similar.
+\item
+\begin{enumerate}[label=(\alph*)]
+\item ``The lines joining corresponding vertices are concurrent'' $\to$ ``the points of intersection of corresponding sides are collinear.''
+\item ``The intersections of corresponding sides are collinear'' $\to$ ``the lines joining corresponding vertices are concurrent.''
+\end{enumerate}
+So \emph{copolar} and \emph{coaxial} are dual notions.
+\item Desargues says ``copolar $\Leftrightarrow$ coaxial.'' Its dual is ``coaxial $\Leftrightarrow$ copolar,'' which is the same theorem. \textbf{Desargues's Theorem is self-dual.} Even better: the dual of the direction we proved (copolar $\Rightarrow$ coaxial) is the direction we did not prove (coaxial $\Rightarrow$ copolar). So once duality is available in projective geometry, the other half comes for free.
+\item \textbf{Dual of Pappus.} \emph{Let $L$ and $M$ be two points, and let $\alpha,\beta,\gamma,\delta,\varepsilon,\varphi$ be six lines, with $\alpha,\gamma,\varepsilon$ passing through $L$ and $\beta,\delta,\varphi$ passing through $M$. Then the three lines joining ``opposite vertices,'' namely the line through $\alpha\cap\beta$ and $\delta\cap\varepsilon$, the line through $\beta\cap\gamma$ and $\varepsilon\cap\varphi$, and the line through $\gamma\cap\delta$ and $\varphi\cap\alpha$, are concurrent.}
+\end{enumerate}
+
+\noindent\textbf{Why the Euclidean axioms are not self-dual.} The axiom ``two points determine a unique line'' dualizes to ``two lines determine a unique point,'' which fails for parallel lines. (We met this in Problem~16(b).) Adding one point at infinity to every line, shared by all lines parallel to it, fixes exactly this. That is the plan for projective geometry.
+
+
+\section{Worksheet 5: projective geometry of the line}
+
+\subsection{Informal introduction (Section 5.1)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item \textbf{The finger experiment.}
+\begin{enumerate}[label=(\alph*)]
+\item As the finger comes closer, my eyes roll upward more and more to keep it in view.
+\item When the finger is directly above my head, it disappears: the line of sight from my eye to the finger is vertical, parallel to the ``screen'' in front of my face, so it never hits the screen.
+\item I can bring it back by tilting my head back (changing the image plane) without moving my hand. The finger did not go anywhere; only its image went ``to infinity.''
+\end{enumerate}
+
+\item \textbf{A 2D model with eye at $O=(0,0)$.} The image of a point $(a,b)$ on a line is where the ray from $O$ through $(a,b)$ hits it: it is $\lambda(a,b)$ for the unique $\lambda$ that lands on the line.
+\begin{enumerate}[label=(\alph*)]
+\item $P=(10,3)$, image line $x=1$: $\lambda=\tfrac1{10}$, image $(1,\,0.3)$.
+\item $P(t)=(10-\tfrac t2,\,3)$ has image $\left(1,\ \frac{3}{10-t/2}\right)=\left(1,\frac{6}{20-t}\right)$ on $x=1$:
+\[
+\begin{array}{c|cccccc}
+t&4&8&12&16&20&24\\\hline
+P(t)&(8,3)&(6,3)&(4,3)&(2,3)&(0,3)&(-2,3)\\
+\text{image on }x=1&(1,\tfrac38)&(1,\tfrac12)&(1,\tfrac34)&(1,\tfrac32)&\text{none}&(1,-\tfrac32)
+\end{array}
+\]
+\item At $t=20$ the object is at $(0,3)$, directly ``overhead'' on the $y$-axis. The line of sight is the $y$-axis, which is parallel to $x=1$, so there is no image. As $t\to20^-$ the image runs off to $+\infty$, and just after $t=20$ it comes back from $-\infty$. ``The image is at infinity'' really means ``the line of sight is parallel to the image line.''
+\item Image line $y=1$: the image of $(a,3)$ is $\left(\tfrac a3,1\right)$:
+\[
+t=4,8,12,16,20,24\ \longmapsto\ \left(\tfrac83,1\right),\ (2,1),\ \left(\tfrac43,1\right),\ \left(\tfrac23,1\right),\ (0,1),\ \left(-\tfrac23,1\right).
+\]
+It is never at infinity, since the $y$-coordinate of $P(t)$ is always $3\ne0$.
+\item The image in $y=1$ is at infinity exactly when the line of sight is horizontal, i.e.\ $Q=(q,0)$ with $q\ne0$. The set of all such $Q$ is the $x$-axis minus the origin.
+\item Image line $2x+y=3$. The image of $(a,b)$ is $\lambda(a,b)$ with $\lambda=\frac{3}{2a+b}$. For $P(t)$, $2a+b=23-t$:
+\[
+\begin{array}{c|cccccc}
+t&4&8&12&16&20&24\\\hline
+\text{image}&\left(\tfrac{24}{19},\tfrac9{19}\right)&\left(\tfrac65,\tfrac35\right)&\left(\tfrac{12}{11},\tfrac9{11}\right)&\left(\tfrac67,\tfrac97\right)&(0,3)&(6,-9)
+\end{array}
+\]
+The image is at infinity when $2a+b=0$, i.e.\ at $t=23$ (object at $(-\tfrac32,3)$). The set of points with image at infinity is the line $2x+y=0$ (the line through $O$ parallel to the image line) minus the origin.
+\end{enumerate}
+
+\item \textbf{The 3D version, eye at $O=(0,0,0)$.}
+\begin{enumerate}[label=(\alph*)]
+\item $\vec r_1(a)=(a,a,4)$ on the plane $x=3$: $\lambda=\tfrac3a$, image $\left(3,3,\tfrac{12}a\right)$ for $a\ne0$. As $a$ varies, $z=\tfrac{12}a$ takes every value except $0$, so the images fill the line $\langle3,3,0\rangle+s\langle0,0,1\rangle$ (minus the point $s=0$).
+\item $\vec r_2(b)=(b,-b,4)$: image $\left(3,-3,\tfrac{12}b\right)$, on the line $\langle3,-3,0\rangle+s\langle0,0,1\rangle$.
+\item Yes, they intersect at $a=b=0$: the point $(0,0,4)$. Both lines lie in the plane $z=4$.
+\item No. The image lines both have direction $\langle0,0,1\rangle$: they are parallel in the plane $x=3$. Their meeting point $(0,0,4)$ has no image, because its line of sight (the $z$-axis) is parallel to the plane $x=3$. It is ``at infinity'' for that plane.
+\item $\vec r_3(s)=(3,3,s)$ on the plane $z=4$: $\lambda=\tfrac4s$, image $\left(\tfrac{12}s,\tfrac{12}s,4\right)$, on the line $\langle0,0,4\rangle+u\langle1,1,0\rangle$.
+\item $\vec r_4(t)=(3,-3,t)$: image $\left(\tfrac{12}t,-\tfrac{12}t,4\right)$, on $\langle0,0,4\rangle+u\langle1,-1,0\rangle$.
+\item No: $\vec r_3$ and $\vec r_4$ are parallel (both vertical) and distinct.
+\item Yes: both image lines pass through $(0,0,4)$ (at $u=0$).
+\item They are the same situation run backwards! The lines in (e)--(f) are exactly the image lines from (a)--(b), and the image lines in (g)--(h) lie in the plane $z=4$ where $\vec r_1,\vec r_2$ live (in fact the image of $\vec r_3$ is $\vec r_1$ itself). Intersecting lines in one plane can become parallel in another plane, and vice versa. So ``parallel'' is not a projective notion; it depends on the choice of image plane.
+\end{enumerate}
+
+\item If $P_1$ and $P_2$ are collinear with $O$, they lie on the same line $\lambda$ through $O$. The image of each is $\lambda\cap\mathcal P$ for whatever image plane $\mathcal P$ we choose, which is the same point (or no point for both). So projectively they are indistinguishable.
+\end{enumerate}
+
+\subsection{The real projective line (Section 5.2)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item The relation $(a,b)\sim(a',b')\iff(a',b')=k(a,b)$ for some $k\ne0$:
+\begin{enumerate}[label=(\alph*)]
+\item reflexive: $k=1$;
+\item symmetric: if $(a',b')=k(a,b)$ then $(a,b)=\tfrac1k(a',b')$, and $\tfrac1k\neq0$;
+\item transitive: if $(a',b')=k(a,b)$ and $(a'',b'')=k'(a',b')$ then $(a'',b'')=(k'k)(a,b)$ with $k'k\ne0$.
+\end{enumerate}
+\item $\vec r(t)=t\langle a,b\rangle$ is $\operatorname{span}\{(a,b)\}$. If $(a',b')=k(a,b)$ then each span contains the other, so they are equal. Conversely if the spans are equal, $(a',b')\in\operatorname{span}(a,b)$, so $(a',b')=k(a,b)$, and $k\ne0$ because $(a',b')\ne(0,0)$.
+\item The map $[a:b]\mapsto\operatorname{span}(a,b)$ is well defined and injective by Problem~2, and surjective because every line through $O$ is spanned by any of its nonzero points. So it is a bijection between homogeneous coordinates and $\mathbb P^1$.
+\item \textbf{False.} Take $\alpha=[1:0]$ (the $x$-axis) and $\ell:y=1$. They are parallel, so $\alpha$ has no image in $\ell$.
+\item $\alpha=[3:2]$, points $(3k,2k)$. On $x+5y=4$: $3k+10k=4$, $k=\tfrac4{13}$, so $\alpha_{\ell_1}=\left(\tfrac{12}{13},\tfrac8{13}\right)$.
+\item On $3x+2y=10$: $9k+4k=10$, $k=\tfrac{10}{13}$, so $\alpha_{\ell_2}=\left(\tfrac{30}{13},\tfrac{20}{13}\right)$.
+\item On $2x-3y=10$: $6k-6k=0\ne10$. \textbf{No image.} The direction $(3,2)$ of $\alpha$ is parallel to $\ell_3$, so $\alpha$ is the point at infinity of $\ell_3$.
+\item Let $\ell: ax+by=c$ with $c\ne0$. Send $X\in\ell$ to the line $OX$ (well defined as $X\neq O$). It is injective: if $OX=OY$ with $X\neq Y$ then $\ell=XY=OX$ passes through $O$, contradiction. A line $\lambda$ through $O$ meets $\ell$ iff it is not parallel to $\ell$. So the image is $\mathbb P^1\setminus\{\omega_\ell\}$ where
+\[
+\omega_\ell=[\,b:-a\,]=\text{the line through $O$ parallel to }\ell.
+\]
+\item Given $\alpha=[a:b]$, the line $\ell:\ bx-ay=1$ is parallel to $\alpha$ and misses $O$, so $\alpha$ is at infinity for $\ell$. The line $m:\ ax+by=1$ is perpendicular to $\alpha$, and $\alpha$ meets it at $\tfrac{(a,b)}{a^2+b^2}$, so $\alpha$ is not at infinity for $m$.
+\item Yes, exactly when $\ell\parallel m$: the point at infinity of a line is the line through $O$ in its direction, and parallel lines have the same direction.
+\item $x+5y=4$: $\vec r(t)=\langle4,0\rangle+t\langle-5,1\rangle$. The image of $[3:2]$ is $\left(\tfrac{12}{13},\tfrac8{13}\right)$, and $y=t$, so the affine coordinate is $t=\tfrac8{13}$. (Check: $x=4-\tfrac{40}{13}=\tfrac{12}{13}$.)
+\item $t\mapsto\vec r(t)$ is a bijection $\mathbb R\to\ell$, and $\ell\to\mathbb P^1\setminus\{\omega_\ell\}$ is a bijection (Problem~8). Extending by $\omega_\ell\leftrightarrow\infty$ gives a bijection $\mathbb P^1\leftrightarrow\mathbb R\cup\{\infty\}$.
+\end{enumerate}
+
+\subsection{Projective invariants (Section 5.3)}
+
+Here $\alpha=[1:1]$, $\beta=[1:2]$, $\gamma=[1:3]$, $\delta=[1:4]$ are the lines $y=x$, $y=2x$, $y=3x$, $y=4x$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[->] (-1,0)--(7,0) node[right]{$x$};
+  \draw[->] (0,-1)--(0,8.5) node[above]{$y$};
+  \foreach \k/\n in {1/\alpha,2/\beta,3/\gamma,4/\delta}{
+    \draw[gray] (0,0)--({8/\k/1.05},{8/1.05}) node[above]{$\n$};
+  }
+  \draw[blue,thick] (1,-0.5)--(1,8.2) node[above right]{$\ell_1$};
+  \draw[red,thick] (-0.5,1)--(6.5,1) node[right]{$\ell_2$};
+  \foreach \k in {1,2,3,4}{
+    \node[pt,blue] at (1,\k) {};
+    \node[pt,red] at ({1/\k},1) {};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item \textbf{Image line $\ell_1: x=1$.}
+(a) $A=(1,1)$, $B=(1,2)$, $C=(1,3)$, $D=(1,4)$. (b) See the figure (blue).
+(c) Orient upward: $\overline{AC}=2$, $\overline{CB}=-1$, $\overline{AD}=3$, $\overline{DB}=-2$.
+(d) $r_{AB}(C)=\frac{2}{-1}=-2$, $r_{AB}(D)=\frac{3}{-2}=-\frac32$.
+(e) Both negative: $C$ and $D$ are outside segment $AB$ (above $B$), as the picture shows.
+
+\item \textbf{Image line $\ell_2: y=1$.} The line $y=kx$ meets it at $(\tfrac1k,1)$: $A=(1,1)$, $B=(\tfrac12,1)$, $C=(\tfrac13,1)$, $D=(\tfrac14,1)$. Orient to the right: $\overline{AC}=-\tfrac23$, $\overline{CB}=\tfrac16$, $\overline{AD}=-\tfrac34$, $\overline{DB}=\tfrac14$. So
+\[
+r_{AB}(C)=\frac{-2/3}{1/6}=-4,\qquad r_{AB}(D)=\frac{-3/4}{1/4}=-3.
+\]
+Again both are external (to the left of $B$).
+
+\item \textbf{Image line $\ell_3: y=\tfrac32x+3$.} The line $y=kx$ meets it where $kx=\tfrac32x+3$, $x=\frac{3}{k-3/2}$:
+\[
+A=(-6,-6),\quad B=(6,12),\quad C=(2,6),\quad D=\left(\tfrac65,\tfrac{24}5\right).
+\]
+Using $x$-coordinates (Worksheet~3, Problem~18): $\overline{AC}=8$, $\overline{CB}=4$, $\overline{AD}=7.2$, $\overline{DB}=4.8$, so
+\[
+r_{AB}(C)=2,\qquad r_{AB}(D)=\frac{7.2}{4.8}=\frac32.
+\]
+Now both are \emph{internal}; the order along the line is $A,D,C,B$.
+
+\item
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Length is not invariant:} $|AB|=1$ on $\ell_1$ but $\tfrac12$ on $\ell_2$.
+\item \textbf{Congruence is not invariant:} on $\ell_1$, $|AB|=|CD|=1$; on $\ell_2$, $|AB|=\tfrac12\ne\tfrac1{12}=|CD|$.
+\item \textbf{Betweenness is not invariant:} $C$ is outside $AB$ on $\ell_1$ but inside on $\ell_3$.
+\item \textbf{Cut ratio is not invariant:} $r_{AB}(C)=-2,-4,2$ on the three lines.
+\end{enumerate}
+\item \textbf{Conjecture.} The \emph{ratio of cut ratios} is the same every time:
+\[
+\frac{-2}{-3/2}=\frac{-4}{-3}=\frac{2}{3/2}=\frac43.
+\]
+\item \textbf{Order $A,C,B,D$?} Impossible. Then $C$ would be internal and $D$ external, so $r_{AB}(C)/r_{AB}(D)<0$, but the invariant is $\tfrac43>0$.
+\item \textbf{Order $D,A,B,C$?} Possible: now $C,D$ are both external, on opposite sides, and the ratio is positive. To find one, intersect with $y=mx+c$: the line $y=kx$ hits it at $x=\frac{c}{k-m}$. Taking $m=\tfrac72$ (between the slopes $3$ and $4$) and $c=1$:
+\[
+x_A=-0.4,\quad x_B=-\tfrac23,\quad x_C=-2,\quad x_D=2,
+\]
+so the order (reading right to left) is $D,A,B,C$. Check: $r_{AB}(C)=\frac{-1.6}{4/3}=-1.2$, $r_{AB}(D)=\frac{2.4}{-8/3}=-0.9$, ratio $\tfrac43$. \checkmark\ So $\ell_5: y=\tfrac72x+1$ works.
+\end{enumerate}
+
+\subsection{More on $\mathbb P^1$ and projective transformations (Section 5.4)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item Two parametrizations of the same line have parallel directions, $\vec v_1=k\vec v_2$ with $k\ne0$, and $\vec b_1$ is on the second line, so $\vec b_1=\vec b_2+c\vec v_2$. Then
+\[
+\vec r_1(t)=\vec b_2+(c+kt)\vec v_2=\vec r_2(kt+c),
+\]
+so (since $\vec v_2\ne\vec0$ makes the parameter unique) $u=kt+c$.
+\item The point at infinity is the same for both parametrizations (it only depends on the line). Naively, $u=k\cdot\infty+c=\infty$, which is the right answer. So the formula is compatible.
+\item Line $\ell$: $\vec r_1(t)=\langle b_x,b_y\rangle+t\langle v_x,v_y\rangle$; line $m: y=1$ with $\vec r_2(u)=\langle u,1\rangle$.
+\begin{enumerate}[label=(\alph*)]
+\item The projective point through $\vec r_1(t)=(x,y)$ meets $y=1$ at $(x/y,1)$, so
+\[
+u=\frac{b_x+t\,v_x}{b_y+t\,v_y}=\frac{at+b}{ct+d}.
+\]
+\item $a=v_x$, $b=b_x$, $c=v_y$, $d=b_y$.
+\item $ad-bc=v_xb_y-b_xv_y=\det\begin{pmatrix}v_x&b_x\\v_y&b_y\end{pmatrix}$, which is $0$ exactly when $\langle b_x,b_y\rangle\parallel\langle v_x,v_y\rangle$ (or is $\vec0$), i.e.\ when the line through $\vec b$ in direction $\vec v$ passes through the origin.
+\end{enumerate}
+\item
+\begin{enumerate}[label=(\alph*)]
+\item At infinity relative to $\ell$ means $\alpha$ is spanned by $\vec v$, so $u=\frac{v_x}{v_y}=\frac ac$ (and $u=\infty$ if $c=0$).
+\item At infinity relative to $m$ means $\alpha$ is horizontal: $b_y+tv_y=0$, i.e.\ $t=-\frac dc$.
+\item (i) $\lim_{t\to\infty}\frac{at+b}{ct+d}=\frac ac$. \checkmark\quad (ii) As $t\to-\frac dc$, the denominator $\to0$ while the numerator $\to\frac{bc-ad}{c}\neq0$, so the limit is $\infty$. \checkmark
+\item No. Approaching $t=-d/c$ from the two sides gives $+\infty$ and $-\infty$, but both describe the same projective point (the horizontal line). $\mathbb P^1$ is a circle, with one point at infinity, so we should \emph{not} distinguish $\pm\infty$.
+\item Given $a,b,c,d$ with $ad-bc\ne0$, let $\ell$ be $\vec r(t)=\langle b,d\rangle+t\langle a,c\rangle$. Then by (b) the conversion is $u=\frac{at+b}{ct+d}$, and by (c) $\ell$ misses the origin. ($\langle a,c\rangle\ne\vec0$ since $ad-bc\ne0$.)
+\end{enumerate}
+\item $f(t)=t$ is $a=d=1$, $b=c=0$, with $ad-bc=1\ne0$.
+\item Solving $u=\frac{at+b}{ct+d}$ for $t$: $u(ct+d)=at+b\Rightarrow t(cu-a)=b-du$, so
+\[
+f^{-1}(u)=\frac{du-b}{-cu+a},\qquad\text{with }da-(-b)(-c)=ad-bc\ne0.
+\]
+It also matches at infinity: $f(\infty)=\frac ac$ and $f^{-1}\left(\frac ac\right)=\infty$; $f\left(-\frac dc\right)=\infty$ and $f^{-1}(\infty)=-\frac dc$.
+\item If $f\leftrightarrow\begin{pmatrix}a&b\\c&d\end{pmatrix}$ and $g\leftrightarrow\begin{pmatrix}a'&b'\\c'&d'\end{pmatrix}$, then
+\[
+f(g(t))=\frac{a\frac{a't+b'}{c't+d'}+b}{c\frac{a't+b'}{c't+d'}+d}=\frac{(aa'+bc')t+(ab'+bd')}{(ca'+dc')t+(cb'+dd')},
+\]
+whose coefficients are the matrix product, with determinant $(ad-bc)(a'd'-b'c')\ne0$.
+\item A \textbf{group} (Problems 5--7, and composition is associative). Problem~7 shows it is the image of $GL_2(\mathbb R)$, and it turns out to be $PGL_2(\mathbb R)$ (Section 5.6).
+\item \textbf{Two steps.} By Problem~3, if $t$ is the coordinate on $\ell$ and $w$ on the line $y=1$, then $w=f_1(t)$ for a projective $f_1$; similarly $w=f_2(u)$ for $\ell'$. So $u=f_2^{-1}(f_1(t))$, which is projective by Problems 6 and 7.
+\end{enumerate}
+
+\subsection{Cross ratio (Section 5.5)}
+
+Definition: $(A,B;C,D)=\dfrac{r_{AB}(C)}{r_{AB}(D)}=\dfrac{\overline{AC}\cdot\overline{DB}}{\overline{CB}\cdot\overline{AD}}$. In coordinates (Worksheet~3, Problem~18) with $A,B,C,D$ at $a,b,c,d$:
+\[
+(A,B;C,D)=\frac{(c-a)(b-d)}{(b-c)(d-a)}.
+\]
+For the order questions I put $A=0$, $B=1$, so $r(x)=\frac{x}{1-x}$, which is increasing on each of $(-\infty,1)$ and $(1,\infty)$, with values in $(-1,0)$ on $(-\infty,0)$, $(0,\infty)$ on $(0,1)$, and $(-\infty,-1)$ on $(1,\infty)$.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item Internal points have positive cut ratio and external ones negative (WS3 Problem~6). If both are internal or both external, the two cut ratios have the same sign, so the quotient is positive.
+\item If one is internal and one external, the signs differ and the quotient is negative.
+\item $(A,B;C,D)=1\iff r_{AB}(C)=r_{AB}(D)\iff C=D$, because a cut ratio determines its point (WS3 Problem~12).
+\item Both internal: $c,d\in(0,1)$, both ratios positive, and $\frac{r(c)}{r(d)}>1\iff r(c)>r(d)\iff c>d$ ($r$ increasing). That is the order $A,D,C,B$.
+\item Both external: both ratios negative, so $\frac{r(c)}{r(d)}>1\iff|r(c)|>|r(d)|\iff r(c)<r(d)$. Cases:
+\begin{itemize}[leftmargin=1.3em]
+\item $c,d>1$: $r(c)<r(d)\iff c<d$: order $A,B,C,D$. \checkmark
+\item $c,d<0$: $r(c)<r(d)\iff c<d$: order $C,D,A,B$. \checkmark
+\item $c>1$, $d<0$: $r(c)<-1<r(d)$ always, so the cross ratio is always $>1$: order $D,A,B,C$.
+\item $c<0$, $d>1$: $r(c)>-1>r(d)$, so the cross ratio is always $<1$.
+\end{itemize}
+\emph{So the worksheet's statement needs a third case:} $(A,B;C,D)>1$ iff the order is $A,B,C,D$ or $C,D,A,B$ \emph{or $D,A,B,C$}. I found this example in Problem~7 of Section 5.3, where the order was $D,A,B,C$ and the cross ratio was $\tfrac43>1$. A nice way to say it: these three orders are exactly the cyclic rotations of $A,B,C,D$. That makes sense, since $\mathbb P^1$ is a circle.
+\item Let $\lambda=(A,B;C,D)$.
+\begin{enumerate}[label=(\alph*)]
+\item $(B,A;C,D)=\frac{r_{BA}(C)}{r_{BA}(D)}=\frac{1/r_{AB}(C)}{1/r_{AB}(D)}=\frac1\lambda$.
+\item $(A,B;D,C)=\frac{r_{AB}(D)}{r_{AB}(C)}=\frac1\lambda$.
+\item $1-\lambda=\frac{(b-c)(d-a)-(c-a)(b-d)}{(b-c)(d-a)}$. The numerator expands to $bd-ab-cd+ac-bc+cd+ab-ad=(b-a)(d-c)$. Meanwhile
+\[
+(A,C;B,D)=\frac{(b-a)(c-d)}{(c-b)(d-a)}=\frac{(b-a)(d-c)}{(b-c)(d-a)}=1-\lambda.\ \checkmark
+\]
+\end{enumerate}
+\item \textbf{All 24 orders.} First, swapping both pairs at once does not change the cross ratio: e.g.\ $(C,D;A,B)=\frac{\overline{CA}\cdot\overline{BD}}{\overline{AD}\cdot\overline{CB}}=\frac{\overline{AC}\cdot\overline{DB}}{\overline{CB}\cdot\overline{AD}}=\lambda$ (two sign flips cancel), and $(B,A;D,C)=\frac1{1/\lambda}=\lambda$ by (a),(b). So the 24 orders fall into 6 groups of 4. Using (a)--(c) repeatedly:
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|l}
+\text{value}&\text{orders}\\\hline
+\lambda&ABCD,\ BADC,\ CDAB,\ DCBA\\
+\dfrac1\lambda&BACD,\ ABDC,\ CDBA,\ DCAB\\
+1-\lambda&ACBD,\ CADB,\ BDAC,\ DBCA\\
+\dfrac1{1-\lambda}&ACDB,\ CABD,\ DBAC,\ BDCA\\
+\dfrac{\lambda-1}{\lambda}&ADBC,\ DACB,\ BCAD,\ CBDA\\
+\dfrac{\lambda}{\lambda-1}&ADCB,\ DABC,\ CBAD,\ BCDA
+\end{array}
+\]
+For example $(A,C;D,B)$ is $(A,C;B,D)$ with the last pair swapped, so it is $\frac1{1-\lambda}$; and $(A,D;B,C)$ comes from $(A,B;D,C)=\frac1\lambda$ by swapping the middle pair, giving $1-\frac1\lambda=\frac{\lambda-1}{\lambda}$.
+
+\item By Section 5.4 Problem~1 any affine reparametrization $u=kt+c$ is allowed, and cut ratios (hence cross ratios) do not depend on scale or direction. Choose $k,c$ with $A\mapsto0$, $B\mapsto1$. (We also assume none of the four points is at infinity on $\ell$; that case is handled in Problem~16.)
+\item $(A,B;C,D)=\dfrac{(t_0-0)(1-t_1)}{(1-t_0)(t_1-0)}=\dfrac{t_0(1-t_1)}{t_1(1-t_0)}$.
+\item The coordinates on $\ell'$ are $f(0)=\frac bd$, $f(1)=\frac{a+b}{c+d}$, $f(t_0)$, $f(t_1)$, so
+\[
+(A',B';C',D')=\frac{\big(f(t_0)-f(0)\big)\big(f(1)-f(t_1)\big)}{\big(f(1)-f(t_0)\big)\big(f(t_1)-f(0)\big)}.
+\]
+\item The key identity is
+\[
+f(x)-f(y)=\frac{(ax+b)(cy+d)-(ay+b)(cx+d)}{(cx+d)(cy+d)}=\frac{(ad-bc)(x-y)}{(cx+d)(cy+d)}.
+\]
+Write $q(x)=cx+d$ and $\Delta=ad-bc$. Then the numerator in Problem~10 is $\frac{\Delta^2\,(t_0-0)(1-t_1)}{q(t_0)q(0)q(1)q(t_1)}$ and the denominator is $\frac{\Delta^2\,(1-t_0)(t_1-0)}{q(1)q(t_0)q(t_1)q(0)}$. The same four $q$'s and $\Delta^2$ appear in both and cancel, leaving $\frac{t_0(1-t_1)}{(1-t_0)t_1}=(A,B;C,D)$. \qed
+\item \textbf{Geometric approach.} With $O$ the origin and oriented angles, the trigonometric form of the cut ratio (WS3 Problem~24, with $O$ in the role of the third vertex) gives
+\[
+r_{AB}(C)=\frac{|OA|\sin\angle AOC}{|OB|\sin\angle COB},\qquad r_{AB}(D)=\frac{|OA|\sin\angle AOD}{|OB|\sin\angle DOB}.
+\]
+\item Dividing, the lengths cancel:
+\[
+(A,B;C,D)=\frac{\sin\angle AOC\cdot\sin\angle DOB}{\sin\angle COB\cdot\sin\angle AOD}.
+\]
+\item Similarly $(A',B';C',D')=\dfrac{\sin\angle A'OC'\cdot\sin\angle D'OB'}{\sin\angle C'OB'\cdot\sin\angle A'OD'}$.
+\item $A'$ lies on the same line through $O$ as $A$, but possibly on the opposite ray; write $A'=\mu_AA$ etc.\ with $\mu\ne0$. Flipping one ray changes an angle by $\pi$, so $\sin\angle X'OY'=\operatorname{sgn}(\mu_X\mu_Y)\sin\angle XOY$. In the formula the total sign change is
+\[
+\frac{\operatorname{sgn}(\mu_A\mu_C)\operatorname{sgn}(\mu_D\mu_B)}{\operatorname{sgn}(\mu_C\mu_B)\operatorname{sgn}(\mu_A\mu_D)}=1,
+\]
+because each $\mu$ appears once on top and once on the bottom. So the two cross ratios are equal. The cross ratio only depends on the four \emph{lines} $\alpha,\beta,\gamma,\delta$, which is what ``projective invariant'' means. \qed
+\item If $A$ goes to infinity along $\ell$ (coordinate $a\to\pm\infty$), then $\frac{\overline{AC}}{\overline{AD}}=\frac{c-a}{d-a}\to1$, so we should define
+\[
+(\infty,B;C,D)=\frac{\overline{DB}}{\overline{CB}}.
+\]
+In words: the two factors containing the infinite point cancel each other. This is the ``correct'' value because it agrees with the value computed on any other image line where all four points are finite (the cross ratio is invariant and depends continuously on the points).
+\item The same limit idea, but I had to be careful with signs. When $B\to\infty$, $\frac{\overline{DB}}{\overline{CB}}=\frac{b-d}{b-c}\to1$. But when $C\to\infty$, $\frac{\overline{AC}}{\overline{CB}}=\frac{c-a}{b-c}\to-1$, and when $D\to\infty$, $\frac{\overline{DB}}{\overline{AD}}=\frac{b-d}{d-a}\to-1$. So
+\[
+(A,\infty;C,D)=\frac{\overline{AC}}{\overline{AD}},\qquad
+(A,B;\infty,D)=-\frac{\overline{DB}}{\overline{AD}},\qquad
+(A,B;C,\infty)=-\frac{\overline{AC}}{\overline{CB}}=-r_{AB}(C).
+\]
+The last one matches WS3 Problem~11: the point at infinity has cut ratio $-1$, so $\frac{r_{AB}(C)}{r_{AB}(\infty)}=-r_{AB}(C)$.
+\item In coordinates:
+\begin{enumerate}[label=(\alph*)]
+\item $(0,\infty;t,1)=\dfrac{t-0}{1-0}=t$.
+\item $(0,1;t,\infty)=-\dfrac{t-0}{1-t}=\dfrac t{t-1}$.
+\item $(t,0;1,\infty)=-\dfrac{1-t}{0-1}=1-t$.
+\end{enumerate}
+\emph{Check with the table in Problem~7:} if $\lambda=(0,\infty;t,1)=t$, then $(0,1;t,\infty)$ is the order $ADCB$, so it should be $\frac\lambda{\lambda-1}=\frac t{t-1}$ \checkmark, and $(t,0;1,\infty)$ is the order $CADB$, so it should be $1-\lambda=1-t$ \checkmark.
+\item
+\begin{enumerate}[label=(\alph*)]
+\item Pick spanning vectors $\vec a_0,\vec b_0,\vec c_0$. Since $\alpha\ne\beta$, $\vec a_0,\vec b_0$ are a basis, so $\vec c_0=x\vec a_0+y\vec b_0$, and $x,y\neq0$ because $\gamma\neq\beta,\alpha$. Put $\vec a=x\vec a_0$, $\vec b=y\vec b_0$, $\vec c=\vec c_0$. Then $\vec a+\vec b=\vec c$.
+\item Write a spanning vector of $\delta$ as $\vec d_0=p\vec a+q\vec b$. If $\delta\neq\beta$ then $p\neq0$; put $\vec d=\vec d_0/p=\vec a+k\vec b$ with $k=q/p$. (If $\delta=\beta$ we can think of $k=\infty$.)
+\item On the line $\vec r(t)=\vec a+t\vec b$: $\alpha$ is at $t=0$; $\beta$ is parallel to the line, so $t=\infty$; $\gamma$ is at $t=1$; and $\vec d=\vec a+k\vec b$ is at $t=k$.
+\item $(\alpha,\beta;\gamma,\delta)=(0,\infty;1,k)=\dfrac{1-0}{k-0}=\dfrac1k$ by Problem~18(a).
+\end{enumerate}
+
+\emph{A careful-student note.} With our definition of cross ratio, this computation gives $\frac1k$, not $k$ as the boxed theorem states. I double-checked with the numbers in Problem~20 below by computing directly on the line $y=1$, and got $\frac1k$ again. The theorem is correct as written if we instead normalize $\vec d=k\vec a+\vec b$ (then $\delta$ is at $t=\frac1k$ and the cross ratio is $k$). I'll use the corrected version:
+\[
+\vec c=\vec a+\vec b,\ \ \vec d=\vec a+k\vec b\quad\Longrightarrow\quad(\alpha,\beta;\gamma,\delta)=\frac1k;\qquad
+\vec d=k\vec a+\vec b\quad\Longrightarrow\quad(\alpha,\beta;\gamma,\delta)=k.
+\]
+\item $\langle1,-1\rangle=x\langle-2,5\rangle+y\langle1,-2\rangle$ gives $-2x+y=1$, $5x-2y=-1$, so $x=1$, $y=3$: $\vec a=\langle-2,5\rangle$, $\vec b=\langle3,-6\rangle$, $\vec c=\langle1,-1\rangle$. Then $\langle7,-8\rangle=p\vec a+q\vec b$ gives $-2p+3q=7$, $5p-6q=-8$, so $p=6$, $q=\tfrac{19}3$ and $k=\tfrac{19}{18}$. Hence
+\[
+(\alpha,\beta;\gamma,\delta)=\frac1k=\frac{18}{19}.
+\]
+\emph{Check on the line $y=1$:} the images have $x$-coordinates $A=-\tfrac25$, $B=-\tfrac12$, $C=-1$, $D=-\tfrac78$, and $\frac{(C-A)(B-D)}{(B-C)(D-A)}=\frac{(-0.6)(0.375)}{(0.5)(-0.475)}=\frac{18}{19}$. \checkmark
+\item We need $\frac1k=-5$, so $k=-\frac15$ and
+\[
+\vec d'=\vec a-\tfrac15\vec b=\left\langle-\tfrac{13}5,\tfrac{31}5\right\rangle\ \propto\ \langle-13,31\rangle,\qquad \delta'=[-13:31].
+\]
+\emph{Check:} on $y=1$, $D'$ is at $x=-\tfrac{13}{31}$ and $\frac{(-0.6)(-0.5+13/31)}{(0.5)(-13/31+0.4)}=-5$. \checkmark\ (If one used the theorem's ``$=k$'' literally, one would get $\vec a-5\vec b\propto\langle-17,35\rangle$, whose cross ratio is actually $-\tfrac15$.)
+\end{enumerate}
+
+\subsection{Active and passive transformations (Section 5.6)}
+
+$f(t)=\dfrac{6t+10}{3t-4}$ (determinant $6(-4)-10\cdot3=-54\ne0$), on the line $y=1$ with $\vec r(t)=\langle t,1\rangle$. Inverse (Section 5.4, Problem~6): $f^{-1}(u)=\dfrac{-4u-10}{-3u+6}=\dfrac{4u+10}{3u-6}$.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item
+(a) $\langle3,1\rangle$ hits $y=1$ at $(3,1)$: $t=3$.
+(b) $f(3)=\frac{28}{5}$.
+(c) $\beta=\left[\tfrac{28}5:1\right]=[28:5]$, the line through the origin and $\left(\tfrac{28}5,1\right)$.
+(d) $f^{-1}(3)=\frac{22}{3}$.
+(e) $\gamma=[22:3]$. (Check: $f\!\left(\tfrac{22}3\right)=\frac{54}{18}=3$.)
+\item
+(a) $\langle1,0\rangle$ is horizontal, parallel to $y=1$: $t=\infty$.
+(b) $f(\infty)=\frac63=2$.
+(c) $\beta=[2:1]$.
+(d) $f^{-1}(\infty)=\frac43$ (the zero of the denominator $3t-4$).
+(e) $\gamma=[4:3]$.
+\item If $v\ne0$, $\alpha=[u:v]$ has coordinate $t=\frac uv$ and
+\[
+f(t)=\frac{a\frac uv+b}{c\frac uv+d}=\frac{au+bv}{cu+dv},
+\]
+which is the coordinate of $[au+bv:cu+dv]$. If $v=0$, then $t=\infty$, $f(\infty)=\frac ac$, and $\langle a\cdot u+0,\ c\cdot u+0\rangle\propto\langle a,c\rangle$ \checkmark. If $cu+dv=0$ the vector $\langle au+bv,0\rangle$ is horizontal (nonzero since $\det\neq0$), matching $f(t)=\infty$ \checkmark.
+\item $M\vec v=\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}=\begin{pmatrix}au+bv\\cu+dv\end{pmatrix}$, which by Problem~3 spans $f(\alpha)$.
+\item \textbf{Exactly when $M'=kM$ for some $k\neq0$.} If $M'=kM$ then $M'\vec v=k(M\vec v)$ spans the same line. Conversely, suppose $M,M'$ give the same map. Let $N=M^{-1}M'$; then $N\vec v\parallel\vec v$ for every $\vec v$, i.e.\ every nonzero vector is an eigenvector. So $N\vec e_1=\lambda_1\vec e_1$, $N\vec e_2=\lambda_2\vec e_2$ and $N(\vec e_1+\vec e_2)=\mu(\vec e_1+\vec e_2)$, which forces $\lambda_1=\lambda_2=\mu$. So $N=\mu I$ and $M'=\mu M$.
+\end{enumerate}
+
+\noindent This is the content of the final theorem: projective transformations of $\mathbb P^1$ correspond one-to-one with $PGL_2(\mathbb R)=GL_2(\mathbb R)/\{\text{nonzero scalars}\}$.
+
+
+\section{Worksheet 6: the projective plane}
+
+Notation: projective points $[a:b:c]$ (lines through $O$ in $\mathbb R^3$), projective lines $[\![a:b:c]\!]$ (the plane $ax+by+cz=0$), $\alpha.\beta$ for the line through two points and $\Lambda.\Gamma$ for the intersection of two lines.
+
+\subsection{Basic definitions (Section 6.1)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item Translations into $\mathbb R^3$:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Every line through $O$ lies in infinitely many planes through $O$.} True: a plane through $O$ containing the line $\operatorname{span}\vec v$ is determined by a normal $\vec n\perp\vec v$, and the normals perpendicular to $\vec v$ form a 2D space containing infinitely many different directions.
+\item \emph{For every plane $\Lambda$ through $O$ there is a line through $O$ not in $\Lambda$.} True: the normal line of $\Lambda$.
+\item \emph{Two distinct lines through $O$ lie in a unique plane through $O$.} True: their direction vectors are independent and span a unique 2D subspace.
+\item \emph{Every plane through $O$ contains infinitely many lines through $O$.} True: one for each direction in the plane.
+\item \emph{For every line $\alpha$ through $O$ there is a plane through $O$ not containing it.} True: the plane perpendicular to $\alpha$.
+\item \emph{Two distinct planes through $O$ meet in a unique line through $O$.} True: $\dim(\Lambda\cap\Gamma)=2+2-\dim(\Lambda+\Gamma)=4-3=1$.
+\end{enumerate}
+In particular (f) says two projective lines always meet: \textbf{there are no parallel lines in $\mathbb P^2$}.
+\item The dual of (a) is (d), of (b) is (e), of (c) is (f), and vice versa. So this list is closed under duality.
+\item In symbols:
+\begin{align*}
+&\text{(a)}\ \forall\alpha:\ \#\{\Lambda:\alpha\in\Lambda\}=\infty
+&&\text{(d)}\ \forall\Lambda:\ \#\{\alpha:\alpha\in\Lambda\}=\infty\\
+&\text{(b)}\ \forall\Lambda\ \exists\alpha:\ \alpha\notin\Lambda
+&&\text{(e)}\ \forall\alpha\ \exists\Lambda:\ \Lambda\not\ni\alpha\\
+&\text{(c)}\ \forall\alpha\ne\beta\ \exists!\,\Lambda:\ \alpha,\beta\in\Lambda\ \ (\Lambda=\alpha.\beta)
+&&\text{(f)}\ \forall\Lambda\ne\Gamma\ \exists!\,\alpha:\ \alpha\in\Lambda,\Gamma\ \ (\alpha=\Lambda.\Gamma)
+\end{align*}
+Written this way, the duality is just ``swap the roles of the two sides of $\in$,'' and the dot notation is self-dual: $\alpha.\beta$ and $\Lambda.\Gamma$.
+\end{enumerate}
+
+\subsection{Image planes (Section 6.2)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item Fix an image plane $\mathcal P$ not through $O$.
+\begin{enumerate}[label=(\alph*)]
+\item A line through $O$ meets $\mathcal P$ in at most one point (if it met it twice, it would lie in $\mathcal P$, and then $O\in\mathcal P$).
+\item A plane through $O$ meets $\mathcal P$ in a line, or not at all if parallel (two non-parallel planes meet in a line).
+\item Exactly one projective line has no image: the plane $\Lambda_\infty$ through $O$ parallel to $\mathcal P$. This is the \emph{line at infinity} for $\mathcal P$.
+\item The projective points with no image are the lines through $O$ parallel to $\mathcal P$, i.e.\ the lines inside $\Lambda_\infty$. There are infinitely many, a whole projective line's worth.
+\end{enumerate}
+\item If $\Lambda=\{\vec n\cdot\vec x=0\}$, then $\mathcal P:\vec n\cdot\vec x=1$ is parallel to it, so $\Lambda$ is at infinity for $\mathcal P$. Not unique: $\vec n\cdot\vec x=d$ works for every $d\neq0$.
+\item If $\alpha=\operatorname{span}\vec v$, take any $\vec n\perp\vec v$, $\vec n\ne\vec0$, and $\mathcal P:\vec n\cdot\vec x=1$. Then $\alpha$ is parallel to $\mathcal P$. Not unique: lots of choices of $\vec n$ and of $d$.
+\item \textbf{No.} $\alpha$ at infinity means $\alpha\subset\Lambda_\infty$. Lines $\Lambda\ni\alpha$ other than $\Lambda_\infty$ still have images: they are the lines in $\mathcal P$ with direction $\alpha$. (In fact all those image lines are parallel and ``meet at'' $\alpha$.) Only $\Lambda_\infty$ itself is at infinity.
+\item \textbf{Yes.} $\alpha,\beta\subset\Lambda_\infty$ and are distinct, so the unique plane containing both is $\Lambda_\infty$.
+\item For $3x-2y+12z=6$ (normal $\langle3,-2,12\rangle$) I need a point and two independent vectors orthogonal to the normal:
+\begin{align*}
+\vec r(s,t)&=\langle2,0,0\rangle+s\langle2,3,0\rangle+t\langle4,0,-1\rangle,\\
+\vec r(s,t)&=\langle0,-3,0\rangle+s\langle0,6,1\rangle+t\langle2,3,0\rangle,\\
+\vec r(s,t)&=\langle0,0,\tfrac12\rangle+s\langle4,0,-1\rangle+t\langle0,6,1\rangle.
+\end{align*}
+(Each base point satisfies the equation and each direction has dot product $0$ with the normal.)
+\item $\vec n=\langle1,0,3\rangle\times\langle4,5,-7\rangle=\langle-15,\,19,\,5\rangle$. Point-normal form:
+\[
+-15(x-2)+19(y+5)+5(z-1)=0,
+\]
+and standard form $-15x+19y+5z=-120$, i.e.\ $15x-19y-5z=120$.
+\item $\alpha=\operatorname{span}\langle1,-2,3\rangle$. Plug $\lambda\langle1,-2,3\rangle$ into $15x-19y-5z=120$: $\lambda(15+38-15)=38\lambda=120$, $\lambda=\frac{60}{19}$.
+\begin{enumerate}[label=(\alph*)]
+\item Solving $\langle2,-5,1\rangle+s\langle1,0,3\rangle+t\langle4,5,-7\rangle=A$: the $y$-equation gives $-5+5t=-\frac{120}{19}$, so $t=-\frac5{19}$; the $x$-equation gives $s=\frac{60}{19}-2-4t=\frac{42}{19}$. So $(s,t)=\left(\frac{42}{19},-\frac5{19}\right)$ (and the $z$-equation checks: $1+\frac{126}{19}+\frac{35}{19}=\frac{180}{19}$).
+\item $A=\left(\frac{60}{19},-\frac{120}{19},\frac{180}{19}\right)$.
+\end{enumerate}
+\item $z=1$ with the standard parametrization $\vec r(s,t)=\langle0,0,1\rangle+s\langle1,0,0\rangle+t\langle0,1,0\rangle=(s,t,1)$. Scaling $\langle1,-2,3\rangle$ by $\tfrac13$: $A=\left(\tfrac13,-\tfrac23,1\right)$, $(s,t)=\left(\tfrac13,-\tfrac23\right)$.
+\item $y=1$ with $\vec r(s,t)=(s,1,t)$. Scale by $-\tfrac12$: $A=\left(-\tfrac12,1,-\tfrac32\right)$, $(s,t)=\left(-\tfrac12,-\tfrac32\right)$.
+\item $x=1$ with $\vec r(s,t)=(1,s,t)$. Scale by $1$: $A=(1,-2,3)$, $(s,t)=(-2,3)$.
+\item $\Lambda: x-2y+3z=0$ and $\mathcal P$ from Problem~7. Substituting $x=2+s+4t$, $y=-5+5t$, $z=1+3s-7t$:
+\[
+(2+s+4t)-2(-5+5t)+3(1+3s-7t)=15+10s-27t=0.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item $\ell:\ 10s-27t=-15$.
+\item Direction: $\langle1,-2,3\rangle\times\langle-15,19,5\rangle=\langle-67,-50,-11\rangle$. A point: $t=0$, $s=-\frac32$ gives $\left(\tfrac12,-5,-\tfrac72\right)$. So $\vec r(u)=\left\langle\tfrac12,-5,-\tfrac72\right\rangle+u\langle67,50,11\rangle$. (Check: moving $(\Delta s,\Delta t)=(27,10)$ along $\ell$ moves $27\langle1,0,3\rangle+10\langle4,5,-7\rangle=\langle67,50,11\rangle$ in space. \checkmark)
+\end{enumerate}
+\item $z=1$, $(s,t,1)$: $s-2t+3=0$.
+(a) $s-2t=-3$. (b) $\vec r(u)=\langle-3,0,1\rangle+u\langle2,1,0\rangle$.
+\item $y=1$, $(s,1,t)$: $s-2+3t=0$.
+(a) $s+3t=2$. (b) $\vec r(u)=\langle2,1,0\rangle+u\langle-3,0,1\rangle$.
+\end{enumerate}
+
+\subsection{Homogeneous coordinates for points and lines (Section 6.3)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item Exactly as in $\mathbb P^1$: $k=1$; $k\mapsto1/k$; $k,k'\mapsto kk'$.
+\item $\operatorname{span}\langle a,b,c\rangle=\operatorname{span}\langle a',b',c'\rangle$ iff $\langle a',b',c'\rangle=k\langle a,b,c\rangle$ with $k\ne0$ (same proof as WS5 \S5.2 Problem~2). So $[a:b:c]\mapsto\operatorname{span}\langle a,b,c\rangle$ is well defined and injective, and it is onto because every line through $O$ is spanned by any of its nonzero vectors.
+\item The plane $ax+by+cz=0$ is $\{\vec x:\vec n\cdot\vec x=0\}$ with $\vec n=\langle a,b,c\rangle$. If $\vec n'=k\vec n$ the equations have the same solutions. Conversely, if the two planes are equal, then $\vec n$ and $\vec n'$ both span the 1-dimensional orthogonal complement of that plane, so $\vec n'=k\vec n$. Hence lines of $\mathbb P^2$ are in bijection with classes $[\![a:b:c]\!]$.
+\item \textbf{Never.} $[a:b:c]\in[\![a:b:c]\!]$ would need $a^2+b^2+c^2=0$, i.e.\ $a=b=c=0$, which isn't allowed.
+\item $[\![\vec v]\!]=\{\vec x:\vec v\cdot\vec x=0\}$ is by definition the plane through $O$ with normal $\vec v$; replacing $\vec v$ by $k\vec v$ gives the same equation up to a factor.
+\item $[\vec v]\subseteq[\![\vec w]\!]$ iff $\vec w\cdot(\lambda\vec v)=0$ for all $\lambda$ iff $\vec v\cdot\vec w=0$.
+\item Since $\alpha\neq\beta$, $\vec v,\vec w$ are independent, so $\vec v\times\vec w\neq\vec0$. It is orthogonal to both $\vec v$ and $\vec w$, so by Problem~6 both points lie on $[\![\vec v\times\vec w]\!]$. The line through two points is unique, so $\alpha.\beta=[\![\vec v\times\vec w]\!]$.
+\item $\vec v\times\vec w\ne\vec0$ is orthogonal to $\vec v$ and $\vec w$, so by Problem~6 the point $[\vec v\times\vec w]$ lies on both lines. Their intersection is unique, so $\Lambda.\Gamma=[\vec v\times\vec w]$. (Notice this is literally the dual of Problem~7.)
+\item $\alpha,\beta,\gamma$ collinear $\iff$ the three lines through $O$ lie in one plane through $O$ $\iff$ $\vec u,\vec v,\vec w$ are linearly dependent $\iff$ $\det\begin{pmatrix}\vec u\\\vec v\\\vec w\end{pmatrix}=0$.
+\item $\Gamma,\Lambda,\Pi$ concurrent $\iff$ some nonzero $\vec x$ satisfies $\vec u\cdot\vec x=\vec v\cdot\vec x=\vec w\cdot\vec x=0$ $\iff$ the matrix with rows $\vec u,\vec v,\vec w$ has nontrivial kernel $\iff$ its determinant is $0$. (Same determinant as Problem~9. Duality again!)
+\item If $c\ne0$ then $[a:b:c]=\left[\frac ac:\frac bc:1\right]$. If $[s:t:1]=[s':t':1]$ then $k\cdot1=1$ forces $k=1$, so $(s,t)=(s',t')$. Every $(s,t)$ comes from $[s:t:1]$. So $[s:t:1]\mapsto(s,t)$ is a bijection $S_1\to\mathbb R^2$.
+\item $[s:t:1]$ meets the image plane $z=1$ at $(s,t,1)$. So $S_1$ is exactly the set of points that have an image in $z=1$, and the bijection is ``take the image and read off its $(x,y)$ coordinates'' in the standard parametrization of $z=1$.
+\item If $c=0$ then $(a,b)\ne(0,0)$, so the point is $[s:t:0]$ with $s,t$ not both $0$. It is not unique, since $[s:t:0]=[2s:2t:0]$. And $[s:t:0]=[s':t':0]$ iff $(s',t',0)=k(s,t,0)$ iff $(s',t')=k(s,t)$ iff $[s:t]=[s':t']$ in $\mathbb P^1$.
+\item $S_2$ is the set of points at infinity for the plane $z=1$: they lie in the $xy$-plane, which is the line at infinity $[\![0:0:1]\!]$. The point $[s:t:0]$ is where all lines of the plane $z=1$ with direction $(s,t)$ ``meet.''
+\item Every point has $c\neq0$ or $c=0$, so $\mathbb P^2=S_1\sqcup S_2\cong\mathbb R^2\sqcup\mathbb P^1$: the ordinary plane plus a projective line at infinity, with one point for each direction. And $\mathbb P^1$ is itself $\mathbb R\sqcup\{\infty\}$, so $\mathbb P^2=\mathbb R^2\sqcup\mathbb R\sqcup\{\text{pt}\}$.
+\item With $y=1$: $S_1'=\{[a:b:c]:b\ne0\}=\{[s:1:t]\}\leftrightarrow\mathbb R^2$ via $(s,t)$ (the image in $y=1$ is $(s,1,t)$), and $S_2'=\{[s:0:t]\}\cong\mathbb P^1$ is the line at infinity $[\![0:1:0]\!]$ (the $xz$-plane). The same proofs work with the coordinates relabeled.
+\item With $x=1$: $\{[1:s:t]\}\leftrightarrow\mathbb R^2$, and the line at infinity is $[\![1:0:0]\!]$, the $yz$-plane, made of the points $[0:s:t]$.
+\item $\mathcal P: 3x-2y+z=4$.
+\begin{enumerate}[label=(\alph*)]
+\item The parallel plane through $O$ is $3x-2y+z=0$: the line at infinity is $[\![3:-2:1]\!]$.
+\item Any $\vec v$ with $3v_1-2v_2+v_3=0$: for example $[1:0:-3]$, $[0:1:2]$, $[2:3:0]$.
+\item $3(1)-2(5)+6=-1\ne0$, so $\alpha=[1:5:6]$ is not at infinity. Scale by $\lambda$ with $-\lambda=4$: $A=(-4,-20,-24)$. (Check: $-12+40-24=4$.)
+\item With $\vec r(s,t)=\langle0,0,4\rangle+s\langle1,0,-3\rangle+t\langle0,1,2\rangle$: $(s,t)=(-4,-20)$, and $z=4+12-40=-24$ \checkmark. With a second parametrization $\langle0,-2,0\rangle+s\langle1,0,-3\rangle+t\langle2,3,0\rangle$: $-2+3t=-20$ gives $t=-6$, then $s+2t=-4$ gives $s=8$; $(s,t)=(8,-6)$ and $z=-3s=-24$ \checkmark. Different parametrizations, different answers, same point.
+\end{enumerate}
+\item $\mathcal P: ax+by+cz=d$.
+\begin{enumerate}[label=(\alph*)]
+\item An image plane does not pass through $O$, so $d\ne0$. Dividing by $d$ does not change the plane, so assume $d=1$.
+\item $[\![a:b:c]\!]$.
+\item Scale $\langle s,t,u\rangle$ by $\lambda$ with $\lambda(as+bt+cu)=1$:
+\[
+A=\frac{1}{as+bt+cu}\,(s,\,t,\,u),\qquad\text{which needs }as+bt+cu\ne0.
+\]
+\item If $c\neq0$: $\vec r(\sigma,\tau)=\left\langle0,0,\tfrac1c\right\rangle+\sigma\langle c,0,-a\rangle+\tau\langle0,c,-b\rangle$. Matching $x$ and $y$ with (c), and writing $D=as+bt+cu$,
+\[
+\sigma=\frac{s}{cD},\qquad\tau=\frac{t}{cD},
+\]
+and the $z$-coordinate checks: $\frac1c-\frac{as+bt}{cD}=\frac{cu}{cD}=\frac uD$. (If $c=0$, use the same construction with $a$ or $b$ in place of $c$.)
+\end{enumerate}
+\end{enumerate}
+
+\subsection{Projective transformations, passive view (Section 6.4)}
+
+To avoid a clash with the constants $a_i,b_i,c_i$, I write the image plane as $\vec r(s,t)=\vec p+s\vec u+t\vec v$.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item The projective point through $\vec r(s,t)$ meets $z=1$ at $\vec r(s,t)$ divided by its $z$-component. So
+\[
+(x,y)=\left(\frac{u_1s+v_1t+p_1}{u_3s+v_3t+p_3},\ \frac{u_2s+v_2t+p_2}{u_3s+v_3t+p_3}\right),
+\]
+which is the required form with $a_i=u_i$, $b_i=v_i$, $c_i=p_i$.
+\item Horizontal lines $t=k$.
+\begin{enumerate}[label=(\alph*)]
+\item The line $t=k$ is $\{(\vec p+k\vec v)+s\vec u\}$. The plane through $O$ containing it is spanned by $\vec p+k\vec v$ and $\vec u$ (independent, since otherwise the line would pass through $O$), with normal $(\vec p+k\vec v)\times\vec u$. So it is the image of $\Lambda_k=[\![(\vec p+k\vec v)\times\vec u]\!]$.
+\item $\vec u\cdot\big((\vec p+k\vec v)\times\vec u\big)=0$, so $[\vec u]\in\Lambda_k$ by Problem~6 of \S6.3.
+\item $\vec u$ is parallel to $\mathcal P$, so the line $[\vec u]$ never meets it (if $\lambda\vec u\in\mathcal P$, then $\lambda\vec u-\lambda\vec u=\vec0$ would be in $\mathcal P$ too).
+\item In $z=1$: $\left(\frac{u_1}{u_3},\frac{u_2}{u_3}\right)$ (assuming $u_3\neq0$).
+\item $\displaystyle\lim_{s\to\infty}\frac{a_1s+b_1k+c_1}{a_3s+b_3k+c_3}=\frac{a_1}{a_3}=\frac{u_1}{u_3}$, and similarly the $y$-coordinate tends to $\frac{u_2}{u_3}$. \checkmark
+\end{enumerate}
+\item Vertical lines $s=k$: same argument with $\vec u$ and $\vec v$ swapped. (a) The line is $(\vec p+k\vec u)+t\vec v$, the image of $\Gamma_k=[\![(\vec p+k\vec u)\times\vec v]\!]$. (b) $[\vec v]\in\Gamma_k$. (c) $\vec v\parallel\mathcal P$, so $[\vec v]$ is at infinity. (d) $\left(\frac{v_1}{v_3},\frac{v_2}{v_3}\right)$. (e) $\lim_{t\to\infty}$ of the formula is $\left(\frac{b_1}{b_3},\frac{b_2}{b_3}\right)=\left(\frac{v_1}{v_3},\frac{v_2}{v_3}\right)$. \checkmark
+\item Lines $t=ms+k$.
+\begin{enumerate}[label=(\alph*)]
+\item Points: $\vec p+s\vec u+(ms+k)\vec v=(\vec p+k\vec v)+s(\vec u+m\vec v)$. So the line is the image of $\Pi_{m,k}=[\![(\vec p+k\vec v)\times(\vec u+m\vec v)]\!]$.
+\item $\vec u+m\vec v$ is one of the two spanning vectors, so $\gamma_m=[\vec u+m\vec v]\in\Pi_{m,k}$ for every $k$.
+\item $\vec u+m\vec v$ is parallel to $\mathcal P$, so $\gamma_m$ is at infinity. All lines of slope $m$ meet at $\gamma_m$.
+\item $\left(\dfrac{u_1+mv_1}{u_3+mv_3},\ \dfrac{u_2+mv_2}{u_3+mv_3}\right)$.
+\item Setting $t=ms+k$ and letting $s\to\infty$:
+\[
+\frac{a_1s+b_1(ms+k)+c_1}{a_3s+b_3(ms+k)+c_3}\to\frac{a_1+mb_1}{a_3+mb_3}=\frac{u_1+mv_1}{u_3+mv_3},
+\]
+and similarly for $y$. That is the image of $\gamma_m$ (the worksheet says $\beta$, but it means $\gamma_m$). \checkmark
+\end{enumerate}
+\item The useful observation is that $F$ is ``multiply $(s,t,1)$ by the matrix $M=\begin{pmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{pmatrix}$, then divide by the third coordinate.''
+\begin{enumerate}[label=(\alph*)]
+\item The identity is $M=I$: $F(s,t)=\left(\frac s1,\frac t1\right)$.
+\item If $F\leftrightarrow M$ and $G\leftrightarrow N$, then $F(G(s,t))$ is $M$ applied to (a multiple of) $N(s,t,1)^T$, then dehomogenized. Scalar multiples don't matter, so $F\circ G\leftrightarrow MN$, which is again of the same form.
+\item If $\det M\neq0$, the map for $M^{-1}$ undoes $F$ by (b), and it is again a projective transformation. If $\det M=0$, then $M$ sends all of $\mathbb R^3$ into a plane through $O$, so all the image points lie on one line of the image plane, and $F$ cannot be onto. (The worksheet's determinant has the rows and columns swapped; $\det M^T=\det M$, so it's the same condition.)
+\end{enumerate}
+\item \textbf{Two steps.} By Problem~1, $(x,y)=F_1(s,t)$ (from $\mathcal P$ to $z=1$) and $(x,y)=F_2(s',t')$ (from $\mathcal P'$ to $z=1$). The matrix of $F_2$ has columns $\vec u',\vec v',\vec p'$, which are independent because $\vec p'$ is not in the plane spanned by $\vec u',\vec v'$ (else $\mathcal P'$ would pass through $O$), so $F_2$ is invertible. Then $(s',t')=F_2^{-1}(F_1(s,t))$, a projective transformation by Problem~5.
+\end{enumerate}
+
+\subsection{Projective transformations, active view (Section 6.5)}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item If $\vec v'=k\vec v$ with $k\ne0$, then $M\vec v'=kM\vec v$, so $[M\vec v']=[M\vec v]$. (And $M\vec v\ne\vec0$ because $M$ is invertible, so $[M\vec v]$ is a genuine point.)
+\item
+\begin{enumerate}[label=(\alph*)]
+\item Matrix multiplication: $M\langle s,t,u\rangle=\langle a_1s+a_2t+a_3u,\ b_1s+b_2t+b_3u,\ c_1s+c_2t+c_3u\rangle$. (The worksheet's ``$b_2u$'' should be ``$b_3u$''.)
+\item If $\alpha$ has image $A=(x,y)$ in $z=1$ then $\alpha=[x:y:1]$; substitute $(s,t,u)=(x,y,1)$.
+\item Divide the first two coordinates of $M\vec v$ by the third.
+\end{enumerate}
+\item If $[M]$ maps the line at infinity $[\![0:0:1]\!]$ (vectors with third coordinate $0$) to itself, then the third coordinate of $M\langle s,t,0\rangle$, which is $c_1s+c_2t$, is $0$ for all $s,t$, so $c_1=c_2=0$ and $c_3\ne0$. Since $[M]$ is a bijection of $\mathbb P^2$ that maps the line at infinity onto itself, it also maps the finite points onto the finite points, i.e.\ it induces a bijection of the plane $z=1$:
+\[
+F(x,y)=\left(\frac{a_1x+a_2y+a_3}{c_3},\ \frac{b_1x+b_2y+b_3}{c_3}\right),
+\]
+which is an \emph{affine} map. In general (without this assumption) $[M]$ still gives the fractional linear transformation of (2c), defined where $c_1x+c_2y+c_3\neq0$, and the line $c_1x+c_2y+c_3=0$ is the line sent to infinity.
+\item $[I_3][\vec v]=[\vec v]$.
+\item $([M]\circ[N])[\vec v]=[M][N\vec v]=[MN\vec v]=[MN][\vec v]$.
+\item $[M][M^{-1}]=[MM^{-1}]=[I]$ and $[M^{-1}][M]=[I]$, so $[M]^{-1}=[M^{-1}]$.
+\item By Problems 4--6 the maps $[M]$ are closed under composition, contain the identity, and have inverses; composition is associative. So they form a group, $PGL_3(\mathbb R)$. The map $M\mapsto[M]$ is a group homomorphism from $GL_3(\mathbb R)$, and (once we know the converse of Problem~8) its kernel is the nonzero scalar matrices, so $PGL_3(\mathbb R)=GL_3(\mathbb R)/\mathbb R^\times I$.
+\item $[kM][\vec v]=[kM\vec v]=[M\vec v]=[M][\vec v]$.
+\item Let $\vec e_1,\vec e_2,\vec e_3$ be the standard basis, so $\omega_i=[\vec e_i]$. (For $M'$ to be invertible we need $a,b,c\neq0$.)
+\begin{enumerate}[label=(\alph*)]
+\item $[M]\omega_1=[\vec u]$ and $[M']\omega_1=[a\vec u]=[\vec u]$.
+\item Likewise $[\vec v]=[b\vec v]$.
+\item Likewise $[\vec w]=[c\vec w]$.
+\item $M\langle1,1,1\rangle=\vec u+\vec v+\vec w$ and $M'\langle1,1,1\rangle=a\vec u+b\vec v+c\vec w$. If these were proportional, $a\vec u+b\vec v+c\vec w=\lambda(\vec u+\vec v+\vec w)$, and independence would give $a=b=c=\lambda$, contradicting ``not all equal.''
+\end{enumerate}
+So a projective transformation is \emph{not} determined by what it does to three points; we need a fourth.
+\item Let $\alpha=[\vec a]$, $\beta=[\vec b]$, $\gamma=[\vec c]$, $\delta=[\vec d]$, no three collinear. Then $\vec a,\vec b,\vec c$ are independent (Problem~9 of \S6.3), so $\vec d=x\vec a+y\vec b+z\vec c$. All of $x,y,z$ are nonzero: e.g.\ if $z=0$ then $\vec d\in\operatorname{span}(\vec a,\vec b)$ and $\alpha,\beta,\delta$ would be collinear. Let
+\[
+M=\begin{pmatrix}x\vec a&y\vec b&z\vec c\end{pmatrix}\quad(\text{columns}).
+\]
+Then $M\vec e_1=x\vec a$, $M\vec e_2=y\vec b$, $M\vec e_3=z\vec c$, $M\langle1,1,1\rangle=\vec d$, so $[M]$ sends $\omega_1,\omega_2,\omega_3,\omega_4$ to $\alpha,\beta,\gamma,\delta$; and $\det M=xyz\det(\vec a,\vec b,\vec c)\neq0$.
+
+\emph{Uniqueness up to scale.} If $[N]$ does the same, then $N\vec e_1=\lambda_1\vec a$, $N\vec e_2=\lambda_2\vec b$, $N\vec e_3=\lambda_3\vec c$ and $N\langle1,1,1\rangle=\mu\vec d$. Adding the first three: $\lambda_1\vec a+\lambda_2\vec b+\lambda_3\vec c=\mu x\vec a+\mu y\vec b+\mu z\vec c$, so $\lambda_1=\mu x$, $\lambda_2=\mu y$, $\lambda_3=\mu z$, and $N=\mu M$.
+\item Let $M_1$ send $\omega_1,\dots,\omega_4$ to $\alpha,\beta,\gamma,\delta$ and $M_2$ send them to $\alpha',\beta',\gamma',\delta'$ (Problem~10). Then $M=M_2M_1^{-1}$ sends $\alpha\mapsto\alpha'$, etc. If $[N]$ also does, then $[NM_1]$ sends the $\omega$'s to $\alpha',\ldots,\delta'$, so by uniqueness in Problem~10, $NM_1=\mu M_2$, i.e.\ $N=\mu M$. \qed
+
+\item $\mathcal P: x+y+z=1$ with $\vec r(s,t)=(1-s-t,\ s,\ t)$, so a point with $(s,t)$-coordinates is the image of $[1-s-t:s:t]$, and $[x:y:z]$ has image coordinates $(s,t)=\left(\frac{y}{x+y+z},\frac{z}{x+y+z}\right)$.
+\begin{enumerate}[label=(\alph*)]
+\item $A=(1,0,0)$, $B=(0,1,0)$, $C=(0,0,1)$, $D=(-1,1,1)$, so
+\[
+\alpha=[1:0:0],\quad\beta=[0:1:0],\quad\gamma=[0:0:1],\quad\delta=[-1:1:1].
+\]
+\item The targets: $A'=(3,-2,0)$, $B'=(-1,2,0)$, $C'=(0,-1,2)$, $D'=(0,\tfrac12,\tfrac12)\propto(0,1,1)$. Following Problem~10, look for $M=\begin{pmatrix}xA'&yB'&zC'\end{pmatrix}$ with $M\langle-1,1,1\rangle=-xA'+yB'+zC'\propto(0,1,1)$:
+\[
+-3x-y=0,\qquad 2x+2y-z=\mu,\qquad 2z=\mu.
+\]
+$x=-3$, $y=9$, $z=4$, $\mu=8$ works. So
+\[
+M=\begin{pmatrix}-9&-9&0\\6&18&-4\\0&0&8\end{pmatrix},\qquad\det M=8(-162+54)=-864\neq0.
+\]
+In $(s,t)$-coordinates, $M\langle1-s-t,s,t\rangle=\langle-9+9t,\ 6+12s-10t,\ 8t\rangle$, whose entries add up to $12s+7t-3$, so
+\[
+F(s,t)=\left(\frac{6+12s-10t}{12s+7t-3},\ \frac{8t}{12s+7t-3}\right).
+\]
+Check: $F(0,0)=(-2,0)$, $F(1,0)=(2,0)$, $F(0,1)=(-1,2)$, $F(1,1)=\left(\tfrac12,\tfrac12\right)$. \checkmark
+\item \textbf{Horizontal lines} $t=0$ and $t=1$ (parallel in $\mathcal P$). The image of $t=0$ is $\{(\frac{6+12s}{12s-3},0)\}$, the line $t'=0$. The image of $t=1$ is $s'=\frac{12s-4}{12s+4}$, $t'=\frac8{12s+4}$, so $s'=1-t'$: the line $s'+t'=1$. These are not parallel, and they meet at $(1,0)$, which is the image of the common point at infinity $[\vec u]=[-1:1:0]$ of all the horizontal lines.
+\item \textbf{Vertical lines} $s=0$ and $s=1$. The image of $s=0$ goes through $F(0,0)=(-2,0)$ and $F(0,1)=(-1,2)$: the line $2s'-t'=-4$. The image of $s=1$ goes through $(2,0)$ and $\left(\tfrac12,\tfrac12\right)$: the line $s'+3t'=2$. They meet at $\left(-\tfrac{10}7,\tfrac87\right)$.
+\item $-1+1+0=0$ and $-1+0+1=0$, so both points are parallel to $\mathcal P$ (at infinity). Then $M\langle-1,1,0\rangle=\langle0,12,0\rangle$, with $(s,t)=(1,0)$; and $M\langle-1,0,1\rangle=\langle9,-10,8\rangle$, with sum $7$, so $(s,t)=\left(-\tfrac{10}7,\tfrac87\right)$.
+\item The line through $(1,0)$ and $\left(-\tfrac{10}7,\tfrac87\right)$ is
+\[
+8s+17t=8.
+\]
+Both meeting points from (c) and (d) are on it. \checkmark\ This line is the image of the line at infinity of $\mathcal P$: parallel lines meet at infinity, and $[M]$ moves ``infinity'' to the ordinary line $8s+17t=8$, so their images meet there. (I also checked directly: every $M\vec v$ with $\vec v$ at infinity has $8x-9z=0$, and in $(s,t)$-coordinates that's $8s+17t=8$.)
+\end{enumerate}
+\end{enumerate}
+
+
+\section{Worksheet 7: inversive geometry}
+
+\noindent\textbf{Harmonic conjugates.} $P^*$ is a harmonic conjugate of $P$ relative to $AB$ if $r_{AB}(P^*)=-r_{AB}(P)$.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item If $r_{AB}(Q_1)=r_{AB}(Q_2)=-r_{AB}(P)$, then $Q_1=Q_2$, because a cut ratio determines its point (WS3 Problem~12).
+\item The midpoint $M$ has $r_{AB}(M)=1$, and no finite point has cut ratio $-1$, so $M$ has no harmonic conjugate in the Euclidean line. In the past we handled this by adding a point at infinity with cut ratio $-1$; then $M^*=\infty$. At the endpoints: $r_{AB}(A)=0=-0$, so $A^*=A$; and $B$ (ratio ``$\infty$'') is its own conjugate as well.
+\item From $r_{AB}(P^*)=-r_{AB}(P)$ we get $r_{AB}(P)=-r_{AB}(P^*)$, which says $P$ is the harmonic conjugate of $P^*$; so $(P^*)^*=P$ by uniqueness.
+\item $(A,B;P,P^*)=\dfrac{r_{AB}(P)}{r_{AB}(P^*)}=-1$. (Four points with cross ratio $-1$ are called a harmonic set.)
+\item With $A=-1$, $B=1$, $P=t$: $r_{AB}(t)=\frac{t+1}{1-t}$. Solve $\frac{x+1}{1-x}=-\frac{t+1}{1-t}$:
+\[
+(x+1)(1-t)=-(t+1)(1-x)\ \Longrightarrow\ x-xt+1-t=-t+tx-1+x\ \Longrightarrow\ 2=2tx,
+\]
+so $P^*=\left(\tfrac1t,0\right)$. (This is the same as our computation in WS3 \S3.1, where $R=7.5$ and $R'=5$ were harmonic conjugates relative to $A=0$, $C=6$; after moving $AC$ to $[-1,1]$ they become $1.5$ and $\tfrac23$, which are reciprocals.) The midpoint $t=0$ goes to $\infty$, matching Problem~2.
+\item $\sigma(t)=-t$. Then $\sigma(P^*)=-\frac1t$ and $(\sigma(P))^*=\frac1{-t}=-\frac1t$. Equal. \checkmark
+\item Let $\mathcal C$ have center $O$ and radius $a$, and $P\neq O$. The line $OP$ passes through the center, so it meets $\mathcal C$ in two diametrically opposite points $A,B$; then $AB$ is a diameter and $P\in\overleftrightarrow{AB}$. Any diameter's line passes through $O$; if it also contains $P\ne O$, it is the line $OP$. So the diameter is unique (up to naming its endpoints, which doesn't change the harmonic conjugate, since $r_{BA}=1/r_{AB}$ and $-\frac1r=\frac1{-r}$).
+\item Coordinatize line $OP$ with $O=0$, $A=-r$, $B=r$, $P=p$. Scaling Problem~5 by $r$, the harmonic conjugate is $p^*=\frac{r^2}{p}$. Since $p^*$ has the same sign as $p$, $P^*$ is on ray $\overrightarrow{OP}$, and $|OP|\cdot|OP^*|=|p|\cdot\frac{r^2}{|p|}=r^2$. Conversely, on that ray there is exactly one point at distance $\frac{r^2}{|OP|}$ from $O$, so the two definitions agree.
+\item For the unit circle, $T(\vec x)=\dfrac{\vec x}{|\vec x|^2}$.
+\begin{enumerate}[label=(\alph*)]
+\item $T(3,0)=\left(\tfrac13,0\right)$.
+\item $T(0,4)=\left(0,\tfrac14\right)$.
+\item $T(3,4)=\left(\tfrac3{25},\tfrac4{25}\right)$.
+\item $T(3,-4)=\left(\tfrac3{25},-\tfrac4{25}\right)$.
+\item \textbf{No.} $(3,0),(3,4),(3,-4)$ are collinear (on $x=3$), but their images are not: two of them have $x=\tfrac3{25}$ and the third has $x=\tfrac13$.
+\end{enumerate}
+\item If $P$ is on a line $m$ through $O$, then $P^*$ is on ray $\overrightarrow{OP}\subset m$. So $T(m\setminus\{O\})\subseteq m\setminus\{O\}$, and it is onto since $Q=T(T(Q))$ (Problem~13). With the convention $O\leftrightarrow\infty$, all of $m$ maps onto $m$. Points move along the line, though: $T$ swaps inside and outside.
+\item $P^*=P\iff|OP|^2=r^2$ (both are on the same ray, so they coincide iff their distances from $O$ agree) $\iff P\in\mathcal C$.
+\item If $|OP|<r$ then $|OP^*|=\frac{r^2}{|OP|}>\frac{r^2}{r}=r$, and vice versa.
+\item By Problem~3, $T(T(P))=P$. So $T$ is a bijection of the inversive plane and $T^{-1}=T$ ($T$ is an \emph{involution}).
+\item For a circle of radius $a$ centered at the origin: $(r,\theta)\mapsto\left(\dfrac{a^2}{r},\ \theta\right)$.
+\item \textbf{True.} Rotation by $\varphi$ is $(r,\theta)\mapsto(r,\theta+\varphi)$. Both orders give $\left(\frac{a^2}{r},\theta+\varphi\right)$.
+\item \textbf{False} in general. Dilation by $k>0$ is $(r,\theta)\mapsto(kr,\theta)$. Then $T\circ D_k:(r,\theta)\mapsto\left(\frac{a^2}{kr},\theta\right)$ while $D_k\circ T:(r,\theta)\mapsto\left(\frac{ka^2}{r},\theta\right)$; they agree only if $k^2=1$. Example (unit circle, $k=2$): $T(D_2(1,0))=T(2,0)=(\tfrac12,0)$ but $D_2(T(1,0))=(2,0)$. (In fact $T\circ D_k=D_{1/k}\circ T$.)
+\item The line $x=a$ in polar form is $r\cos\theta=a$, i.e.\ $r=\frac{a}{\cos\theta}$ for $|\theta|<\frac\pi2$ (if $a>0$). Its image under inversion in the circle of radius $\rho$ centered at $O$ is
+\[
+r'=\frac{\rho^2}{r}=\frac{\rho^2}{a}\cos\theta,
+\]
+and multiplying by $r'$: $x^2+y^2=\frac{\rho^2}{a}x$. This is the circle with center $\left(\frac{\rho^2}{2a},0\right)$ and radius $\frac{\rho^2}{2|a|}$, which passes through $O$ (the image of the point at infinity of the line).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[->] (-1.4,0)--(3.2,0) node[right]{$x$};
+  \draw[->] (0,-1.6)--(0,1.6);
+  \draw[thick] (0,0) circle (1);
+  \node at (-0.55,0.95) {$\mathcal C$};
+  \draw[blue,thick] (2,-1.6)--(2,1.6) node[above]{$x=a$};
+  \draw[red,thick] (0.25,0) circle (0.25);
+  \node[pt] at (0,0) {};
+  \node[below left] at (0,0) {$O$};
+  \node[red] at (0.55,0.45) {image};
+\end{tikzpicture}
+\end{center}
+
+\item Let $m$ be a line not through $O$. Rotate about $O$ so that $m$ becomes a vertical line $x=a$, $a\ne0$. Rotation commutes with inversion (Problem~15), so $T(m)$ is the rotated copy of the circle from Problem~17: a circle through $O$. Conversely, a circle through $O$ with center $c\ne O$ can be rotated to have its center on the positive $x$-axis, where it is $r=2R\cos\theta$; its image is $r'=\frac{\rho^2}{2R\cos\theta}$, i.e.\ $x=\frac{\rho^2}{2R}$, a line not through $O$. (Or just: $T$ is an involution, so if $T(\text{line})=\text{circle}$ then $T(\text{circle})=\text{line}$, once we know every circle through $O$ arises this way, which the formula in Problem~17 shows by choosing $a=\frac{\rho^2}{2R}$.)
+\item A circle concentric with $\mathcal C$ is $r=s$; its image is $r=\frac{\rho^2}{s}$, another concentric circle.
+\item With $z=Re^{i\theta}$, inversion in $|z|=1$ sends it to $\frac1Re^{i\theta}$ (same angle, reciprocal radius, by Problem~14). On the other hand $\overline z=Re^{-i\theta}$, so $(\overline z)^{-1}=\frac1Re^{i\theta}$. They agree, so $T(z)=\dfrac1{\overline z}=\dfrac{z}{|z|^2}$.
+\item
+\begin{enumerate}[label=(\alph*)]
+\item $|z-z_0|=1$ is the circle with center $z_0$ and radius $1$.
+\item Translate $z_0$ to $0$, invert in the unit circle, translate back:
+\[
+T(z)=z_0+\frac{1}{\overline{z-z_0}}.
+\]
+(This is the worksheet's formula, with the conjugate bar over $z-z_0$.) Translations preserve distances and rays, so this really is inversion in the shifted circle.
+\end{enumerate}
+\item Inversion in $|w|=a$ is $w\mapsto\frac{a^2}{|w|^2}w=\frac{a^2}{\overline w}$. Shifting: $T(z)=z_0+\dfrac{a^2}{\overline{z-z_0}}$.
+\item First take both circles centered at $0$ with radii $a$ and $b$: $S(z)=\frac{a^2}{\overline z}$, $T(z)=\frac{b^2}{\overline z}$. Then
+\[
+S(T(z))=\frac{a^2}{\overline{\,b^2/\overline z\,}}=\frac{a^2}{b^2/z}=\frac{a^2}{b^2}\,z,
+\]
+a dilation by $\left(\frac ab\right)^2$. For common center $z_0$, conjugating by the translation gives the dilation $z\mapsto z_0+\frac{a^2}{b^2}(z-z_0)$ centered at $z_0$.
+\item $|OP|\cdot|OP^*|=r^2=|OQ|\cdot|OQ^*|$, so
+\[
+\frac{|OP|}{|OQ^*|}=\frac{|OQ|}{|OP^*|}.
+\]
+Also $\angle POQ=\angle Q^*OP^*$, because $P^*$ is on ray $OP$ and $Q^*$ is on ray $OQ$. So by SAS similarity (sides around the angle at $O$ proportional), $\triangle OPQ\sim\triangle OQ^*P^*$, with $O\leftrightarrow O$, $P\leftrightarrow Q^*$, $Q\leftrightarrow P^*$. Notice the order flips.
+\item Let $\mathcal S$ be a circle not through $O$. \textbf{Important:} I take $AB$ to be the diameter of $\mathcal S$ that lies on the line through $O$ and the center of $\mathcal S$. (For any other diameter, (b) is false, because $A^*B^*$ need not be a diameter of the image circle. If $O$ is the center of $\mathcal S$, every diameter works.) Then $O,A,B,A^*,B^*$ are all on one line. Let $P\in\mathcal S$, $P\ne A,B$.
+\begin{enumerate}[label=(\alph*)]
+\item $m\angle APB=90^\circ$ (Thales: an angle inscribed in a semicircle).
+\item \textbf{$m\angle A^*P^*B^*=90^\circ$.} By Problem~24, $\triangle OAP\sim\triangle OP^*A^*$ and $\triangle OBP\sim\triangle OP^*B^*$, so
+\[
+\angle OP^*A^*=\angle OAP,\qquad \angle OP^*B^*=\angle OBP.
+\]
+\emph{Case 1: $O$ outside $\mathcal S$}, order $O,A,B$ on the line. Then $|OA^*|>|OB^*|$, so $B^*$ is between $O$ and $A^*$, ray $P^*B^*$ is inside $\angle OP^*A^*$, and
+\begin{align*}
+\angle A^*P^*B^*&=\angle OP^*A^*-\angle OP^*B^*=\angle OAP-\angle OBP\\
+&=(180^\circ-\angle PAB)-\angle PBA=180^\circ-90^\circ=90^\circ,
+\end{align*}
+using that $\angle PAB+\angle PBA=90^\circ$ in the right triangle $APB$.
+
+\emph{Case 2: $O$ inside $\mathcal S$}, so $O$ is between $A$ and $B$, and then $O$ is also between $A^*$ and $B^*$. Now $\angle OAP=\angle BAP$ and $\angle OBP=\angle ABP$, and
+\[
+\angle A^*P^*B^*=\angle A^*P^*O+\angle OP^*B^*=\angle BAP+\angle ABP=90^\circ.
+\]
+(The Note in the worksheet says inversion preserves angles; this is a concrete instance, done with the similar triangles from Problem~24.)
+\item By the converse of Thales, a point $P^*$ with $\angle A^*P^*B^*=90^\circ$ lies on the circle with diameter $A^*B^*$. And $A^*$, $B^*$ themselves lie on it. So $T(\mathcal S)\subseteq\mathcal S'$, the circle with diameter $A^*B^*$.
+\item $\mathcal S'$ does not pass through $O$ (its diameter $A^*B^*$ lies on a line through $O$ but $O\ne A^*,B^*$, and a line meets a circle in at most two points). So the same argument applied to $\mathcal S'$ gives $T(\mathcal S')\subseteq$ the circle with diameter $T(A^*)T(B^*)=AB$, which is $\mathcal S$. Applying $T$: $\mathcal S'\subseteq T(\mathcal S)$. So $T(\mathcal S)=\mathcal S'$: inversion maps circles not through $O$ onto circles not through $O$. \qed
+\end{enumerate}
+\item \textbf{Summary of the proof that inversion maps circles and lines to circles and lines} (counting $\infty$ as a point on every line):
+\begin{itemize}[leftmargin=1.3em]
+\item lines through $O$ $\to$ themselves (Problem~10);
+\item lines not through $O$ $\leftrightarrow$ circles through $O$ (Problems 17--18);
+\item circles not through $O$ $\to$ circles not through $O$ (Problem~25).
+\end{itemize}
+Every line or circle falls into exactly one of these cases, so the theorem is proved. \qed
+\end{enumerate}
+
+\begin{remark}[What I'm taking away from Worksheet 7]
+Inversion does not preserve lines, lengths, or collinearity (Problem~9(e)), but it does preserve the larger family ``circles \emph{or} lines,'' and it preserves angles and cross ratios. In complex coordinates, inversions are $z\mapsto\frac{a\overline z+b}{c\overline z+d}$, and compositions of two of them are the M\"obius maps $z\mapsto\frac{az+b}{cz+d}$: the same fractional linear formulas as in Worksheet~5, but with complex numbers, acting on $\mathbb C\cup\{\infty\}=\mathbb{CP}^1$. That was a really satisfying way for the semester's threads (cut ratios, cross ratios, projective transformations) to come back together.
+\end{remark}
+
+
+\end{document}
